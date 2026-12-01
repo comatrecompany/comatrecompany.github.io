@@ -110,7 +110,7 @@ let aud="all";
 function svcGrid(){$("#svcGrid").innerHTML=SVC.filter(x=>aud=="all"||x.aud.includes(aud)).map(x=>`<div class="card scard" onclick="svc('${x.id}')"><div class="img">${x.ico}</div><div class="b"><h3>${x.t}</h3><p>${x.d}</p>${x.aud.includes("co")?"<span class=badge>شركات</span>":""}${x.aud.includes("ind")?"<span class=badge>أفراد</span>":""}<p><button>التفاصيل</button></p></div></div>`).join("")}
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{aud=b.dataset.a;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c==b));svcGrid()});
 const CVF=`<div class="cvf" id="cv"><h3 style="margin-top:0">📄 قدّم سيرتك الذاتية</h3><p>هل تبحث عن فرصة عمل؟ أرسل سيرتك الذاتية وسيتواصل معك فريق التعيينات في كوماتري عند توفر فرصة مناسبة.</p>
-<form id="cvForm" action="https://formsubmit.co/comatrecompany@gmail.com" method="POST" enctype="multipart/form-data">
+<form id="cvForm" action="https://formsubmit.co/5c2d3cbc734147a8d3a79782e7f855b5" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="_subject" value="سيرة ذاتية جديدة من موقع كوماتري"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://comatrecompany.github.io/?cv=sent">
 <div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
 <label>الاسم بالكامل *<input name="الاسم" required></label>
@@ -118,7 +118,7 @@ const CVF=`<div class="cvf" id="cv"><h3 style="margin-top:0">📄 قدّم سي�
 <label>البريد الإلكتروني *<input name="email" type="email" required></label>
 <label>المجال أو الوظيفة المطلوبة<input name="المجال"></label>
 <label>السيرة الذاتية (PDF أو Word، حتى 5 ميجابايت) *<input id="cvFile" name="attachment" type="file" accept=".pdf,.doc,.docx" required></label>
-<div class="priv">🔒 <b>الخصوصية:</b> بياناتك وسيرتك الذاتية تُستخدم فقط لأغراض التوظيف في كوماتري، ولا تُشارك مع أي جهة أخرى. يمكنك طلب حذفها في أي وقت عبر البريد comatrecompany@gmail.com.</div>
+<div class="priv">🔒 <b>الخصوصية:</b> بياناتك وسيرتك الذاتية تُستخدم فقط لأغراض التوظيف في كوماتري، ولا تُشارك مع أي جهة أخرى. يمكنك طلب حذفها في أي وقت عبر بيانات التواصل الموجودة في الموقع.</div>
 <label class="ck"><input type="checkbox" name="موافقة" value="نعم" required><span>أوافق على استخدام بياناتي لأغراض التوظيف *</span></label>
 <p><button type="submit">إرسال السيرة الذاتية</button></p><p><small>سيظهر اختبار "أنا لست روبوت" قبل الإرسال.</small></p></form></div>`;
 document.addEventListener("submit",e=>{if(e.target.id!="cvForm")return;const f=$("#cvFile").files[0];if(f&&f.size>5*1024*1024){e.preventDefault();alert("حجم الملف أكبر من 5 ميجابايت. من فضلك قلّل حجمه.")}});
