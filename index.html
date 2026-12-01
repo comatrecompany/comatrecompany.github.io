@@ -136,11 +136,39 @@ const CVF=`<div class="cvf" id="cv"><h3 style="margin-top:0">📄 قدّم سي�
 <p><button type="submit">إرسال السيرة الذاتية</button></p><p><small>سيظهر اختبار "أنا لست روبوت" قبل الإرسال.</small></p></form></div>`;
 document.addEventListener("submit",e=>{if(e.target.id!="cvForm")return;const f=$("#cvFile").files[0];if(f&&f.size>5*1024*1024){e.preventDefault();alert("حجم الملف أكبر من 5 ميجابايت. من فضلك قلّل حجمه.");return}if(e.target.dataset.done)return;e.preventDefault();const fm=e.target,fd=new FormData(fm);fd.set("_captcha","false");const b=fm.querySelector("button[type=submit]");if(b){b.disabled=true;b.textContent="جاري الإرسال..."}fetch("https://formsubmit.co/5c2d3cbc734147a8d3a79782e7f855b5",{method:"POST",body:fd,mode:"no-cors"}).catch(()=>{}).finally(()=>{fm.dataset.done=1;fm.submit()})});
 if(location.search.includes("cv=sent"))setTimeout(()=>alert("تم استلام سيرتك الذاتية. شكراً لك، سنتواصل معك عند توفر فرصة مناسبة."),400);
+const CONS=[
+{ico:"🧭",n:"د. محمد يوسف",t:"استشارات استراتيجية",d:"استشاري تخطيط استراتيجي وخبير تطوير مؤسسي: استراتيجية الشركة وخطط النمو والتحول المؤسسي"},
+{ico:"💼",n:"د. ريهام عز الدين",t:"استشارات أعمال",d:"استشاري تطوير أعمال: تشخيص الوضع الحالي ووضع حلول عملية للتطوير"},
+{ico:"📣",n:"د. رشا شوقي",t:"تسويق ومقيّم دولي معتمد",d:"خطط تسويق ومراكز تقييم معتمدة للأفراد والفرق"},
+{ico:"🧑‍💼",n:"د. رشا فهمي",t:"استشارات موارد بشرية",d:"هياكل تنظيمية، توصيف وظيفي، سياسات وتقييم أداء"},
+{ico:"🚚",n:"د. محمد طنطاوي",t:"سلاسل الإمداد واللوجستيات",d:"تطوير سلاسل الإمداد والمشتريات وإدارة اللوجستيات"},
+{ico:"💼",n:"د. أحمد مختار",t:"استشارات أعمال",d:"مستشار تطوير أعمال: حلول عملية لتحديات التشغيل والإدارة"},
+{ico:"⭐",n:"براءة نبيل",t:"التطوير المهني والبراند الشخصي",d:"بناء الحضور المهني والشخصي وتطوير المسار الوظيفي"}];
+const BKFORM=`<div class="cvf" id="bk"><h3 style="margin-top:0">📅 احجز جلسة استشارية</h3><p>اختر المستشار والوقت المناسب لك، وسيتواصل معك فريقنا لتأكيد الموعد.</p>
+<form id="bkForm" action="https://formsubmit.co/a18c0b1384a46ab44100a5f8e4108034" method="POST">
+<input type="hidden" name="_subject" value="طلب حجز جلسة استشارية من موقع كوماتري"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://comatrecompany.github.io/?bk=sent">
+<div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+<label>الاسم بالكامل *<input name="الاسم" required></label>
+<label>رقم الهاتف *<input name="الهاتف" type="tel" required></label>
+<label>البريد الإلكتروني *<input name="email" type="email" required></label>
+<label>الشركة (اختياري)<input name="الشركة"></label>
+<label>المستشار المطلوب *<select id="bkCons" name="المستشار" required style="width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit"><option value="">اختر المستشار</option>${CONS.map(c=>`<option>${c.n} - ${c.t}</option>`).join("")}<option>أي مستشار متاح</option></select></label>
+<label>اليوم المفضل *<input id="bkDate" name="اليوم المفضل" type="date" required></label>
+<label>الوقت المفضل *<select name="الوقت المفضل" required style="width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit"><option value="">اختر الوقت</option><option>صباحًا (10 - 12)</option><option>ظهرًا (12 - 2)</option><option>عصرًا (2 - 4)</option><option>مساءً (6 - 8)</option></select></label>
+<label>موضوع الجلسة (اختياري)<textarea name="موضوع الجلسة" rows="3" style="width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit"></textarea></label>
+<div class="priv">🔒 <b>الخصوصية:</b> بياناتك تُستخدم فقط لترتيب الجلسة والتواصل معك، ولا تُشارك مع أي جهة أخرى.</div>
+<label class="ck"><input type="checkbox" name="موافقة" value="نعم" required><span>أوافق على استخدام بياناتي لترتيب الجلسة *</span></label>
+<p><button type="submit">إرسال طلب الحجز</button></p><p><small>سيظهر اختبار "أنا لست روبوت" قبل الإرسال. الحجز طلب مبدئي ويُؤكد بالتواصل معك.</small></p></form></div>`;
+function bkSet(t){const s=document.getElementById("bkCons");if(s){s.value=t}document.getElementById("bk").scrollIntoView({behavior:"smooth"})}
+const CONSSEC=`<h2>المستشارون المعتمدون</h2><div class="grid">${CONS.map((c,i)=>`<div class=card><div class=b><h3>${c.ico} ${c.n}</h3><p><b>${c.t}</b></p><p>${c.d}</p><p><button onclick="bkSet('${c.n} - ${c.t}')">احجز جلسة</button></p></div></div>`).join("")}</div>${BKFORM}`;
+document.addEventListener("submit",e=>{if(e.target.id!="bkForm")return;if(e.target.dataset.done)return;e.preventDefault();const fm=e.target,fd=new FormData(fm);fd.set("_captcha","false");const b=fm.querySelector("button[type=submit]");if(b){b.disabled=true;b.textContent="جاري الإرسال..."}fetch("https://formsubmit.co/5c2d3cbc734147a8d3a79782e7f855b5",{method:"POST",body:fd,mode:"no-cors"}).catch(()=>{}).finally(()=>{fm.dataset.done=1;fm.submit()})});
+document.addEventListener("click",e=>{const d=document.getElementById("bkDate");if(d&&!d.min)d.min=new Date().toISOString().slice(0,10)});
+if(location.search.includes("bk=sent"))setTimeout(()=>alert("تم استلام طلب الحجز. سيتواصل معك فريقنا لتأكيد الموعد. شكراً لك."),400);
 function svc(id){const x=SVC.find(v=>v.id==id);$("#home").classList.add("hide");$("#detail").classList.add("hide");const d=$("#svc");d.classList.remove("hide");
 d.innerHTML=`<button onclick="home()">← رجوع</button><h2>${x.ico} ${x.t}</h2><p>${x.d}</p><div class=${x.ind?"two":"one"}>
 <div class=card><div class=b><h3>🏢 للشركات</h3><ul>${x.co.map(i=>`<li>${i}</li>`).join("")}</ul></div></div>
 ${x.ind?`<div class=card><div class=b><h3>👤 للأفراد</h3><ul>${x.ind.map(i=>`<li${i==GEN?" class=mut":""}>${i}</li>`).join("")}</ul></div></div>`:""}</div>
-${id=="m"?`<div class="card medcard" onclick="med()"><div class="b"><span class=badge>مميز</span><h3>🩺 التسويق الطبي</h3><p>حلول تسويقية متخصصة للأطباء والاستشاريين والمراكز الطبية: نبني حضوراً مهنياً متخصصاً يعكس الخبرة ويصل إلى المرضى المناسبين.</p><p><button>شاهد التفاصيل والباقات</button></p></div></div>`:""}<p><button onclick="reqSvc('${id}')">اطلب الخدمة</button></p>${id=="r"?CVF:""}${id=="l"?`<h2 id="courses">الكورسات المتاحة</h2><div class="grid">${courseCards()}</div>`:""}`;window.scrollTo(0,0)}
+${id=="m"?`<div class="card medcard" onclick="med()"><div class="b"><span class=badge>مميز</span><h3>🩺 التسويق الطبي</h3><p>حلول تسويقية متخصصة للأطباء والاستشاريين والمراكز الطبية: نبني حضوراً مهنياً متخصصاً يعكس الخبرة ويصل إلى المرضى المناسبين.</p><p><button>شاهد التفاصيل والباقات</button></p></div></div>`:""}${id=="a"?CONSSEC:`<p><button onclick="reqSvc('${id}')">اطلب الخدمة</button></p>`}${id=="r"?CVF:""}${id=="l"?`<h2 id="courses">الكورسات المتاحة</h2><div class="grid">${courseCards()}</div>`:""}`;window.scrollTo(0,0)}
 const MED={
 why:"لا نبيع عدداً من المنشورات؛ بل نبني حضوراً مهنياً متخصصاً يساعد العميل على إظهار خبرته والوصول إلى أصحاب الحاجة، وتحويل المحتوى والتصوير والإعلانات إلى فرص حقيقية للتواصل والنمو.",
 about:"نقدم خدمة تسويقية متخصصة للأطباء والاستشاريين في المجال الطبي الخاص، بهدف بناء حضور رقمي احترافي يعكس الخبرات والنتائج العلاجية، ويساعد في الوصول إلى شريحة أوسع من المرضى المناسبين.",
