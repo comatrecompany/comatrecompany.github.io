@@ -84,10 +84,17 @@ if(DEMO[n]){if(await sha("comatre-demo:"+n+":"+p)!==DEMO[n]){alert("كلمة ا�
 else{if(us[n]&&us[n]!==p){alert("كلمة المرور خاطئة");setTimeout(ask,50);return}us[n]=p;localStorage.users=JSON.stringify(us)}
 user=n;localStorage.cu=n;localStorage.role=r;$("#u").value="";$("#p").value="";nav();
 if(pending){const i=pending;pending=null;setTimeout(()=>{show(i);book(i)},50)}};
+const JOBS=["مدير إداري", "مدير تسويق", "مندوب بيع", "مندوب تسويق", "صيدلي", "محاسب عام", "مدير حسابات", "مشرف حسابات", "محاسب تكاليف", "سكرتير استقبال", "مصمم جرافيك", "صانع محتوى", "HR"];
+const RECRUIT_URL="https://script.google.com/macros/s/AKfycbztJAAQru4e95Tn1SEkcp6z4T2m4GGJMRts_3jF7ncKubzXH66IZxUtgxZC9OWeYpCrdQ/exec";/* يُضاف رابط خدمة العد بعد الموافقة */
+async function jobCounts(k){if(!RECRUIT_URL){return{demo:true,counts:{"مدير إداري": 14, "مدير تسويق": 5, "مندوب بيع": 18, "مندوب تسويق": 9, "صيدلي": 22, "محاسب عام": 11, "مدير حسابات": 4, "مشرف حسابات": 6, "محاسب تكاليف": 9, "سكرتير استقبال": 12, "مصمم جرافيك": 7, "صانع محتوى": 8, "HR": 4, "أخرى": 3},updated:new Date().toISOString()}}
+const r=await fetch(RECRUIT_URL+"?key="+encodeURIComponent(k));if(!r.ok)throw 0;const j=await r.json();if(!j.ok)throw 0;return j}
+async function loadJobs(){const k=$("#jkey")?$("#jkey").value:"";const o=$("#jobsOut");o.innerHTML="<p class=mut>جارٍ التحميل...</p>";
+try{const d=await jobCounts(k),c=d.counts,names=Object.keys(c).sort((a,b)=>c[b]-c[a]),tot=names.reduce((a,n)=>a+c[n],0),mx=Math.max(1,...names.map(n=>c[n]));
+o.innerHTML=(d.demo?'<div class="note">⚠️ أرقام تجريبية للعرض فقط</div>':"")+`<p><b>إجمالي السير الذاتية: ${tot}</b> <small class=mut>· آخر تحديث ${new Date(d.updated).toLocaleString("ar-EG")}</small></p>`+names.map(n=>`<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><span style="width:130px">${n}</span><div style="flex:1;background:#eee;border-radius:8px;height:22px"><div style="width:${c[n]/mx*100}%;background:#62ba47;height:22px;border-radius:8px"></div></div><b style="width:36px">${c[n]}</b></div>`).join("")}catch(e){o.innerHTML='<p style="color:#b00">تعذّر التحميل. تأكد من رمز الدخول.</p>'}}
 function adminPanel(){if(role()!="admin")return;$("#home").classList.add("hide");$("#svc").classList.add("hide");const d=$("#detail");d.classList.remove("hide");window.scrollTo(0,0);
 const bk=bookings(),sr=JSON.parse(localStorage.sr||"[]");
 d.innerHTML=`<button onclick="home()">← رجوع</button><h2>لوحة المدير (تجريبية)</h2><div class="note">البيانات هنا محفوظة في هذا المتصفح فقط. في النسخة الحقيقية تأتي من قاعدة بيانات.</div>
-<h3>حجوزات الكورسات (${bk.length})</h3><div class=card><div class=b>${bk.length?bk.map(x=>`<p>👤 ${x.user} · ${(COURSES.find(c=>c.id==x.id)||{}).title} · ${new Date(x.at).toLocaleString("ar-EG")}</p>`).join(""):"<p class=mut>لا توجد حجوزات بعد.</p>"}</div></div>
+<h3>السير الذاتية حسب الوظيفة</h3><div class=card><div class=b><p><input id="jkey" type="password" placeholder="رمز لوحة التوظيف" style="padding:6px"> <button onclick="loadJobs()">عرض / تحديث</button></p><div id="jobsOut"></div></div></div><h3>حجوزات الكورسات (${bk.length})</h3><div class=card><div class=b>${bk.length?bk.map(x=>`<p>👤 ${x.user} · ${(COURSES.find(c=>c.id==x.id)||{}).title} · ${new Date(x.at).toLocaleString("ar-EG")}</p>`).join(""):"<p class=mut>لا توجد حجوزات بعد.</p>"}</div></div>
 <h3>طلبات الخدمات (${sr.length})</h3><div class=card><div class=b>${sr.length?sr.map(x=>`<p>📩 ${x.svc} · ${x.name} · ${x.phone} ${x.note?"· "+x.note:""}</p>`).join(""):"<p class=mut>لا توجد طلبات بعد.</p>"}</div></div>`}
 function reqSvc(id){const x=SVC.find(v=>v.id==id);$("#sv").textContent=x.t;$("#sdlg").dataset.id=id;$("#sdlg").showModal()}
 $("#sf").onsubmit=e=>{if(e.submitter.value!="ok")return;const x=SVC.find(v=>v.id==$("#sdlg").dataset.id);const l=JSON.parse(localStorage.sr||"[]");l.push({svc:x.t,name:$("#sn").value,phone:$("#sp").value,note:$("#sm").value,at:new Date().toISOString()});localStorage.sr=JSON.stringify(l);const q=l[l.length-1];$("#sn").value=$("#sp").value=$("#sm").value="";location.href="mailto:info@comatre.com?subject="+encodeURIComponent("طلب خدمة: "+q.svc)+"&body="+encodeURIComponent("الخدمة: "+q.svc+"\nالاسم: "+q.name+"\nالهاتف: "+q.phone+"\nملاحظات: "+q.note)};
@@ -110,18 +117,18 @@ let aud="all";
 function svcGrid(){$("#svcGrid").innerHTML=SVC.filter(x=>aud=="all"||x.aud.includes(aud)).map(x=>`<div class="card scard" onclick="svc('${x.id}')"><div class="img">${x.ico}</div><div class="b"><h3>${x.t}</h3><p>${x.d}</p>${x.aud.includes("co")?"<span class=badge>شركات</span>":""}${x.aud.includes("ind")?"<span class=badge>أفراد</span>":""}<p><button>التفاصيل</button></p></div></div>`).join("")}
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{aud=b.dataset.a;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c==b));svcGrid()});
 const CVF=`<div class="cvf" id="cv"><h3 style="margin-top:0">📄 قدّم سيرتك الذاتية</h3><p>هل تبحث عن فرصة عمل؟ أرسل سيرتك الذاتية وسيتواصل معك فريق التعيينات في كوماتري عند توفر فرصة مناسبة.</p>
-<form id="cvForm" action="https://formsubmit.co/5c2d3cbc734147a8d3a79782e7f855b5" method="POST" enctype="multipart/form-data">
+<form id="cvForm" action="https://formsubmit.co/a18c0b1384a46ab44100a5f8e4108034" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="_subject" value="سيرة ذاتية جديدة من موقع كوماتري"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://comatrecompany.github.io/?cv=sent">
 <div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
 <label>الاسم بالكامل *<input name="الاسم" required></label>
 <label>رقم الهاتف *<input name="الهاتف" type="tel" required></label>
 <label>البريد الإلكتروني *<input name="email" type="email" required></label>
-<label>المجال أو الوظيفة المطلوبة<input name="المجال"></label>
+<label>الوظيفة المطلوبة *<select name="الوظيفة" required style="width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit"><option value="">اختر الوظيفة</option>${JOBS.map(j=>`<option>${j}</option>`).join("")}<option>أخرى</option></select></label>
 <label>السيرة الذاتية (PDF أو Word، حتى 5 ميجابايت) *<input id="cvFile" name="attachment" type="file" accept=".pdf,.doc,.docx" required></label>
 <div class="priv">🔒 <b>الخصوصية:</b> بياناتك وسيرتك الذاتية تُستخدم فقط لأغراض التوظيف في كوماتري، ولا تُشارك مع أي جهة أخرى. يمكنك طلب حذفها في أي وقت عبر بيانات التواصل الموجودة في الموقع.</div>
 <label class="ck"><input type="checkbox" name="موافقة" value="نعم" required><span>أوافق على استخدام بياناتي لأغراض التوظيف *</span></label>
 <p><button type="submit">إرسال السيرة الذاتية</button></p><p><small>سيظهر اختبار "أنا لست روبوت" قبل الإرسال.</small></p></form></div>`;
-document.addEventListener("submit",e=>{if(e.target.id!="cvForm")return;const f=$("#cvFile").files[0];if(f&&f.size>5*1024*1024){e.preventDefault();alert("حجم الملف أكبر من 5 ميجابايت. من فضلك قلّل حجمه.")}});
+document.addEventListener("submit",e=>{if(e.target.id!="cvForm")return;const f=$("#cvFile").files[0];if(f&&f.size>5*1024*1024){e.preventDefault();alert("حجم الملف أكبر من 5 ميجابايت. من فضلك قلّل حجمه.");return}if(e.target.dataset.done)return;e.preventDefault();const fm=e.target,fd=new FormData(fm);fd.set("_captcha","false");const b=fm.querySelector("button[type=submit]");if(b){b.disabled=true;b.textContent="جاري الإرسال..."}fetch("https://formsubmit.co/5c2d3cbc734147a8d3a79782e7f855b5",{method:"POST",body:fd,mode:"no-cors"}).catch(()=>{}).finally(()=>{fm.dataset.done=1;fm.submit()})});
 if(location.search.includes("cv=sent"))setTimeout(()=>alert("تم استلام سيرتك الذاتية. شكراً لك، سنتواصل معك عند توفر فرصة مناسبة."),400);
 function svc(id){const x=SVC.find(v=>v.id==id);$("#home").classList.add("hide");$("#detail").classList.add("hide");const d=$("#svc");d.classList.remove("hide");
 d.innerHTML=`<button onclick="home()">← رجوع</button><h2>${x.ico} ${x.t}</h2><p>${x.d}</p><div class=${x.ind?"two":"one"}>
