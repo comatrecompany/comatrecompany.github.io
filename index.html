@@ -60,7 +60,7 @@ const $=s=>document.querySelector(s);let user=localStorage.cu||null,pending=null
 const users=()=>JSON.parse(localStorage.users||"{}"),bookings=()=>JSON.parse(localStorage.bk||"[]");
 function nav(){$("#who").innerHTML=user?("أهلاً "+user+(role()=="admin"?" <button onclick=\"adminPanel()\" style=\"padding:4px 10px\">لوحة المدير</button>":"")):"";$("#loginBtn").textContent=user?"خروج":"تسجيل الدخول"}
 function home(){$("#home").classList.remove("hide");$("#detail").classList.add("hide");$("#svc").classList.add("hide")}
-function courseCards(){return COURSES.map(c=>`<div class=card><div class=img>▶</div><div class=b><h3>${c.title}</h3><p>${c.desc}</p><span class=tag>${c.eps.length} محاضرات · ${c.price}</span><p><button onclick="show(${c.id})">التفاصيل</button></p></div></div>`).join("")}
+function courseCards(){return COURSES.map(c=>`<div class=card><div class=img>▶</div><div class=b><h3>${c.title}</h3><p>${c.desc}</p><span class=tag>${c.eps.length} محاضرات · ${c.price}</span><p><button onclick="show(${c.id})">التفاصيل</button> <button onclick="svc('l');setTimeout(()=>enSet('${c.title}'),300)">سجّل الآن</button></p></div></div>`).join("")}
 function booked(u,id){if(!u)return false;if(role()=="admin")return true;if(u=="demo")return true;return bookings().some(x=>x.user==u&&x.id==id)}
 function show(id){const c=COURSES.find(x=>x.id==id);$("#home").classList.add("hide");$("#svc").classList.add("hide");const d=$("#detail");d.classList.remove("hide");window.scrollTo(0,0);
 const ok=booked(user,id);
@@ -164,11 +164,43 @@ const CONSSEC=`<h2>المستشارون المعتمدون</h2><div class="grid"
 document.addEventListener("submit",e=>{if(e.target.id!="bkForm")return;if(e.target.dataset.done)return;e.preventDefault();const fm=e.target,fd=new FormData(fm);fd.set("_captcha","false");const b=fm.querySelector("button[type=submit]");if(b){b.disabled=true;b.textContent="جاري الإرسال..."}fetch("https://formsubmit.co/5c2d3cbc734147a8d3a79782e7f855b5",{method:"POST",body:fd,mode:"no-cors"}).catch(()=>{}).finally(()=>{fm.dataset.done=1;fm.submit()})});
 document.addEventListener("click",e=>{const d=document.getElementById("bkDate");if(d&&!d.min)d.min=new Date().toISOString().slice(0,10)});
 if(location.search.includes("bk=sent"))setTimeout(()=>alert("تم استلام طلب الحجز. سيتواصل معك فريقنا لتأكيد الموعد. شكراً لك."),400);
+const TRN=[
+["د. محمد يوسف","خبير تطوير مؤسسي واستشاري تخطيط استراتيجي","أكثر من 25 سنة خبرة قيادية واستشارية في الرعاية الصحية والأدوية والصناعة والتكنولوجيا"],
+["د. ريهام عز الدين","استشاري تطوير أعمال وسلاسل الإمداد","خبرة تنفيذية في إدارة المبيعات وسلاسل التوريد في قطاع الصيدليات"],
+["د. رشا شوقي","استشاري تسويق ومقيّم دولي معتمد","أكثر من 20 سنة في التعلم والتطوير والمبيعات والتميز التجاري"],
+["د. محمد طنطاوي","خبير تطوير مؤسسي واستشاري سلاسل الإمداد","أكثر من 16 سنة في المشتريات وإدارة العقود"],
+["د. أحمد مختار","خبير تطوير مؤسسي ومستشار تطوير أعمال","أكثر من 10 سنوات في الموارد البشرية والتدريب والاستشارات التجارية"],
+["د. براءة نبيل","استشاري تطوير مهني وتدريب","مدربة معتمدة، أكثر من 10 سنوات في ريادة الأعمال والمبيعات والتسويق"],
+["د. أحمد العياري","خبير تدريب واستشارات إدارية","أكثر من 25 سنة في شركات الأدوية والرعاية الصحية: مهارات البيع والإدارة والتفاوض"],
+["د. عمرو سمير","استشاري ومدرب إدارة أعمال الصيدليات","أكثر من 37 سنة خبرة في المجال الصيدلي"],
+["د. لميس فايز","محلل نظم وأعمال","تحليل البيانات: Excel وSQL وPower BI ولوحات المعلومات"],
+["د. محمد حنفي","استشاري موارد بشرية وأعمال","مدرب معتمد في الموارد البشرية وريادة الأعمال وبناء القدرات"],
+["د. محمد غنايم","خبير التطوير والتدريب","أكثر من 9 سنوات في تصميم وتنفيذ البرامج التدريبية والمبيعات والقيادة"]];
+const SEL='style="width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font:inherit"';
+const ENRFORM=`<div class="cvf" id="en"><h3 style="margin-top:0">📝 سجّل في كورس</h3><p>اختر الكورس واترك بياناتك، وسيتواصل معك فريقنا لتأكيد التسجيل وطريقة الدفع.</p>
+<form id="enForm" action="https://formsubmit.co/a18c0b1384a46ab44100a5f8e4108034" method="POST">
+<input type="hidden" name="_subject" value="طلب تسجيل في كورس من موقع كوماتري"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://comatrecompany.github.io/?en=sent">
+<div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+<label>نوع التسجيل *<select name="النوع" required ${SEL}><option value="">اختر</option><option>فرد</option><option>شركة</option></select></label>
+<label>الاسم بالكامل *<input name="الاسم" required></label>
+<label>اسم الشركة (للشركات)<input name="الشركة"></label>
+<label>رقم الهاتف *<input name="الهاتف" type="tel" required></label>
+<label>البريد الإلكتروني *<input name="email" type="email" required></label>
+<label>الكورس *<select id="enCourse" name="الكورس" required ${SEL}><option value="">اختر الكورس</option>${COURSES.map(c=>`<option>${c.title}</option>`).join("")}<option>برنامج تدريبي آخر / استفسار</option></select></label>
+<label>عدد المتدربين (للشركات)<input name="عدد المتدربين" type="number" min="1" max="500"></label>
+<label>طريقة الدفع المفضلة *<select name="طريقة الدفع" required ${SEL}><option value="">اختر</option><option>تحويل بنكي</option><option>نقدًا في المقر</option><option>محفظة إلكترونية</option><option>سأتفق مع الفريق</option></select></label>
+<div class="priv">🔒 <b>الخصوصية:</b> بياناتك تُستخدم فقط لترتيب التسجيل والتواصل معك، ولا تُشارك مع أي جهة أخرى. لا يتم أي دفع عبر الموقع.</div>
+<label class="ck"><input type="checkbox" name="موافقة" value="نعم" required><span>أوافق على استخدام بياناتي لترتيب التسجيل *</span></label>
+<p><button type="submit">إرسال طلب التسجيل</button></p><p><small>سيظهر اختبار "أنا لست روبوت" قبل الإرسال. التسجيل طلب مبدئي ويُؤكد بالتواصل معك.</small></p></form></div>`;
+const TRNSEC=`<h2>مدربونا</h2><div class="grid">${TRN.map(t=>`<div class=card><div class=b><h3>🎓 ${t[0]}</h3><p><b>${t[1]}</b></p><p>${t[2]}</p></div></div>`).join("")}</div>${ENRFORM}`;
+document.addEventListener("submit",e=>{if(e.target.id!="enForm")return;if(e.target.dataset.done)return;e.preventDefault();const fm=e.target,fd=new FormData(fm);fd.set("_captcha","false");const b=fm.querySelector("button[type=submit]");if(b){b.disabled=true;b.textContent="جاري الإرسال..."}fetch("https://formsubmit.co/5c2d3cbc734147a8d3a79782e7f855b5",{method:"POST",body:fd,mode:"no-cors"}).catch(()=>{}).finally(()=>{fm.dataset.done=1;fm.submit()})});
+if(location.search.includes("en=sent"))setTimeout(()=>alert("تم استلام طلب التسجيل. سيتواصل معك فريقنا لتأكيد التسجيل. شكراً لك."),400);
+function enSet(t){const x=document.getElementById("enCourse");if(x)x.value=t;document.getElementById("en").scrollIntoView({behavior:"smooth"})}
 function svc(id){const x=SVC.find(v=>v.id==id);$("#home").classList.add("hide");$("#detail").classList.add("hide");const d=$("#svc");d.classList.remove("hide");
 d.innerHTML=`<button onclick="home()">← رجوع</button><h2>${x.ico} ${x.t}</h2><p>${x.d}</p><div class=${x.ind?"two":"one"}>
 <div class=card><div class=b><h3>🏢 للشركات</h3><ul>${x.co.map(i=>`<li>${i}</li>`).join("")}</ul></div></div>
 ${x.ind?`<div class=card><div class=b><h3>👤 للأفراد</h3><ul>${x.ind.map(i=>`<li${i==GEN?" class=mut":""}>${i}</li>`).join("")}</ul></div></div>`:""}</div>
-${id=="m"?`<div class="card medcard" onclick="med()"><div class="b"><span class=badge>مميز</span><h3>🩺 التسويق الطبي</h3><p>حلول تسويقية متخصصة للأطباء والاستشاريين والمراكز الطبية: نبني حضوراً مهنياً متخصصاً يعكس الخبرة ويصل إلى المرضى المناسبين.</p><p><button>شاهد التفاصيل والباقات</button></p></div></div>`:""}${id=="a"?CONSSEC:`<p><button onclick="reqSvc('${id}')">اطلب الخدمة</button></p>`}${id=="r"?CVF:""}${id=="l"?`<h2 id="courses">الكورسات المتاحة</h2><div class="grid">${courseCards()}</div>`:""}`;window.scrollTo(0,0)}
+${id=="m"?`<div class="card medcard" onclick="med()"><div class="b"><span class=badge>مميز</span><h3>🩺 التسويق الطبي</h3><p>حلول تسويقية متخصصة للأطباء والاستشاريين والمراكز الطبية: نبني حضوراً مهنياً متخصصاً يعكس الخبرة ويصل إلى المرضى المناسبين.</p><p><button>شاهد التفاصيل والباقات</button></p></div></div>`:""}${id=="a"?CONSSEC:`<p><button onclick="reqSvc('${id}')">اطلب الخدمة</button></p>`}${id=="r"?CVF:""}${id=="l"?`<h2 id="courses">الكورسات المتاحة</h2><div class="grid">${courseCards()}</div>${TRNSEC}`:""}`;window.scrollTo(0,0)}
 const MED={
 why:"لا نبيع عدداً من المنشورات؛ بل نبني حضوراً مهنياً متخصصاً يساعد العميل على إظهار خبرته والوصول إلى أصحاب الحاجة، وتحويل المحتوى والتصوير والإعلانات إلى فرص حقيقية للتواصل والنمو.",
 about:"نقدم خدمة تسويقية متخصصة للأطباء والاستشاريين في المجال الطبي الخاص، بهدف بناء حضور رقمي احترافي يعكس الخبرات والنتائج العلاجية، ويساعد في الوصول إلى شريحة أوسع من المرضى المناسبين.",
