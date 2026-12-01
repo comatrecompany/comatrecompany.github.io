@@ -45,6 +45,7 @@ header{background:linear-gradient(180deg,#6a6a6c,#4b4b4d);box-shadow:inset 0 1px
 <div class="grid" id="svcGrid"></div>
 <h2>تواصل معنا</h2><div class="about">📞 01500401712<br>✉️ info@comatre.com<br>📍 17 شارع طاقة، مدينة نصر، القاهرة<br><a class="soc" style="background:#59595b" href="mailto:info@comatre.com">✉&nbsp; Email</a> <a class="soc" href="https://www.facebook.com/share/1G2wVE4hUo/" target="_blank" rel="noopener">f&nbsp; صفحتنا على فيسبوك</a> <a class="soc" style="background:#0a66c2" href="https://www.linkedin.com/company/comatre-company/" target="_blank" rel="noopener">in&nbsp; صفحتنا على لينكدإن</a></div>
 </div></div>
+<p style="text-align:center;margin:6px 0 22px"><a href="#" onclick="openDash();return false" style="color:#59595b;font-size:13px;text-decoration:underline">🔒 لوحة المدير</a></p>
 <div id="svc" class="wrap hide"></div>
 <div id="detail" class="wrap hide"></div>
 <dialog id="dlg"><form method="dialog" id="f"><h3 id="dt">تسجيل الدخول</h3>
@@ -96,6 +97,8 @@ const bk=bookings(),sr=JSON.parse(localStorage.sr||"[]");
 d.innerHTML=`<button onclick="home()">← رجوع</button><h2>لوحة المدير (تجريبية)</h2><div class="note">البيانات هنا محفوظة في هذا المتصفح فقط. في النسخة الحقيقية تأتي من قاعدة بيانات.</div>
 <h3>السير الذاتية حسب الوظيفة</h3><div class=card><div class=b><p><input id="jkey" type="password" placeholder="رمز لوحة التوظيف" style="padding:6px"> <button onclick="loadJobs()">عرض / تحديث</button></p><div id="jobsOut"></div></div></div><h3>حجوزات الكورسات (${bk.length})</h3><div class=card><div class=b>${bk.length?bk.map(x=>`<p>👤 ${x.user} · ${(COURSES.find(c=>c.id==x.id)||{}).title} · ${new Date(x.at).toLocaleString("ar-EG")}</p>`).join(""):"<p class=mut>لا توجد حجوزات بعد.</p>"}</div></div>
 <h3>طلبات الخدمات (${sr.length})</h3><div class=card><div class=b>${sr.length?sr.map(x=>`<p>📩 ${x.svc} · ${x.name} · ${x.phone} ${x.note?"· "+x.note:""}</p>`).join(""):"<p class=mut>لا توجد طلبات بعد.</p>"}</div></div>`}
+function openDash(){$("#home").classList.add("hide");$("#svc").classList.add("hide");const d=$("#detail");d.classList.remove("hide");window.scrollTo(0,0);
+d.innerHTML=`<button onclick="home()">← رجوع</button><h2>لوحة المدير</h2><h3>السير الذاتية حسب الوظيفة</h3><div class=card><div class=b><p><input id="jkey" type="password" placeholder="رمز لوحة التوظيف" style="padding:6px"> <button onclick="loadJobs()">عرض / تحديث</button></p><div id="jobsOut"></div></div></div>`}
 function reqSvc(id){const x=SVC.find(v=>v.id==id);$("#sv").textContent=x.t;$("#sdlg").dataset.id=id;$("#sdlg").showModal()}
 $("#sf").onsubmit=e=>{if(e.submitter.value!="ok")return;const x=SVC.find(v=>v.id==$("#sdlg").dataset.id);const l=JSON.parse(localStorage.sr||"[]");l.push({svc:x.t,name:$("#sn").value,phone:$("#sp").value,note:$("#sm").value,at:new Date().toISOString()});localStorage.sr=JSON.stringify(l);const q=l[l.length-1];$("#sn").value=$("#sp").value=$("#sm").value="";location.href="mailto:info@comatre.com?subject="+encodeURIComponent("طلب خدمة: "+q.svc)+"&body="+encodeURIComponent("الخدمة: "+q.svc+"\nالاسم: "+q.name+"\nالهاتف: "+q.phone+"\nملاحظات: "+q.note)};
 
