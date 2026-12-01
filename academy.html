@@ -48,7 +48,7 @@ const app=$("#app");
 /* ---------- data layer ---------- */
 let API;
 if(DEMO){
-  const S={users:{a1:{uid:"a1",role:"admin",name:"المدير",email:ADMIN_EMAIL,phone:"",courses:[]},t1:{uid:"t1",role:"trainer",name:"مدرب تجريبي",email:"trainer@example.com",phone:"010",courses:["demo"]},s1:{uid:"s1",role:"trainee",name:"عبد الرحمن إبراهيم",email:"student@example.com",phone:"011",courses:["demo"],seq:2}},
+  const S={users:{a1:{uid:"a1",role:"admin",name:"المدير",email:ADMIN_EMAIL,phone:"",courses:[]},t1:{uid:"t1",role:"trainer",name:"مدرب تجريبي",email:"trainer@example.com",phone:"010",courses:["demo"]},c1:{uid:"c1",role:"consultant",name:"مستشار تجريبي",email:"consultant@example.com",phone:"012",courses:[]},s1:{uid:"s1",role:"trainee",name:"عبد الرحمن إبراهيم",email:"student@example.com",phone:"011",courses:["demo"],seq:2}},
   courses:{demo:{id:"demo",title:"تحليل البيانات",code:"02",s2:"م/ لميس فايز",s2t:"محلل نظم وأعمال",from:"2026-09-26",to:"2026-11-14",lectures:[{t:"المحاضرة 1: مقدمة",yt:"https://www.youtube.com/watch?v=dQw4w9WgXcQ"},{t:"المحاضرة 2: التطبيق",yt:"https://youtu.be/dQw4w9WgXcQ"}],pass:60,attempts:3,
   questions:[{q:"سؤال تجريبي 1؟",opts:["الإجابة أ","الإجابة ب","الإجابة ج"],a:1},{q:"سؤال تجريبي 2؟",opts:["نعم","لا"],a:0}]}},progress:{s1_demo:{uid:"s1",courseId:"demo",done:[0,1],attempts:[{score:100}],passed:true}},certs:{}};
   let cb=null,cur=null;
@@ -60,6 +60,8 @@ if(DEMO){
     async addUser(u){const uid="u"+Date.now();S.users[uid]={uid,...u};},
     async updateUser(uid,p){Object.assign(S.users[uid],p)},
     async listUsers(role){return Object.values(S.users).filter(u=>u.role===role)},
+    async listAll(){return Object.values(S.users)},
+    async setRole(uid,role){S.users[uid].role=role},
     async listCourses(ids){return Object.values(S.courses).filter(c=>!ids||ids.includes(c.id))},
     async saveCourse(c){S.courses[c.id]=c},
     async getProgress(uid,cid){return S.progress[uid+"_"+cid]||{uid,courseId:cid,done:[],attempts:[],passed:false}},
@@ -80,7 +82,8 @@ if(DEMO){
       try{let s=await F.getDoc(D("users",u.uid));
         if(!s.exists()&&u.email===ADMIN_EMAIL){await F.setDoc(D("users",u.uid),{role:"admin",name:"المدير",email:u.email,phone:"",courses:[]});s=await F.getDoc(D("users",u.uid))}
         if(!s.exists()){await Au.signOut(auth);return cb(null,"هذا الحساب غير مفعّل. تواصل مع الإدارة.")}
-        cb({uid:u.uid,...s.data()});
+        let d=s.data();if(u.email===ADMIN_EMAIL&&d.role!=="admin"){await F.setDoc(D("users",u.uid),{role:"admin"},{merge:true});d={...d,role:"admin"}}
+        cb({uid:u.uid,...d});
       }catch(e){cb(null,"تعذّر تحميل الحساب")}
     })},
     login:(e,p)=>Au.signInWithEmailAndPassword(auth,e,p),
@@ -96,6 +99,8 @@ if(DEMO){
       }finally{await A.deleteApp(sec)}
     },
     updateUser:(uid,p)=>F.setDoc(D("users",uid),p,{merge:true}),
+    async listAll(){const s=await F.getDocs(F.collection(db,"users"));return s.docs.map(d=>({uid:d.id,...d.data()}))},
+    setRole:(uid,role)=>F.setDoc(D("users",uid),{role},{merge:true}),
     async listUsers(role){const s=await F.getDocs(F.query(F.collection(db,"users"),F.where("role","==",role)));return s.docs.map(d=>({uid:d.id,...d.data()}))},
     async listCourses(ids){
       if(!ids){const s=await F.getDocs(F.collection(db,"courses"));return s.docs.map(d=>({id:d.id,...d.data()}))}
@@ -146,14 +151,14 @@ async function traineeView(){
   for(const c of cs){
     const p=await API.getProgress(ME.uid,c.id),n=(c.lectures||[]).length,d=(p.done||[]).length;
     const el=document.createElement("div");el.className="card";
-    el.innerHTML=`<h3 style="margin-top:0">${esc(c.title)}</h3><p class=mut>المحاضرات: ${d} من ${n} ${p.passed?'<span class="pill ok">ناجح ✓</span>':""}</p><button>فتح الكورس</button>`;
+    el.innerHTML=`${c.img?`<img src="${c.img}" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:10px;display:block">`:""}<h3 style="margin-top:0">${esc(c.title)}</h3><p class=mut>المحاضرات: ${d} من ${n} ${p.passed?'<span class="pill ok">ناجح ✓</span>':""}</p><button>فتح الكورس</button>`;
     el.querySelector("button").onclick=()=>courseView(c);out.appendChild(el)}
 }
 
 async function courseView(c){
   const p=await API.getProgress(ME.uid,c.id);const ls=c.lectures||[];
   const left=Math.max(0,(c.attempts||3)-(p.attempts||[]).length),all=(p.done||[]).length>=ls.length&&ls.length>0;
-  frame(`<button class=sec id=bk>← كورساتي</button><h2>${esc(c.title)}</h2><div id=pl class=card style="display:none"></div>
+  frame(`<button class=sec id=bk>← كورساتي</button><h2>${esc(c.title)}</h2>${c.img?`<img src="${c.img}" alt="" style="width:100%;max-width:520px;border-radius:10px;margin-bottom:12px;display:block">`:""}<div id=pl class=card style="display:none"></div>
   <div class=card><h3 style="margin-top:0">المحاضرات</h3>${ls.map((l,i)=>`<div style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type=checkbox style="width:auto;margin:0" data-i=${i} ${(p.done||[]).includes(i)?"checked":""}><a href="#" data-p=${i}>${esc(l.t)}</a></div>`).join("")||"<p class=mut>لا توجد محاضرات بعد.</p>"}</div>
   <div class=card><h3 style="margin-top:0">الاختبار</h3>${p.passed?(p.approved?`<p class=ok>أنت ناجح في هذا الكورس، وتم اعتماد شهادتك.</p><button id=cert>عرض الشهادة</button>`:`<p class=ok>أنت ناجح في هذا الكورس.</p><p class=mut>⏳ في انتظار اعتماد المدرب للشهادة.</p>`):
   (c.questions||[]).length?`<p class=mut>ينفتح بعد إنهاء كل المحاضرات (علّم على كل محاضرة بعد ما تخلصها). درجة النجاح ${c.pass||60}% . محاولات متبقية: ${left}</p><button id=ex ${all&&left>0?"":"disabled"}>ابدأ الاختبار</button>`:"<p class=mut>لا يوجد اختبار لهذا الكورس.</p>"}
@@ -250,22 +255,50 @@ async function certView(c,p){
 /* ---------- admin / trainer ---------- */
 async function staffView(tab){
   const isAdmin=ME.role==="admin";tab=tab||(isAdmin?"trainee":"results");
-  const tabs=[...(isAdmin?[["trainee","المتدربون"],["trainer","المدربون"]]:[]),["courses","الكورسات والاختبارات"],["results","النتائج"]];
-  frame(`<h2>${isAdmin?"لوحة الأدمن":"لوحة المدرب"}</h2><div class=tabs>${tabs.map(t=>`<button data-t=${t[0]} class="${t[0]===tab?"on":""}">${t[1]}</button>`).join("")}</div><div id=tb>جارٍ التحميل...</div>`);
+  const tabs=[...(isAdmin?[["trainee","المتدربون"],["trainer","المدربون"],["consultant","المستشارون"],["roles","الأدوار"]]:[]),["courses","الكورسات والاختبارات"],["results","النتائج"]];
+  frame(`<h2>${isAdmin?"لوحة الأدمن":ME.role==="consultant"?"لوحة المستشار":"لوحة المدرب"}</h2><div class=tabs>${tabs.map(t=>`<button data-t=${t[0]} class="${t[0]===tab?"on":""}">${t[1]}</button>`).join("")}</div><div id=tb>جارٍ التحميل...</div>`);
   app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>staffView(b.dataset.t));
   const tb=$("#tb");
-  if(tab==="trainee"||tab==="trainer")await peopleTab(tb,tab);
+  if(tab==="trainee"||tab==="trainer"||tab==="consultant")await peopleTab(tb,tab);
+  else if(tab==="roles"&&isAdmin)await rolesTab(tb);
   else if(tab==="courses")await coursesTab(tb);
   else await resultsTab(tb);
 }
 
+/* ---------- images (compressed in the browser, stored inside the Firestore document, no Storage plan needed) ---------- */
+function shrink(file,W,H,q){return new Promise((ok,no)=>{
+  if(!file||!/^image\//.test(file.type)){no(new Error("type"));return}
+  const im=new Image(),u=URL.createObjectURL(file);
+  im.onload=()=>{const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+    const r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+    URL.revokeObjectURL(u);ok(cv.toDataURL("image/jpeg",q))};
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("load"))};im.src=u})}
+const avatar=(u,sz)=>u.img?`<img src="${u.img}" alt="" style="width:${sz}px;height:${sz}px;border-radius:50%;object-fit:cover;border:2px solid #62ba47">`:`<span style="display:inline-flex;width:${sz}px;height:${sz}px;border-radius:50%;background:#59595b;color:#fff;align-items:center;justify-content:center;font-weight:700">${esc((u.name||"?").trim().charAt(0))}</span>`;
+
+const ROLE_LBL={trainee:"متدرب",trainer:"مدرب",consultant:"مستشار",admin:"أدمن"};
+async function rolesTab(tb){
+  const list=(await API.listAll()).sort((a,b)=>(a.email===ADMIN_EMAIL?-1:b.email===ADMIN_EMAIL?1:0)||String(a.name).localeCompare(String(b.name),"ar"));
+  tb.innerHTML=`<div class=card><h3 style="margin-top:0">الأدوار (${list.length})</h3><table><tr><th>الاسم</th><th>الإيميل</th><th>الدور الحالي</th><th>تغيير الدور</th></tr>${list.map(u=>{
+    const perm=u.email===ADMIN_EMAIL,self=u.uid===ME.uid;
+    const ctl=perm?`<span class=mut>الأدمن الأساسي، لا يمكن تغيير دوره</span>`:self?`<span class=mut>لا يمكنك تغيير دورك بنفسك</span>`:`<select data-r="${esc(u.uid)}" style="width:auto;display:inline-block">${Object.keys(ROLE_LBL).map(k=>`<option value=${k} ${k===u.role?"selected":""}>${ROLE_LBL[k]}</option>`).join("")}</select> <button class=sec data-sv="${esc(u.uid)}" style="padding:4px 10px;font-size:13px">حفظ</button> <span class=mut data-m="${esc(u.uid)}"></span>`;
+    return `<tr><td>${esc(u.name)}</td><td dir=ltr>${esc(u.email)}</td><td><span class=pill>${ROLE_LBL[u.role]||esc(u.role)}</span></td><td>${ctl}</td></tr>`}).join("")}</table><p class=mut>الأدمن يقدر يغيّر دور أي شخص (متدرب، مدرب، مستشار، أدمن) في أي اتجاه، ماعدا الأدمن الأساسي. الأدمن الجديد يشوف كل الصفحات ويقدر يغيّر الأدوار. المتدرب والمدرب والمستشار ما يقدروش يغيّروا أي دور.</p></div>`;
+  tb.querySelectorAll("[data-sv]").forEach(b=>b.onclick=async()=>{
+    const uid=b.dataset.sv,u=list.find(x=>x.uid===uid),sel=tb.querySelector(`[data-r="${uid}"]`),nr=sel.value;
+    if(nr===u.role)return;
+    if(!confirm(`تغيير دور ${u.name} من ${ROLE_LBL[u.role]} إلى ${ROLE_LBL[nr]}؟`+(nr==="admin"?"\nالأدمن يقدر يدير كل المستخدمين والأدوار.":"")))return;
+    b.disabled=true;const m=tb.querySelector(`[data-m="${uid}"]`);
+    try{await API.setRole(uid,nr);m.textContent="تم ✓";await rolesTab(tb)}catch(e){b.disabled=false;m.textContent="تعذّر الحفظ"}});
+}
+
 async function peopleTab(tb,role){
   const [list,cs]=await Promise.all([API.listUsers(role),API.listCourses()]);
-  const lbl=role==="trainee"?"متدرب":"مدرب";
+  const lbl=role==="trainee"?"متدرب":role==="consultant"?"مستشار":"مدرب";const hasPh=role!=="trainee",noCs=role==="consultant";
   tb.innerHTML=`<div class=card><h3 style="margin-top:0">إضافة ${lbl}</h3><form id=af><div class=row2><div><label>الاسم *</label><input name=name required></div><div><label>التليفون *</label><input name=phone required></div></div><label>الإيميل * (هيوصله رابط يعيّن بيه كلمة المرور بنفسه)</label><input name=email type=email required>
-  <label>${role==="trainee"?"الكورسات المسجل فيها":"الكورسات التي يدرّسها"}</label><div>${cs.map(c=>`<label style="display:inline-block;margin-left:14px"><input type=checkbox name=cs value="${esc(c.id)}" style="width:auto;margin:0 0 0 4px">${esc(c.title)}</label>`).join("")||"<span class=mut>أضف كورسًا أولًا من تبويب الكورسات</span>"}</div>
+  ${noCs?"":`<label>${role==="trainee"?"الكورسات المسجل فيها":"الكورسات التي يدرّسها"}</label>`}<div>${noCs?"":cs.map(c=>`<label style="display:inline-block;margin-left:14px"><input type=checkbox name=cs value="${esc(c.id)}" style="width:auto;margin:0 0 0 4px">${esc(c.title)}</label>`).join("")||"<span class=mut>أضف كورسًا أولًا من تبويب الكورسات</span>"}</div>
   <br><button type=submit>إضافة وإرسال رابط كلمة المرور</button> <span id=am class=mut></span></form></div>
-  <div class=card><h3 style="margin-top:0">${role==="trainee"?"المتدربون":"المدربون"} (${list.length})</h3><table><tr><th>الاسم</th><th>التليفون</th><th>الإيميل</th><th>الكورسات</th><th>كلمة المرور</th></tr>${list.map(u=>`<tr><td>${esc(u.name)}</td><td dir=ltr>${esc(u.phone)}</td><td dir=ltr>${esc(u.email)}</td><td>${(u.courses||[]).map(i=>`<span class=pill>${esc((cs.find(c=>c.id===i)||{}).title||i)}</span>`).join("")}</td><td><button class=sec data-rs="${esc(u.email)}" style="padding:4px 10px;font-size:13px">إعادة إرسال رابط كلمة المرور</button></td></tr>`).join("")}</table><p class=mut>كلمات المرور لا تُعرض لأي أحد (حتى الأدمن). لو المتدرب نسيها أو ما وصلهوش الرابط، اضغط الزر ويوصله رابط جديد على إيميله.</p></div>`;
+  <div class=card><h3 style="margin-top:0">${role==="trainee"?"المتدربون":role==="consultant"?"المستشارون":"المدربون"} (${list.length})</h3><table><tr>${hasPh?"<th>الصورة</th>":""}<th>الاسم</th><th>التليفون</th><th>الإيميل</th><th>الكورسات</th><th>كلمة المرور</th></tr>${list.map(u=>`<tr>${hasPh?`<td>${avatar(u,48)}<br><label class=sec style="display:inline-block;cursor:pointer;padding:2px 8px;font-size:12px;margin-top:4px;border:1px solid #59595b;border-radius:8px">رفع صورة<input type=file accept="image/*" data-ph="${esc(u.uid)}" style="display:none"></label></td>`:""}<td>${esc(u.name)}</td><td dir=ltr>${esc(u.phone)}</td><td dir=ltr>${esc(u.email)}</td><td>${(u.courses||[]).map(i=>`<span class=pill>${esc((cs.find(c=>c.id===i)||{}).title||i)}</span>`).join("")}</td><td><button class=sec data-rs="${esc(u.email)}" style="padding:4px 10px;font-size:13px">إعادة إرسال رابط كلمة المرور</button></td></tr>`).join("")}</table><p class=mut>كلمات المرور لا تُعرض لأي أحد (حتى الأدمن). لو المتدرب نسيها أو ما وصلهوش الرابط، اضغط الزر ويوصله رابط جديد على إيميله.</p></div>`;
+  tb.querySelectorAll("[data-ph]").forEach(i=>i.onchange=async()=>{const f=i.files[0];if(!f)return;
+    try{const img=await shrink(f,300,300,.82);await API.updateUser(i.dataset.ph,{img});await peopleTab(tb,role)}catch(e){alert("تعذّر رفع الصورة. اختار صورة JPG أو PNG.")}});
   tb.querySelectorAll("[data-rs]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await API.reset(b.dataset.rs);b.textContent="تم الإرسال ✓"}catch(e){b.disabled=false;b.textContent="تعذّر الإرسال"}});
   $("#af").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),b=e.target.querySelector("button");b.disabled=true;$("#am").textContent="جاري الإضافة...";
     try{await API.addUser({role,name:f.get("name").trim(),phone:f.get("phone").trim(),email:f.get("email").trim().toLowerCase(),courses:f.getAll("cs"),seq:list.length+1});await peopleTab(tb,role)}
@@ -274,9 +307,9 @@ async function peopleTab(tb,role){
 
 async function coursesTab(tb){
   const cs=await API.listCourses();
-  tb.innerHTML=`<div class=card><button id=nc>+ كورس جديد</button></div>${cs.map(c=>`<div class=card style="display:flex;justify-content:space-between;align-items:center"><div><b>${esc(c.title)}</b><div class=mut>${(c.lectures||[]).length} محاضرة · ${(c.questions||[]).length} سؤال</div></div><button class=sec data-e="${esc(c.id)}">تعديل</button></div>`).join("")}<div id=ed></div>`;
+  tb.innerHTML=`<div class=card><button id=nc>+ كورس جديد</button></div>${cs.map(c=>`<div class=card style="display:flex;justify-content:space-between;align-items:center;gap:12px">${c.img?`<img src="${c.img}" alt="" style="width:96px;height:54px;object-fit:cover;border-radius:8px">`:""}<div style="flex:1"><b>${esc(c.title)}</b><div class=mut>${(c.lectures||[]).length} محاضرة · ${(c.questions||[]).length} سؤال</div></div><button class=sec data-e="${esc(c.id)}">تعديل</button></div>`).join("")}<div id=ed></div>`;
   const edit=c=>{c=c||{id:slug(),title:"",lectures:[],questions:[],pass:60,attempts:3};
-    $("#ed").innerHTML=`<div class=card><h3 style="margin-top:0">${c.title?"تعديل":"كورس جديد"}</h3><form id=cf><label>اسم الكورس *</label><input name=title required value="${esc(c.title)}">
+    $("#ed").innerHTML=`<div class=card><h3 style="margin-top:0">${c.title?"تعديل":"كورس جديد"}</h3><form id=cf><label>صورة غلاف الكورس (اختياري)</label><div id=ci style="margin-bottom:10px"></div><input type=file id=cif accept="image/*"><div class=mut>الصورة بتتصغّر تلقائيًا (800×450) قبل الحفظ.</div><label>اسم الكورس *</label><input name=title required value="${esc(c.title)}">
     <label>صيغة مدة الدورة على الشهادة</label><select name=mode><option value=range ${c.mode!=="month"?"selected":""}>من تاريخ إلى تاريخ</option><option value=month ${c.mode==="month"?"selected":""}>في شهر معين</option></select>
     <div class=row2><div><label>الشهر (لو اخترت "في شهر")</label><input name=month type=month value="${esc(c.month||"")}"></div><div></div></div>
     <div class=row2><div><label>مدرب الكورس (يوقّع على الشهادة)</label><input name=s2 value="${esc(c.s2||"")}" placeholder="م/ لميس فايز"></div><div><label>وظيفته (افصل الأسطر بعلامة |)</label><input name=s2t value="${esc(c.s2t||"")}" placeholder="محلل نظم وأعمال"></div></div>
@@ -285,8 +318,10 @@ async function coursesTab(tb){
     <div class=row2><div><label>درجة النجاح %</label><input name=pass type=number min=1 max=100 value="${c.pass||60}"></div><div><label>عدد المحاولات</label><input name=att type=number min=1 value="${c.attempts||3}"></div></div>
     <label>أسئلة الاختبار (اختيار من متعدد): سطر للسؤال ثم سطر لكل اختيار، والإجابة الصح قبلها *، وسطر فاضي بين الأسئلة</label><textarea name=qs rows=9 dir=auto>${esc(showQs(c.questions))}</textarea>
     <button type=submit>حفظ</button> <span id=cm class=mut></span></form></div>`;
+    let img=c.img||"";const showImg=()=>{$("#ci").innerHTML=img?`<img src="${img}" alt="" style="max-width:320px;width:100%;border-radius:10px;display:block"><button type=button class=sec id=cir style="margin-top:6px;padding:4px 10px;font-size:13px">إزالة الصورة</button>`:"";const r=$("#cir");if(r)r.onclick=()=>{img="";showImg()}};showImg();
+    $("#cif").onchange=async()=>{const f=$("#cif").files[0];if(!f)return;try{img=await shrink(f,800,450,.8);showImg()}catch(e){alert("تعذّر قراءة الصورة. اختار صورة JPG أو PNG.")}};
     $("#cf").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
-      await API.saveCourse({id:c.id,title:f.get("title").trim(),from:f.get("from"),to:f.get("to"),mode:f.get("mode"),month:f.get("month"),s2:f.get("s2").trim(),s2t:f.get("s2t").trim(),mid:f.get("mid").trim()||"T",code:f.get("code").trim(),lectures:parseLectures(f.get("lec")),pass:+f.get("pass"),attempts:+f.get("att"),questions:parseQs(f.get("qs"))});$("#cm").textContent="تم الحفظ";setTimeout(()=>coursesTab(tb),600)};
+      await API.saveCourse({img,id:c.id,title:f.get("title").trim(),from:f.get("from"),to:f.get("to"),mode:f.get("mode"),month:f.get("month"),s2:f.get("s2").trim(),s2t:f.get("s2t").trim(),mid:f.get("mid").trim()||"T",code:f.get("code").trim(),lectures:parseLectures(f.get("lec")),pass:+f.get("pass"),attempts:+f.get("att"),questions:parseQs(f.get("qs"))});$("#cm").textContent="تم الحفظ";setTimeout(()=>coursesTab(tb),600)};
     $("#ed").scrollIntoView()};
   $("#nc").onclick=()=>edit();
   tb.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>edit(cs.find(c=>c.id===b.dataset.e)));
