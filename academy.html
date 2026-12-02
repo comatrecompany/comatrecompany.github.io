@@ -118,6 +118,66 @@ if(DEMO){
 const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);return m?m[1]:""};
 function parseLectures(t){return t.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split("|");return{t:(p[0]||"").trim(),yt:(p[1]||"").trim()}})}
 function showLectures(a){return (a||[]).map(l=>l.t+" | "+l.yt).join("\n")}
+/* ===== رفع ملف الأسئلة (Word / PDF / نص) ===== */
+const QI={
+ dig:s=>s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)),
+ let:t=>{t=(t||"").trim();if(/^[1-5٠-٥]$/.test(t))return +QI.dig(t)-1;const m={"أ":0,"ا":0,"إ":0,"آ":0,"ب":1,"ج":2,"د":3,"ه":4,"هـ":4,"ھ":4,a:0,b:1,c:2,d:3,e:4};const k=t.toLowerCase();return k in m?m[k]:(t in m?m[t]:-1)},
+ async inflate(u8){const ds=new DecompressionStream("deflate-raw");const w=ds.writable.getWriter();w.write(u8);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer())},
+ async unzip(buf,want){const v=new DataView(buf),u=new Uint8Array(buf);let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--){if(v.getUint32(i,true)===0x06054b50){e=i;break}}if(e<0)throw new Error("zip");const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);const out={};
+  for(let k=0;k<n;k++){if(v.getUint32(p,true)!==0x02014b50)break;const comp=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true);const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));p+=46+nl+el+cl;
+   if(want.includes(name)){const ln=v.getUint16(off+26,true),le=v.getUint16(off+28,true),st=off+30+ln+le;let d=u.subarray(st,st+cs);if(comp===8)d=await QI.inflate(d);out[name]=new TextDecoder("utf-8").decode(d)}}
+  return out},
+ async docx(f){const z=await QI.unzip(await f.arrayBuffer(),["word/document.xml","word/numbering.xml","word/styles.xml"]);if(!z["word/document.xml"])throw new Error("docx");
+  const P=s=>new DOMParser().parseFromString(s,"application/xml"),doc=P(z["word/document.xml"]);
+  const fmt={};if(z["word/numbering.xml"]){const nx=P(z["word/numbering.xml"]);const abs={};[...nx.getElementsByTagName("w:abstractNum")].forEach(a=>{const id=a.getAttribute("w:abstractNumId");abs[id]={};[...a.getElementsByTagName("w:lvl")].forEach(l=>{const nf=l.getElementsByTagName("w:numFmt")[0];abs[id][l.getAttribute("w:ilvl")]=nf?nf.getAttribute("w:val"):"decimal"})});
+   [...nx.getElementsByTagName("w:num")].forEach(n=>{const a=n.getElementsByTagName("w:abstractNumId")[0];fmt[n.getAttribute("w:numId")]=a?abs[a.getAttribute("w:val")]||{}:{}})}
+  const sty={};if(z["word/styles.xml"]){[...P(z["word/styles.xml"]).getElementsByTagName("w:style")].forEach(st=>{const n=st.getElementsByTagName("w:numPr")[0];if(n)sty[st.getAttribute("w:styleId")]=n})}
+  const cnt={},AR=["أ","ب","ج","د","ه","و","ز"],lines=[];
+  [...doc.getElementsByTagName("w:p")].forEach(p=>{let t="";const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType!==1)return;const nm=c.nodeName;if(nm==="w:t")t+=c.textContent;else if(nm==="w:tab")t+=" ";else if(nm==="w:br")t+="\n";else walk(c)})};walk(p);
+   let np=p.getElementsByTagName("w:numPr")[0];if(!np){const ps=p.getElementsByTagName("w:pStyle")[0];if(ps&&sty[ps.getAttribute("w:val")])np=sty[ps.getAttribute("w:val")]};let lab="";if(np&&t.trim()){const il=(np.getElementsByTagName("w:ilvl")[0]||{getAttribute:()=>"0"}).getAttribute("w:val")||"0",ni=(np.getElementsByTagName("w:numId")[0]||{getAttribute:()=>"0"}).getAttribute("w:val");const key=ni+"_"+il;cnt[key]=(cnt[key]||0)+1;Object.keys(cnt).forEach(k=>{const[a,b]=k.split("_");if(a===ni&&+b>+il)cnt[k]=0});const nf=(fmt[ni]||{})[il]||"decimal",c=cnt[key];
+    lab=/bullet/.test(nf)?"- ":/alpha|letter|abjad|hindi|arabic/i.test(nf)&&!/decimal/i.test(nf)?(AR[c-1]||c)+") ":c+". "}
+   t.split("\n").forEach((x,i)=>lines.push(i===0?lab+x:x))});
+  return lines.join("\n")},
+ fixPdf:t=>t.normalize("NFKC").replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,"").replace(/ا([إأآ])ل/g,"ال$1").split("\n").map(l=>{const m=l.match(/^(.*\S)\s+(\d+)\s*[\.\)]\s*$/);return m&&!/^\s*\d/.test(l)?m[2]+". "+m[1]:l}).join("\n"),
+ async pdf(f){if(!window.pdfjsLib){await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";s.onload=ok;s.onerror=()=>no(new Error("pdfjs"));document.head.appendChild(s)});pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"}
+  const d=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;const out=[];
+  for(let i=1;i<=d.numPages;i++){const c=await (await d.getPage(i)).getTextContent();let y=null,l="";c.items.forEach(it=>{const yy=Math.round(it.transform[5]);if(y!==null&&Math.abs(yy-y)>4){out.push(l);l=""}y=yy;l+=it.str+(it.hasEOL?"\n":"")});out.push(l)}
+  return QI.fixPdf(out.join("\n"))},
+ async read(f){const n=f.name.toLowerCase();if(n.endsWith(".docx"))return QI.docx(f);if(n.endsWith(".pdf"))return QI.pdf(f);if(n.endsWith(".doc"))throw new Error("doc");return await f.text()},
+ qs(text){const L=QI.dig(text.replace(/\r/g,"")).split("\n"),Q=[];let cur=null,blank=true;
+  const ANS=/^\s*(?:الإجابة|الاجابة|الإجابه|الاجابه|الجواب|الإجابة الصحيحة|answer|ans|correct)\s*(?:الصحيحة)?\s*[:：\-=]\s*(.+)$/i,CH=/^\s*[\(\[]?\s*(أ|ا|ب|ج|د|ه|هـ|[A-Ea-e])\s*[\)\]\.\-–:]\s*(.+)$/,QN=/^\s*\(?(\d+)\s*[\)\.\-–:]\s*(.+)$/;
+  const addOpt=s=>{let ok=false;s=s.trim().replace(/^[-•]\s+/,"");if(/^[\*✓✔]/.test(s)){ok=true;s=s.replace(/^[\*✓✔]+\s*/,"")}if(/[✓✔]\s*$/.test(s)){ok=true;s=s.replace(/\s*[✓✔]+\s*$/,"")}cur.opts.push(s);if(ok)cur.a=cur.opts.length-1};
+  L.forEach(raw=>{const s=raw.trim();if(!s){blank=true;return}
+   let m;if(cur&&(m=s.match(ANS))){cur.tok=m[1].trim();blank=false;return}
+   if(cur&&(m=s.match(CH))){addOpt(m[2]);blank=false;return}
+   if((m=s.match(QN))&&!(cur&&cur.opts.length===0&&!/[؟?]/.test(cur.q)&&false)){cur={q:m[2].trim(),opts:[],a:-1,tok:""};Q.push(cur);blank=false;return}
+   if(!cur||(blank&&cur.opts.length>=2)){cur={q:s,opts:[],a:-1,tok:""};Q.push(cur);blank=false;return}
+   if(cur.opts.length===0&&!/[؟?]\s*$/.test(cur.q)&&!blank&&Q.length&&/[،,]$/.test(cur.q)){cur.q+=" "+s;blank=false;return}
+   addOpt(s);blank=false});
+  Q.forEach(q=>{if(q.a<0&&q.tok){let i=QI.let(q.tok);if(i<0||i>=q.opts.length){const k=q.opts.findIndex(o=>o.replace(/^\*/,"").trim()===q.tok);i=k}q.a=i<q.opts.length?i:-1}});
+  return Q.filter(q=>q.opts.length>=2)},
+ ans(text){const t=QI.dig(text),r={};const re=/(\d+)\s*[\)\.\-–:=،]?\s*([أ-يA-Ea-e]|[1-5])(?![\u0621-\u064AA-Za-z0-9])/g;let m;while((m=re.exec(t))){const i=QI.let(m[2]);if(i>=0)r[+m[1]]=i}return r},
+ async run(files){const info=[];const items=[];for(const f of files){let t;try{t=await QI.read(f)}catch(e){return{err:e.message==="doc"?"ملف .doc القديم مش مدعوم. احفظه كـ docx أو PDF.":e.message==="pdfjs"?"مفيش إنترنت لقراءة الـ PDF. جرّب ملف Word.":"تعذّرت قراءة الملف "+f.name}}items.push({f,t,q:QI.qs(t),a:QI.ans(t)})}
+  let qi=items[0],ai=null;if(items.length>1){items.sort((x,y)=>y.q.length-x.q.length);qi=items[0];ai=items[1]}
+  const Q=qi.q.map(q=>({...q}));if(ai){const A=ai.a;Q.forEach((q,i)=>{if(A[i+1]!==undefined&&A[i+1]<q.opts.length)q.a=A[i+1]})}
+  return{Q,qf:qi.f.name,af:ai?ai.f.name:"",raw:qi.t}}
+};
+function qiBind(box,ta){
+ const pv=box.querySelector("#qpv"),S={Q:null,A:null,qf:"",af:""};
+ const pick=(btn,inp,kind)=>{btn.onclick=()=>inp.click();inp.onchange=async()=>{const f=inp.files[0];inp.value="";if(!f)return;pv.innerHTML="<p class=mut>جاري قراءة الملف...</p>";let t;try{t=await QI.read(f)}catch(e){pv.innerHTML=`<p class=bad>${esc(e.message==="doc"?"ملف .doc القديم مش مدعوم. احفظه كـ docx أو PDF.":e.message==="pdfjs"?"مفيش إنترنت لقراءة الـ PDF. جرّب ملف Word.":"تعذّرت قراءة الملف")}</p>`;return}
+  if(kind==="q"){S.Q=QI.qs(t);S.qf=f.name;if(!S.Q.length){pv.innerHTML="<p class=bad>ما لقيتش أسئلة في الملف. اكتب كل سؤال في سطر وتحته الاختيارات (أ) ب) ج))، أو حط * قبل الإجابة الصح.</p>";S.Q=null;return}}
+  else{S.A=QI.ans(t);S.af=f.name;if(!Object.keys(S.A).length){pv.innerHTML="<p class=bad>ما لقيتش إجابات في الملف. اكتبها بالشكل ده: 1-ب  2-ج  3-أ (كل رقم وبجانبه حرف الإجابة).</p>";S.A=null;return}}
+  render()}};
+ pick(box.querySelector("#qup"),box.querySelector("#qf"),"q");pick(box.querySelector("#qua"),box.querySelector("#qfa"),"a");
+ function render(){let Q=S.Q?S.Q.map(q=>({...q})):parseQs(ta.value).map(q=>({...q}));
+  if(!Q.length){pv.innerHTML="<p class=bad>ارفع ملف الأسئلة الأول.</p>";return}
+  if(S.A)Q.forEach((q,i)=>{const a=S.A[i+1];if(a!==undefined&&a<q.opts.length)q.a=a});
+  const bad=Q.map((q,i)=>q.a<0?i+1:0).filter(Boolean),extra=S.A?Object.keys(S.A).filter(k=>+k>Q.length).length:0;
+  pv.innerHTML=`<div class=card style="border:2px solid #62ba47"><h3 style="margin-top:0">معاينة الاختبار: ${Q.length} سؤال</h3><p class=mut>${S.qf?"ملف الأسئلة: "+esc(S.qf)+" ":""}${S.af?"| ملف الإجابات: "+esc(S.af):""}</p>${bad.length?`<p class=bad>أسئلة من غير إجابة صحيحة: ${bad.join("، ")}. ارفع ملف الإجابات (أو علّم الإجابة بـ * في ملف الأسئلة).</p>`:`<p class=ok>كل الأسئلة ليها إجابة صحيحة.</p>`}${extra?`<p class=bad>في ${extra} إجابة زيادة عن عدد الأسئلة.</p>`:""}<div style="max-height:260px;overflow:auto">${Q.map((q,i)=>`<div class=q><b>${i+1}. ${esc(q.q)}</b>${q.opts.map((o,j)=>`<div style="padding:2px 10px;${j===q.a?"color:#2d6a2a;font-weight:700":""}">${j===q.a?"✓ ":"• "}${esc(o)}</div>`).join("")}</div>`).join("")}</div><p><button type=button id=qok ${bad.length?"disabled":""}>استخدم الاختبار ده</button> <button type=button class=sec id=qno>إلغاء</button></p><p class=mut>بعد الاستخدام اضغط "حفظ". الإجابات الصح بتتحفظ مع الكورس ومتتعرضش للمتدرب وهو بيحل.</p></div>`;
+  pv.querySelector("#qno").onclick=()=>{S.Q=S.A=null;pv.innerHTML=""};
+  pv.querySelector("#qok").onclick=()=>{if(S.Q&&ta.value.trim()&&!confirm("ده هيستبدل الأسئلة الحالية. متأكد؟"))return;ta.value=showQs(Q.map(q=>({q:q.q,opts:q.opts,a:q.a})));S.Q=S.A=null;pv.innerHTML=`<p class=ok>تم وضع ${Q.length} سؤال في الخانة. اضغط "حفظ" عشان يتحفظوا.</p>`}}
+}
+
 function parseQs(t){return t.split(/\n\s*\n/).map(b=>b.split("\n").map(x=>x.trim()).filter(Boolean)).filter(b=>b.length>=3).map(b=>{let a=0;const opts=b.slice(1).map((o,i)=>{if(o.startsWith("*")){a=i;return o.slice(1).trim()}return o});return{q:b[0],opts,a}})}
 function showQs(a){return (a||[]).map(q=>q.q+"\n"+q.opts.map((o,i)=>(i===q.a?"*":"")+o).join("\n")).join("\n\n")}
 const slug=t=>"c"+Date.now().toString(36);
@@ -176,7 +236,7 @@ function examView(c,p){
   $("#f").onsubmit=async e=>{e.preventDefault();
     let ok=0;c.questions.forEach((q,i)=>{const v=app.querySelector(`input[name=q${i}]:checked`);if(v&&+v.value===q.a)ok++});
     const score=Math.round(ok/c.questions.length*100),pass=score>=(c.pass||60);
-    p.attempts=[...(p.attempts||[]),{score,ts:Date.now()}];
+    p.attempts=[...(p.attempts||[]),{score,ok,n:c.questions.length,ts:Date.now()}];
     if(pass){p.passed=true;p.approved=false}
     await API.saveProgress(p);
     $("#f").style.display="none";
@@ -319,9 +379,9 @@ async function peopleTab(tb,role){
 
 async function coursesTab(tb){
   const cs=await API.listCourses();
-  tb.innerHTML=`<div class=card><button id=nc>+ كورس جديد</button></div>${cs.map(c=>`<div class=card style="display:flex;justify-content:space-between;align-items:center;gap:12px">${c.img?`<img src="${c.img}" alt="" style="width:96px;height:54px;object-fit:cover;border-radius:8px">`:""}<div style="flex:1"><b>${esc(c.title)}</b><div class=mut>${(c.lectures||[]).length} محاضرة · ${(c.questions||[]).length} سؤال</div></div><button class=sec data-e="${esc(c.id)}">تعديل</button></div>`).join("")}<div id=ed></div>`;
-  const edit=c=>{c=c||{id:slug(),title:"",lectures:[],questions:[],pass:60,attempts:3};
-    $("#ed").innerHTML=`<div class=card><h3 style="margin-top:0">${c.title?"تعديل":"كورس جديد"}</h3><form id=cf><label>صورة غلاف الكورس (اختياري)</label><div id=ci style="margin-bottom:10px"></div><input type=file id=cif accept="image/*"><div class=mut>الصورة بتتصغّر تلقائيًا (800×450) قبل الحفظ.</div><label>اسم الكورس *</label><input name=title required value="${esc(c.title)}">
+  tb.innerHTML=`<div class=card><button id=nc>+ كورس جديد</button> <button id=ne>+ اختبار</button></div>${cs.map(c=>`<div class=card style="display:flex;justify-content:space-between;align-items:center;gap:12px">${c.img?`<img src="${c.img}" alt="" style="width:96px;height:54px;object-fit:cover;border-radius:8px">`:""}<div style="flex:1"><b>${esc(c.title)}</b><div class=mut>${(c.lectures||[]).length} محاضرة · ${(c.questions||[]).length} سؤال</div></div><button class=sec data-e="${esc(c.id)}">تعديل</button></div>`).join("")}<div id=ed></div>`;
+  const edit=(c,x)=>{c=c||{id:slug(),title:"",lectures:[],questions:[],pass:60,attempts:3};
+    $("#ed").innerHTML=`<div class=card><h3 style="margin-top:0">${x?"إضافة اختبار لكورس موجود":c.title?"تعديل":"كورس جديد"}</h3>${x?`<label>اختر الكورس *</label><select id=xs>${cs.map(k=>`<option value="${esc(k.id)}"${k.id===c.id?" selected":""}>${esc(k.title)}</option>`).join("")}</select><div class=mut style="margin:6px 0 10px">بيانات الكورس ظاهرة تحت وتقدر تعدلها، والاختبار في آخر النموذج. حفظ الاختبار بيستبدل اختبار الكورس الحالي.</div>`:""}<form id=cf><label>صورة غلاف الكورس (اختياري)</label><div id=ci style="margin-bottom:10px"></div><input type=file id=cif accept="image/*"><div class=mut>الصورة بتتصغّر تلقائيًا (800×450) قبل الحفظ.</div><label>اسم الكورس *</label><input name=title required value="${esc(c.title)}">
     <label>صيغة مدة الدورة على الشهادة</label><select name=mode><option value=range ${c.mode!=="month"?"selected":""}>من تاريخ إلى تاريخ</option><option value=month ${c.mode==="month"?"selected":""}>في شهر معين</option></select>
     <div class=row2><div><label>الشهر (لو اخترت "في شهر")</label><input name=month type=month value="${esc(c.month||"")}"></div><div></div></div>
     <div class=row2><div><label>مدرب الكورس (يوقّع على الشهادة)</label><input name=s2 value="${esc(c.s2||"")}" placeholder="م/ لميس فايز"></div><div><label>وظيفته (افصل الأسطر بعلامة |)</label><input name=s2t value="${esc(c.s2t||"")}" placeholder="محلل نظم وأعمال"></div></div>
@@ -329,21 +389,29 @@ async function coursesTab(tb){
     <div class=row2><div><label>تاريخ بداية الكورس</label><input name=from type=date value="${esc(c.from||"")}"></div><div><label>تاريخ نهايته</label><input name=to type=date value="${esc(c.to||"")}"></div></div><label>كود الكورس في الرقم التسلسلي (مثال 02)</label><input name=code value="${esc(c.code||"01")}"><label>المحاضرات (سطر لكل محاضرة: العنوان | رابط يوتيوب)</label><textarea name=lec rows=5 dir=auto>${esc(showLectures(c.lectures))}</textarea>
     <div class=row2><div><label>درجة النجاح %</label><input name=pass type=number min=1 max=100 value="${c.pass||60}"></div><div><label>عدد المحاولات</label><input name=att type=number min=1 value="${c.attempts||3}"></div></div>
     <label>أسئلة الاختبار (اختيار من متعدد): سطر للسؤال ثم سطر لكل اختيار، والإجابة الصح قبلها *، وسطر فاضي بين الأسئلة</label><textarea name=qs rows=9 dir=auto>${esc(showQs(c.questions))}</textarea>
-    <button type=submit>حفظ</button> <span id=cm class=mut></span></form></div>`;
+    <button type=submit>حفظ</button> <button type=button class=sec id=qup>📎 رفع ملف الأسئلة والاختيارات</button> <button type=button class=sec id=qua>📎 رفع ملف الإجابات</button><input type=file id=qf accept=".docx,.pdf,.txt" style="display:none"><input type=file id=qfa accept=".docx,.pdf,.txt" style="display:none"> <span id=cm class=mut></span><div class=mut style="margin-top:6px">ملف الأسئلة والاختيارات (Word أو PDF أو نص) هو اللي بيظهر للمتدرب. ملف الإجابات منفصل (مثال: 1-ب  2-ج  3-أ) ومحدش بيشوفه. أو ممكن الإجابات تكون جوه ملف الأسئلة (سطر "الإجابة: ب" أو * قبل الاختيار).</div><div id=qpv style="margin-top:10px"></div></form></div>`;qiBind($("#cf"),$("#cf").elements.qs);if(x)$("#xs").onchange=()=>edit(cs.find(k=>k.id===$("#xs").value),1);
     let img=c.img||"";const showImg=()=>{$("#ci").innerHTML=img?`<img src="${img}" alt="" style="max-width:320px;width:100%;border-radius:10px;display:block"><button type=button class=sec id=cir style="margin-top:6px;padding:4px 10px;font-size:13px">إزالة الصورة</button>`:"";const r=$("#cir");if(r)r.onclick=()=>{img="";showImg()}};showImg();
     $("#cif").onchange=async()=>{const f=$("#cif").files[0];if(!f)return;try{img=await shrink(f,800,450,.8);showImg()}catch(e){alert("تعذّر قراءة الصورة. اختار صورة JPG أو PNG.")}};
     $("#cf").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
       await API.saveCourse({img,id:c.id,title:f.get("title").trim(),from:f.get("from"),to:f.get("to"),mode:f.get("mode"),month:f.get("month"),s2:f.get("s2").trim(),s2t:f.get("s2t").trim(),mid:f.get("mid").trim()||"T",code:f.get("code").trim(),lectures:parseLectures(f.get("lec")),pass:+f.get("pass"),attempts:+f.get("att"),questions:parseQs(f.get("qs"))});$("#cm").textContent="تم الحفظ";setTimeout(()=>coursesTab(tb),600)};
     $("#ed").scrollIntoView()};
   $("#nc").onclick=()=>edit();
+  $("#ne").onclick=()=>{if(!cs.length){alert("ضيف كورس الأول، وبعدين اعمل له اختبار.");return}edit(cs[0],1)};
   tb.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>edit(cs.find(c=>c.id===b.dataset.e)));
 }
 
 const autoSerial=(c,u)=>String(new Date().getFullYear()).slice(2)+"-"+(c.code||"01")+"-"+(c.mid||"T")+"-"+(u.seq||1);
-async function resultsTab(tb){
+async function resultsTab(tb,sel){
   const [ps,cs,us]=await Promise.all([API.listProgress(),API.listCourses(),API.listUsers("trainee")]);
-  tb.innerHTML=`<div class=card><table><tr><th>المتدرب</th><th>الكورس</th><th>المحاضرات</th><th>أفضل درجة</th><th>الحالة</th><th>الشهادة</th></tr>${ps.map(p=>{const u=us.find(x=>x.uid===p.uid)||{},c=cs.find(x=>x.id===p.courseId)||{};const best=Math.max(0,...(p.attempts||[]).map(a=>a.score));
-    return `<tr><td>${esc(u.name||"")}</td><td>${esc(c.title||p.courseId)}</td><td>${(p.done||[]).length}/${(c.lectures||[]).length}</td><td>${(p.attempts||[]).length?best+"%":"-"}</td><td class="${p.passed?"ok":""}">${p.passed?"ناجح":"جارٍ"}</td><td>${p.passed?`<button data-ap="${esc(p.uid+"_"+p.courseId)}" style="padding:4px 10px;font-size:13px">${p.approved?"عرض / PDF":"مراجعة واعتماد"}</button>${p.approved?`<div dir=ltr class=muted>${esc(p.cert||"")}</div>`:""}`:""}</td></tr>`}).join("")||"<tr><td colspan=6 class=mut>لا توجد نتائج بعد.</td></tr>"}</table></div>`;
+  const ex=cs.filter(c=>(c.questions||[]).length||ps.some(p=>p.courseId===c.id));
+  const cid=sel||(ex[0]||{}).id,c=ex.find(k=>k.id===cid)||{},pm=c.pass||60,n=(c.questions||[]).length;
+  const rows=ps.filter(p=>p.courseId===cid&&(p.attempts||[]).length).map(p=>{const u=us.find(x=>x.uid===p.uid)||{};
+    const b=p.attempts.reduce((m,a)=>a.score>m.score?a:m,p.attempts[0]);const tot=b.n||n,ok=b.ok!=null?b.ok:Math.round(b.score*tot/100);
+    return {p,u,b,tot,ok,pass:b.score>=pm}}).sort((x,y)=>y.b.score-x.b.score);
+  tb.innerHTML=`<div class=card><label>لوحة نتائج الاختبار</label><select id=rx>${ex.map(k=>`<option value="${esc(k.id)}"${k.id===cid?" selected":""}>${esc(k.title)}</option>`).join("")}</select>
+  <div class=mut style="margin:8px 0">درجة النجاح اللي حددها المدرب: <b>${pm}%</b> &nbsp;|&nbsp; عدد المتدربين: <b>${rows.length}</b> &nbsp;|&nbsp; حققوا النجاح: <b class=ok>${rows.filter(r=>r.pass).length}</b></div>
+  <table><tr><th>الاسم</th><th>الدرجة</th><th>النسبة</th><th>المحاولات</th><th>الحالة</th><th>الشهادة</th></tr>${rows.map(r=>`<tr><td>${esc(r.u.name||"")}</td><td>${r.ok} من ${r.tot}</td><td class="${r.pass?"ok":"bad"}">${r.b.score}%</td><td>${r.p.attempts.length}</td><td class="${r.pass?"ok":""}">${r.pass?"ناجح":"لم يصل للنجاح"}</td><td>${r.pass?`<button data-ap="${esc(r.p.uid+"_"+r.p.courseId)}" style="padding:5px 12px;font-size:13px">${r.p.approved?"عرض / PDF":"استخراج الشهادة"}</button>${r.p.approved?`<div dir=ltr class=muted>${esc(r.p.cert||"")}</div>`:""}`:"<span class=mut>-</span>"}</td></tr>`).join("")||"<tr><td colspan=6 class=mut>لا توجد نتائج لهذا الاختبار بعد.</td></tr>"}</table></div>`;
+  if($("#rx"))$("#rx").onchange=()=>resultsTab(tb,$("#rx").value);
   tb.querySelectorAll("[data-ap]").forEach(b=>b.onclick=async()=>{const p=ps.find(x=>x.uid+"_"+x.courseId===b.dataset.ap),u=us.find(x=>x.uid===p.uid)||{},c=cs.find(x=>x.id===p.courseId)||{};
     const saved=p.approved?await API.getCert(p.cert):null,lock=!!p.approved;
     const ct=saved||{no:autoSerial(c,u),uid:p.uid,name:u.name||"",course:c.title||"",from:c.from||"",to:c.to||"",mode:c.mode||"range",month:c.month||"",tpl:"std",s2:c.s2||"",s2t:(c.s2t||"محلل نظم وأعمال")+"|مدرب كورس "+(c.title||"")};
@@ -360,10 +428,10 @@ async function resultsTab(tb){
     const cur=()=>{const f=new FormData($("#cf"));const o={...ct};for(const [k,v] of f.entries())o[k]=String(v).trim();return o};
     const pv=()=>{$("#pv").innerHTML=certHTML(cur())};pv();
     $("#cf").oninput=pv;$("#cf").onchange=pv;
-    $("#rb").onclick=()=>resultsTab(tb);
+    $("#rb").onclick=()=>resultsTab(tb,cid);
     if(lock)$("#dl2").onclick=async()=>{(await certPDF(ct)).save("شهادة-"+ct.no+".pdf")};
     else $("#okb").onclick=async()=>{const o=cur();if(!o.no||!o.name||!o.course){alert("الاسم والدورة والرقم مطلوبين");return}
-      $("#okb").disabled=true;p.approved=true;p.cert=o.no;await API.saveCert(o);await API.saveProgress(p);resultsTab(tb)};
+      $("#okb").disabled=true;p.approved=true;p.cert=o.no;await API.saveCert(o);await API.saveProgress(p);resultsTab(tb,cid)};
   });
 }
 
