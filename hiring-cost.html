@@ -137,6 +137,24 @@ header .ghost{
 footer{margin-top:22px;text-align:center;font-size:11.5px;color:#8b978f;line-height:1.8;padding:0 6px}
 footer b{color:var(--c)}
 @media (min-width:430px){.hero{padding-top:38px}.hero h1{font-size:30px}}
+
+/* mv layer v1 */
+html.cursor-dart,html.cursor-dart *{cursor:none!important}
+#mvDart{position:fixed;left:0;top:0;width:22px;height:22px;pointer-events:none;z-index:2147483646;opacity:1;transition:opacity .18s ease;will-change:transform}
+#mvDart svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.mv-tring{position:fixed;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid rgba(98,186,71,.9);border-radius:50%;pointer-events:none;z-index:2147483645;animation:mvRing .7s ease-out forwards}
+@keyframes mvRing{from{transform:scale(.4);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@keyframes mvUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes mvPop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.wrap>*{animation:mvUp .65s cubic-bezier(.2,.7,.2,1) both}
+.wrap>*:nth-child(2){animation-delay:.1s}
+.wrap>*:nth-child(3){animation-delay:.2s}
+.field{transition:box-shadow .2s ease,border-color .2s ease}
+.field:focus-within{box-shadow:0 0 0 3px rgba(98,186,71,.2)}
+button,.btn{transition:transform .18s ease,box-shadow .18s ease}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.16)}
+.mv-anim{animation:mvPop .5s ease both}
+@media (prefers-reduced-motion:reduce){.wrap>*,.mv-anim{animation:none}}
 </style>
 </head>
 <body>
@@ -364,6 +382,30 @@ footer b{color:var(--c)}
     });
   });
 })();
+</script>
+<div id="mvDart"></div>
+<script>
+(function(){try{
+var d=document.createElement('div');d.id='mvDart';
+d.innerHTML='<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#62ba47" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="#4e9e38"/></svg>';
+document.body.appendChild(d);
+if(window.matchMedia&&matchMedia('(hover:hover)').matches){
+document.documentElement.classList.add('cursor-dart');
+var TEXT='p,li,h1,h2,h3,h4,h5,input,textarea,select,label,.hint,.k,.v';
+document.addEventListener('mousemove',function(e){
+d.style.transform='translate3d('+(e.clientX-11)+'px,'+(e.clientY-11)+'px,0)';
+var t=e.target,over=t&&t.closest&&t.closest(TEXT);
+d.style.opacity=over?0:1;},{passive:true});
+}
+document.addEventListener('touchstart',function(e){var t=e.touches&&e.touches[0];if(!t)return;
+var r=document.createElement('span');r.className='mv-tring';r.style.left=t.clientX+'px';r.style.top=t.clientY+'px';
+document.body.appendChild(r);setTimeout(function(){r.parentNode&&r.parentNode.removeChild(r);},700);},{passive:true});
+var tot=document.getElementById('total');
+if(tot){var last=tot.textContent;
+new MutationObserver(function(){var now=tot.textContent;
+if(now!==last){last=now;tot.classList.remove('mv-anim');void tot.offsetWidth;tot.classList.add('mv-anim');}
+}).observe(tot,{childList:true,characterData:true,subtree:true});}
+}catch(e){}})();
 </script>
 </body>
 </html>
