@@ -112,7 +112,7 @@ header .ghost{
 .bench .lead{font-size:12.5px;color:var(--mut);margin:0 0 12px}
 .bench .lead b{color:var(--ink)}
 .track{position:relative;height:12px;background:#eceee9;border-radius:99px;margin:6px 0 4px}
-.track .zone{position:absolute;top:0;bottom:0;right:50%;width:33.33%;background:rgba(98,186,71,.30);border-radius:4px}
+.track .zone{position:absolute;top:0;bottom:0;right:37.5%;width:25%;background:rgba(98,186,71,.30);border-radius:4px}
 .track .mk{position:absolute;top:-5px;width:4px;height:22px;border-radius:3px;background:var(--c);box-shadow:0 0 0 2px #fff,0 2px 6px rgba(89,89,91,.5);transition:right .3s ease}
 .tl{display:flex;justify-content:space-between;font-size:10.5px;color:#96a29a}
 .tl .mid{color:var(--a3);font-weight:700}
@@ -227,7 +227,7 @@ button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,
       <h3>تكلفة الاستبدال لوحدها</h3>
       <p class="lead" id="benchLead"></p>
       <div class="track"><div class="zone"></div><div class="mk" id="mk" style="right:0"></div></div>
-      <div class="tl"><span>0%</span><span class="mid">المدى المتعارف عليه</span><span>60%</span></div>
+      <div class="tl"><span>0%</span><span class="mid">المدى المتعارف عليه</span><span>40%</span></div>
       <p class="verdict" id="verdict"></p>
     </div>
   </section>
@@ -330,16 +330,16 @@ button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,
     $('rows').innerHTML = html;
 
     $('benchLead').innerHTML = 'توظيف + تدريب + شغل ضاع = <b>' + fmt(r.replace) + '</b> ج.م، يعني <b>' + pc(r.replacePct) + '</b> من المرتب السنوي.';
-    var pos = Math.min(r.replacePct, 60) / 60 * 100;
+    var pos = Math.min(r.replacePct, 40) / 40 * 100;
     $('mk').style.right = pos.toFixed(1) + '%';
 
     var verdict;
-    if (r.replacePct < 30) {
-      verdict = 'أقل من المدى المتعارف عليه (من 30% لـ 50%)، لأننا مش بنحسب أثر اضطراب الفريق ولا العملاء اللي مشيوا. لو حسبتهم، الرقم بيقرب من المدى.';
-    } else if (r.replacePct <= 50) {
-      verdict = 'جوه المدى المتعارف عليه (من 30% لـ 50%)، وفوق كده لسه فيه أثر مش محسوب: اضطراب الفريق والعملاء.';
+    if (r.replacePct < 15) {
+      verdict = 'أقل من المدى المتعارف عليه (من 15% لـ 25%)، لأننا مش بنحسب أثر اضطراب الفريق ولا العملاء اللي مشيوا. لو حسبتهم، الرقم بيقرب من المدى.';
+    } else if (r.replacePct <= 25) {
+      verdict = 'جوه المدى المتعارف عليه (من 15% لـ 25%)، وفوق كده لسه فيه أثر مش محسوب: اضطراب الفريق والعملاء.';
     } else {
-      verdict = 'فوق المدى المتعارف عليه (من 30% لـ 50%): تدريب طويل وبقاء قصير = خسارة أكبر من المتوسط.';
+      verdict = 'فوق المدى المتعارف عليه (من 15% لـ 25%): تدريب طويل وبقاء قصير = خسارة أكبر من المتوسط.';
     }
     $('verdict').innerHTML = verdict;
 
