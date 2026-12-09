@@ -173,7 +173,7 @@ body{background:transparent!important}
 <input id="u" placeholder="اسم المستخدم" required><input id="p" type="password" placeholder="كلمة المرور" required>
 <div class="note">نموذج تجريبي: الحسابات هنا تُحفظ في المتصفح فقط. النسخة الحقيقية تحتاج خادم.</div>
 <button value="ok">متابعة</button> <button value="x" formnovalidate>إلغاء</button></form></dialog>
-<dialog id="sdlg" style="max-width:480px;width:92%;border:2px solid #62ba47;border-radius:14px"><form id="rqForm" method="dialog"><h3 style="margin-top:0">طلب خدمة: <span id="sv"></span></h3><div class="hp" aria-hidden="true" style="display:none"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div><label>نوع الطالب *<select name="النوع" required style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"><option value="">اختر</option><option>طبيب / استشاري</option><option>عيادة / مركز / معمل / صيدلية</option><option>شركة</option><option>فرد</option></select></label><label>الاسم بالكامل *<input name="الاسم" required style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"></label><label>اسم الجهة / العيادة<input name="الجهة" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"></label><label>رقم الهاتف *<input name="الهاتف" type="tel" required style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"></label><label>البريد الإلكتروني *<input name="email" type="email" required style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"></label><label>الباقة / الخدمة المطلوبة *<select id="rqPk" name="الباقة" required style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"></select></label><label>الميزانية الشهرية التقريبية (اختياري)<input name="الميزانية الشهرية" placeholder="اكتبها بحرية، وليست التزاماً" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"></label><label>ملاحظات (اختياري)<textarea name="ملاحظات" rows="3" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"></textarea></label><div class="priv">🔒 بياناتك تُستخدم فقط للتواصل معك بخصوص الخدمة. لا يتم أي دفع عبر الموقع.</div><label class="ck" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="موافقة" value="نعم" required style="width:auto;margin:0"><span>أوافق على استخدام بياناتي للتواصل معي *</span></label><p><button type="submit" value="ok">إرسال الطلب</button> <button type="button" onclick="$('#sdlg').close()">إلغاء</button></p></form></dialog>
+<dialog id="sdlg" style="max-width:480px;width:92%;border:2px solid #62ba47;border-radius:14px"><form id="rqForm" method="dialog"><h3 style="margin-top:0">طلب خدمة: <span id="sv"></span></h3><div class="hp" aria-hidden="true" style="display:none"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div><label>نوع الطالب *<select name="النوع" required style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"><option value="">اختر</option><option>طبيب / استشاري</option><option>عيادة / مركز / معمل / صيدلية</option><option>شركة</option><option>فرد</option></select></label><label>الاسم بالكامل *<input name="الاسم" required style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"></label><label>اسم الجهة / العيادة<input name="الجهة" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"></label><label>رقم الهاتف *<input name="الهاتف" type="tel" required style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"></label><label>البريد الإلكتروني *<input name="email" type="email" required style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"></label><div class="rqpk" id="rqpkWrap"><div class="rqpk-lbl" id="rqPkLbl">الباقة / الخدمة المطلوبة *</div><input type="hidden" id="rqPk" name="الباقة" value=""><div class="rqpk-box" id="rqPkBox" role="radiogroup" aria-labelledby="rqPkLbl"></div><div class="rqpk-err" id="rqPkErr" hidden>اختر الخدمة أو الباقة المطلوبة قبل الإرسال.</div></div><label>الميزانية الشهرية التقريبية (اختياري)<input name="الميزانية الشهرية" placeholder="اكتبها بحرية، وليست التزاماً" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"></label><label>ملاحظات (اختياري)<textarea name="ملاحظات" rows="3" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box"></textarea></label><div class="priv">🔒 بياناتك تُستخدم فقط للتواصل معك بخصوص الخدمة. لا يتم أي دفع عبر الموقع.</div><label class="ck" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="موافقة" value="نعم" required style="width:auto;margin:0"><span>أوافق على استخدام بياناتي للتواصل معي *</span></label><p><button type="submit" value="ok">إرسال الطلب</button> <button type="button" onclick="$('#sdlg').close()">إلغاء</button></p></form></dialog>
 <script>
 // بيانات تجريبية: استبدلها بالكورسات الحقيقية (روابط يوتيوب)
 const COURSES=[{"id": 1, "title": "Data Analysis Course 2026", "desc": "المحاضر: د. Lamees Fayez · التصنيف: Data", "price": "5000 ج.م", "eps": [["المحاضرة 1: Business intelligence introduction", "7AHfhkSL-zM"], ["المحاضرة 2: GUI", "IlkpPTNrguY"], ["المحاضرة 3: Power Query Interface", "DeaMVDHYHKA"], ["المحاضرة 4: Power Query Dim & Fact Tables Pivot Tables", "wcLquNjGLZo"], ["المحاضرة 5: DAX", "VhSJJqEI5oo"], ["المحاضرة 6: Data visualization & DAX", "wKtoyyw72wM"], ["المحاضرة 7: DashBoard", "C6Sn6C8Q_BA"], ["المحاضرة 8: power Bi", "o5JBodC8D7o"]]}];
@@ -233,8 +233,67 @@ async function dashLoad(){const k=$("#jkey").value,o=$("#dashOut");o.innerHTML="
 o.innerHTML=(PREVIEW_DEMO?'<div class="note">⚠️ أرقام تجريبية للعرض فقط</div>':"")+`<p class=mut style="font-size:12px">تجميعية فقط، بدون أسماء أو أرقام هواتف · آخر تحديث ${new Date(d.updated||Date.now()).toLocaleString("ar-EG")}</p><p><button class="dtab on" data-t="c" onclick="dashTab('c')">💡 الاستشارات</button> <button class="dtab" data-t="t" onclick="dashTab('t')">🎓 التدريب</button> <button class="dtab" data-t="m" onclick="dashTab('m')">📣 التسويق</button> <button class="dtab" data-t="r" onclick="dashTab('r')">🧑‍💼 التعيينات</button></p>`+dashPanes(d)}catch(e){o.innerHTML='<p style="color:#b00">تعذّر التحميل. تأكد من رمز الدخول.</p>'}}
 function openDash(){$("#home").classList.add("hide");$("#svc").classList.add("hide");const d=$("#detail");d.classList.remove("hide");window.scrollTo(0,0);
 d.innerHTML=`<style>.dtab{opacity:.65}.dtab.on{opacity:1;outline:2px solid #59595b}</style><button onclick="home()">← رجوع</button><h2>لوحة المدير</h2><div class=card><div class=b><p><input id="jkey" type="password" placeholder="رمز اللوحة" style="padding:6px"> <button onclick="dashLoad()">عرض / تحديث</button></p><div id="dashOut"></div></div></div>`}
-function reqSvc(id,pk){const x=SVC.find(v=>v.id==id);$("#sv").textContent=x.t;$("#sdlg").dataset.id=id;const TYPES=[["a","الاستشارات"],["m","التسويق"],["l","التدريب"],["r","التعيينات"]];const PKGS=id=="m"?MED.pk.map(p=>p.n).concat(GENPK.map(p=>p.n),["باقة مخصصة / لا أعرف بعد"]):[];const f=TYPES.find(t=>t[0]==id);let sel=(id=="m"&&pk)?pk:(f?f[1]:"استفسار عام");if(sel=="__general__")sel="استفسار عام";$("#rqPk").innerHTML='<option'+(sel=="استفسار عام"?" selected":"")+'>استفسار عام</option>'+'<optgroup label="نوع الخدمة">'+TYPES.map(t=>'<option'+(t[1]==sel?" selected":"")+'>'+t[1]+'</option>').join('')+'</optgroup>'+(PKGS.length?'<optgroup label="باقات التسويق">'+PKGS.map(n=>'<option'+(n==sel?" selected":"")+'>'+n+'</option>').join('')+'</optgroup>':'');$("#sdlg").showModal()}
-$("#rqForm").addEventListener("submit",e=>{e.preventDefault();const fm=e.target,fd=new FormData(fm);fd.set("_captcha","false");fd.set("_subject","طلب خدمة من موقع كوماتري: "+$("#sv").textContent);fd.set("_template","table");fd.set("الخدمة",$("#sv").textContent);const b=fm.querySelector("button[type=submit]");b.disabled=true;b.textContent="جاري الإرسال...";const go=u=>fetch("https://formsubmit.co/"+u,{method:"POST",body:fd,mode:"no-cors",keepalive:true}).catch(()=>{});Promise.race([Promise.all([go("5c2d3cbc734147a8d3a79782e7f855b5"),go("a18c0b1384a46ab44100a5f8e4108034")]),new Promise(r=>setTimeout(r,3000))]).finally(()=>{fm.reset();b.disabled=false;b.textContent="إرسال الطلب";$("#sdlg").close();alert("تم استلام طلبك. سيتواصل معك فريقنا قريبًا. شكراً لك.")})});
+function rqEsc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function rqRows(){
+  const T=[["a","الاستشارات",[]],
+           ["m","التسويق",MED.pk.map(p=>p.n).concat(GENPK.map(p=>p.n),["باقة مخصصة / لا أعرف بعد"])],
+           ["l","التدريب",[]],
+           ["r","التعيينات",["تعيين لوظيفة واحدة","عملية توظيف كاملة","حاسبة تكلفة التعيين"]]];
+  const row=(v,extra)=>'<div class="rqpk-row" data-val="'+rqEsc(v)+'"><button type="button" class="rqpk-pick" data-val="'+rqEsc(v)+'" onclick="rqPick(this)"><span class="rqpk-dot" aria-hidden="true"></span><span class="rqpk-txt"><span class="rqpk-name">'+rqEsc(v)+'</span><span class="rqpk-sel" hidden></span></span></button>'+(extra||'')+'</div>';
+  let h=row("استفسار عام");
+  T.forEach(t=>{
+    const subs=t[2];
+    if(!subs.length){h+='<div class="rqpk-grp">'+row(t[1])+'</div>';return}
+    h+='<div class="rqpk-grp" data-grp="'+t[0]+'">'+row(t[1],'<button type="button" class="rqpk-tog" aria-expanded="false" aria-label="عرض خيارات '+rqEsc(t[1])+'" onclick="rqTog(this)">+</button>')
+      +'<div class="rqpk-sub">'+subs.map(n=>'<button type="button" class="rqpk-opt" data-val="'+rqEsc(n)+'" onclick="rqPick(this)">'+rqEsc(n)+'</button>').join('')+'</div></div>';
+  });
+  return h;
+}
+function rqOpen(g,on){if(!g)return;g.classList.toggle("open",!!on);const t=g.querySelector(".rqpk-tog");if(t){t.setAttribute("aria-expanded",on?"true":"false");t.textContent=on?"−":"+"}}
+function rqPick(el){
+  const v=el.dataset.val,w=$("#rqpkWrap");
+  $("#rqPk").value=v;
+  w.querySelectorAll(".rqpk-row").forEach(r=>r.classList.toggle("on",r.dataset.val===v));
+  w.querySelectorAll(".rqpk-opt").forEach(o=>o.classList.toggle("on",o.dataset.val===v));
+  w.querySelectorAll(".rqpk-grp").forEach(g=>{
+    let hit=null;g.querySelectorAll(".rqpk-opt").forEach(o=>{if(o.dataset.val===v)hit=o});
+    const sel=g.querySelector(".rqpk-sel");if(sel){sel.textContent=hit?v:"";sel.hidden=!hit}
+    const hr=g.querySelector(".rqpk-row");if(hr&&hit)hr.classList.add("on");
+    rqOpen(g,false);
+  });
+  $("#rqPkErr").hidden=true;w.classList.remove("bad");
+}
+function rqTog(btn){const g=btn.closest(".rqpk-grp");rqOpen(g,!g.classList.contains("open"))}
+function rqSet(v,openGrp){
+  const w=$("#rqpkWrap");if(!w)return;
+  let t=null;w.querySelectorAll(".rqpk-pick,.rqpk-opt").forEach(b=>{if(b.dataset.val===v)t=b});
+  if(t)rqPick(t);
+  if(openGrp)rqOpen(w.querySelector('.rqpk-grp[data-grp="'+openGrp+'"]'),true);
+}
+function rqReset(){
+  const w=$("#rqpkWrap");if(!w)return;
+  $("#rqPk").value="";
+  w.querySelectorAll(".rqpk-row").forEach(r=>r.classList.remove("on"));
+  w.querySelectorAll(".rqpk-sel").forEach(s=>{s.hidden=true;s.textContent=""});
+  w.querySelectorAll(".rqpk-grp").forEach(g=>rqOpen(g,false));
+  w.classList.remove("bad");$("#rqPkErr").hidden=true;
+}
+function rqValid(){
+  if($("#rqPk").value)return true;
+  const w=$("#rqpkWrap");w.classList.add("bad");$("#rqPkErr").hidden=false;
+  w.scrollIntoView({behavior:"smooth",block:"center"});
+  return false;
+}
+function reqSvc(id,pk){
+  const x=SVC.find(v=>v.id==id);$("#sv").textContent=x.t;$("#sdlg").dataset.id=id;
+  const f={a:"الاستشارات",m:"التسويق",l:"التدريب",r:"التعيينات"}[id];
+  let sel=(id=="m"&&pk)?pk:(f||"استفسار عام");
+  if(sel=="__general__")sel="استفسار عام";
+  $("#rqPkBox").innerHTML=rqRows();
+  rqSet(sel,id=="m"?"m":(id=="r"?"r":null));
+  $("#sdlg").showModal()
+}
+$("#rqForm").addEventListener("submit",e=>{e.preventDefault();if(!rqValid())return;const fm=e.target,fd=new FormData(fm);fd.set("_captcha","false");fd.set("_subject","طلب خدمة من موقع كوماتري: "+$("#sv").textContent);fd.set("_template","table");fd.set("الخدمة",$("#sv").textContent);const b=fm.querySelector("button[type=submit]");b.disabled=true;b.textContent="جاري الإرسال...";const go=u=>fetch("https://formsubmit.co/"+u,{method:"POST",body:fd,mode:"no-cors",keepalive:true}).catch(()=>{});Promise.race([Promise.all([go("5c2d3cbc734147a8d3a79782e7f855b5"),go("a18c0b1384a46ab44100a5f8e4108034")]),new Promise(r=>setTimeout(r,3000))]).finally(()=>{fm.reset();rqReset();b.disabled=false;b.textContent="إرسال الطلب";$("#sdlg").close();alert("تم استلام طلبك. سيتواصل معك فريقنا قريبًا. شكراً لك.")})});
 
 
 const ABOUT=[["تقديم خدمات استثنائية","توفير حلول استشارية وتدريبية وتسويقية وتوظيفية عالية الجودة."],["تمكين الأفراد والمنظمات","مساعدة الشركات على النمو والتطور وتحقيق النجاح."],["الوصول العالمي","بناء حضور قوي في الأسواق الدولية."],["الابتكار","تطوير مستمر لأساليب جديدة وفعالة لتلبية احتياجات العملاء المتغيرة"]];
@@ -653,6 +712,34 @@ a.frow:hover{color:#a6e08f!important}
 #rqForm button[type=submit]{background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:12px;padding:12px 26px;font-weight:800;box-shadow:0 8px 18px -8px rgba(78,158,56,.7)}
 #rqForm button[type=button]{background:#fff;color:var(--ink2);border:1.5px solid rgba(89,89,91,.35);border-radius:12px;padding:11px 22px}
 @media(max-width:520px){#rqForm{grid-template-columns:1fr}}
+/* ===== accordion service picker ===== */
+.rqpk{grid-column:1/-1;margin:2px 0 12px}
+.rqpk-lbl{font-size:13px;font-weight:700;color:var(--ink2);margin:0 0 6px}
+.rqpk-box{border:1.5px solid #d5dad7;border-radius:14px;background:#fff;overflow:hidden}
+.rqpk-grp{border-top:1px solid #edf0ee}
+.rqpk-row{display:flex;align-items:center;gap:6px}
+#rqForm .rqpk-pick{flex:1 1 auto;display:flex;align-items:center;gap:9px;text-align:start;background:none!important;border:0!important;border-radius:0!important;padding:12px 14px!important;margin:0!important;font:inherit;font-size:14px!important;font-weight:700!important;color:var(--ink)!important;cursor:pointer;box-shadow:none!important}
+#rqForm .rqpk-pick:focus-visible{outline:2px solid var(--g1);outline-offset:-3px}
+.rqpk-dot{width:17px;height:17px;border-radius:50%;border:1.5px solid #c9d0cc;background:#fff;flex:0 0 auto;transition:.15s}
+.rqpk-row.on{background:#f3f9ef}
+.rqpk-row.on .rqpk-pick{color:#2f7a20!important}
+.rqpk-row.on .rqpk-dot{border-color:var(--g1);background:var(--g1);box-shadow:inset 0 0 0 3.5px #fff}
+.rqpk-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rqpk-name{line-height:1.5}
+.rqpk-sel{font-size:11.5px;font-weight:700;color:#3d8b2a;line-height:1.4}
+#rqForm .rqpk-tog{flex:0 0 auto;width:34px;height:34px;margin:0 10px 0 0;padding:0!important;border:1.5px solid #d5dad7!important;border-radius:10px!important;background:#fafbfa!important;color:var(--ink2)!important;font-size:19px!important;font-weight:700!important;line-height:1!important;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#rqForm .rqpk-tog:hover{border-color:var(--g1)!important;color:#2f7a20!important;background:#f3f9ef!important}
+.rqpk-sub{display:none;background:#f8faf7;border-top:1px solid #edf0ee;padding:4px 0}
+.rqpk-grp.open .rqpk-sub{display:block}
+.rqpk-grp.open>.rqpk-row{background:#f8faf7}
+#rqForm .rqpk-opt{display:block;width:100%;text-align:start;background:none!important;border:0!important;border-radius:0!important;padding:10px 46px 10px 14px!important;margin:0!important;font:inherit;font-size:13.5px!important;font-weight:600!important;color:var(--ink2)!important;cursor:pointer;position:relative;box-shadow:none!important}
+#rqForm .rqpk-opt:hover{background:#eef5ea!important;color:#2f7a20!important}
+#rqForm .rqpk-opt.on{background:#e7f2e1!important;color:#2f7a20!important;font-weight:800!important}
+#rqForm .rqpk-opt.on:after{content:"✓";position:absolute;inset-inline-start:18px;color:var(--g1);font-weight:800}
+.rqpk-err{display:none;margin:6px 2px 0;font-size:12.5px;font-weight:700;color:#c0392b}
+.rqpk.bad .rqpk-box{border-color:#e0a39b;box-shadow:0 0 0 4px rgba(192,57,43,.1)}
+.rqpk.bad .rqpk-err{display:block}
+@media(max-width:520px){#rqForm .rqpk-pick{padding:12px 12px!important;font-size:13.5px!important}#rqForm .rqpk-tog{margin-inline-end:8px}#rqForm .rqpk-opt{padding:10px 42px 10px 12px!important;font-size:13px!important}}
 #dlg{border:0;border-radius:20px;box-shadow:0 30px 70px -20px rgba(20,28,34,.5)}
 #dlg::backdrop{background:rgba(28,34,40,.55)}
 </style>
@@ -663,7 +750,7 @@ a.frow:hover{color:#a6e08f!important}
   document.querySelectorAll('[data-go]').forEach(function(a){
     a.addEventListener('click',function(e){e.preventDefault();go(a.getAttribute('data-go'));});
   });
-  window.generalReq=function(){try{reqSvc("a");var sv=document.getElementById("sv");if(sv)sv.textContent="استفسار عام";var rp=document.getElementById("rqPk");if(rp){for(var i=0;i<rp.options.length;i++){if(rp.options[i].text.trim()==="استفسار عام"){rp.selectedIndex=i;break;}}}}catch(e){}};
+  window.generalReq=function(){try{reqSvc("a");var sv=document.getElementById("sv");if(sv)sv.textContent="استفسار عام";rqSet("استفسار عام",null);}catch(e){}};
   function adm(){if(location.hash==="#admin"&&typeof openDash==="function"){try{openDash()}catch(e){}}}
   window.addEventListener("hashchange",adm);setTimeout(adm,600);
   var nc=document.getElementById('navCta');
