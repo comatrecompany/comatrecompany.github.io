@@ -180,37 +180,29 @@ body{background:transparent!important}
 </head>
 <body>
 <div id="mvbg" aria-hidden="true">
-<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-<defs>
-<linearGradient id="mvbgFill" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#62ba47" stop-opacity=".20"/>
-<stop offset=".55" stop-color="#62ba47" stop-opacity=".06"/>
-<stop offset="1" stop-color="#62ba47" stop-opacity="0"/>
-</linearGradient>
-</defs>
-<g class="grid">
-<line x1="0" y1="180" x2="1440" y2="180"/>
-<line x1="0" y1="330" x2="1440" y2="330"/>
-<line x1="0" y1="480" x2="1440" y2="480"/>
-<line x1="0" y1="630" x2="1440" y2="630"/>
-<line x1="0" y1="780" x2="1440" y2="780"/>
-<line class="v" x1="240" y1="0" x2="240" y2="900"/>
-<line class="v" x1="480" y1="0" x2="480" y2="900"/>
-<line class="v" x1="720" y1="0" x2="720" y2="900"/>
-<line class="v" x1="960" y1="0" x2="960" y2="900"/>
-<line class="v" x1="1200" y1="0" x2="1200" y2="900"/>
-</g>
-<g class="mvbg-track">
-<g class="mvbg-copy">
-<path class="mvbg-area" fill="url(#mvbgFill)" d="M0 790 L60 790 L120 720 L180 720 L240 630 L300 630 L360 540 L420 540 L480 460 L540 460 L600 390 L660 390 L720 340 L780 340 L840 320 L900 320 L960 330 L1020 330 L1080 380 L1140 380 L1200 470 L1260 470 L1320 600 L1380 600 L1440 790 L1440 900 L0 900 Z"/>
-<path class="mvbg-line" fill="none" stroke="#62ba47" stroke-width="2.6" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round" d="M0 790 L60 790 L120 720 L180 720 L240 630 L300 630 L360 540 L420 540 L480 460 L540 460 L600 390 L660 390 L720 340 L780 340 L840 320 L900 320 L960 330 L1020 330 L1080 380 L1140 380 L1200 470 L1260 470 L1320 600 L1380 600 L1440 790"/>
-</g>
-<g class="mvbg-copy" transform="translate(1440,0)">
-<path class="mvbg-area" fill="url(#mvbgFill)" d="M0 790 L60 790 L120 720 L180 720 L240 630 L300 630 L360 540 L420 540 L480 460 L540 460 L600 390 L660 390 L720 340 L780 340 L840 320 L900 320 L960 330 L1020 330 L1080 380 L1140 380 L1200 470 L1260 470 L1320 600 L1380 600 L1440 790 L1440 900 L0 900 Z"/>
-<path class="mvbg-line" fill="none" stroke="#62ba47" stroke-width="2.6" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round" d="M0 790 L60 790 L120 720 L180 720 L240 630 L300 630 L360 540 L420 540 L480 460 L540 460 L600 390 L660 390 L720 340 L780 340 L840 320 L900 320 L960 330 L1020 330 L1080 380 L1140 380 L1200 470 L1260 470 L1320 600 L1380 600 L1440 790"/>
-</g>
-</g>
-</svg>
+<div class="mvbg-grid"></div>
+<div class="mvbg-strip">
+<div class="mvbg-pane"><svg viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="mvbgFill" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#59595b" stop-opacity=".13"/>
+<stop offset=".55" stop-color="#59595b" stop-opacity=".04"/>
+<stop offset="1" stop-color="#59595b" stop-opacity="0"/>
+</linearGradient></defs>
+<path class="mvbg-area" fill="url(#mvbgFill)" d="M0 790.0 L83.5 790.0 C103.7 790.0 123.8 696.0 144.0 696.0 L227.5 696.0 C247.7 696.0 267.8 602.0 288.0 602.0 L371.5 602.0 C391.7 602.0 411.8 508.0 432.0 508.0 L515.5 508.0 C535.7 508.0 555.8 414.0 576.0 414.0 L659.5 414.0 C679.7 414.0 699.8 320.0 720.0 320.0 L803.5 320.0 C823.7 320.0 843.8 414.0 864.0 414.0 L947.5 414.0 C967.7 414.0 987.8 508.0 1008.0 508.0 L1091.5 508.0 C1111.7 508.0 1131.8 602.0 1152.0 602.0 L1235.5 602.0 C1255.7 602.0 1275.8 696.0 1296.0 696.0 L1379.5 696.0 C1399.7 696.0 1419.8 790.0 1440.0 790.0 L1440 900 L0 900 Z"/>
+<path class="mvbg-glow" fill="none" d="M0 790.0 L83.5 790.0 C103.7 790.0 123.8 696.0 144.0 696.0 L227.5 696.0 C247.7 696.0 267.8 602.0 288.0 602.0 L371.5 602.0 C391.7 602.0 411.8 508.0 432.0 508.0 L515.5 508.0 C535.7 508.0 555.8 414.0 576.0 414.0 L659.5 414.0 C679.7 414.0 699.8 320.0 720.0 320.0 L803.5 320.0 C823.7 320.0 843.8 414.0 864.0 414.0 L947.5 414.0 C967.7 414.0 987.8 508.0 1008.0 508.0 L1091.5 508.0 C1111.7 508.0 1131.8 602.0 1152.0 602.0 L1235.5 602.0 C1255.7 602.0 1275.8 696.0 1296.0 696.0 L1379.5 696.0 C1399.7 696.0 1419.8 790.0 1440.0 790.0"/>
+<path class="mvbg-line" fill="none" d="M0 790.0 L83.5 790.0 C103.7 790.0 123.8 696.0 144.0 696.0 L227.5 696.0 C247.7 696.0 267.8 602.0 288.0 602.0 L371.5 602.0 C391.7 602.0 411.8 508.0 432.0 508.0 L515.5 508.0 C535.7 508.0 555.8 414.0 576.0 414.0 L659.5 414.0 C679.7 414.0 699.8 320.0 720.0 320.0 L803.5 320.0 C823.7 320.0 843.8 414.0 864.0 414.0 L947.5 414.0 C967.7 414.0 987.8 508.0 1008.0 508.0 L1091.5 508.0 C1111.7 508.0 1131.8 602.0 1152.0 602.0 L1235.5 602.0 C1255.7 602.0 1275.8 696.0 1296.0 696.0 L1379.5 696.0 C1399.7 696.0 1419.8 790.0 1440.0 790.0"/>
+</svg></div>
+<div class="mvbg-pane"><svg viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="mvbgFill2" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#59595b" stop-opacity=".13"/>
+<stop offset=".55" stop-color="#59595b" stop-opacity=".04"/>
+<stop offset="1" stop-color="#59595b" stop-opacity="0"/>
+</linearGradient></defs>
+<path class="mvbg-area" fill="url(#mvbgFill2)" d="M0 790.0 L83.5 790.0 C103.7 790.0 123.8 696.0 144.0 696.0 L227.5 696.0 C247.7 696.0 267.8 602.0 288.0 602.0 L371.5 602.0 C391.7 602.0 411.8 508.0 432.0 508.0 L515.5 508.0 C535.7 508.0 555.8 414.0 576.0 414.0 L659.5 414.0 C679.7 414.0 699.8 320.0 720.0 320.0 L803.5 320.0 C823.7 320.0 843.8 414.0 864.0 414.0 L947.5 414.0 C967.7 414.0 987.8 508.0 1008.0 508.0 L1091.5 508.0 C1111.7 508.0 1131.8 602.0 1152.0 602.0 L1235.5 602.0 C1255.7 602.0 1275.8 696.0 1296.0 696.0 L1379.5 696.0 C1399.7 696.0 1419.8 790.0 1440.0 790.0 L1440 900 L0 900 Z"/>
+<path class="mvbg-glow" fill="none" d="M0 790.0 L83.5 790.0 C103.7 790.0 123.8 696.0 144.0 696.0 L227.5 696.0 C247.7 696.0 267.8 602.0 288.0 602.0 L371.5 602.0 C391.7 602.0 411.8 508.0 432.0 508.0 L515.5 508.0 C535.7 508.0 555.8 414.0 576.0 414.0 L659.5 414.0 C679.7 414.0 699.8 320.0 720.0 320.0 L803.5 320.0 C823.7 320.0 843.8 414.0 864.0 414.0 L947.5 414.0 C967.7 414.0 987.8 508.0 1008.0 508.0 L1091.5 508.0 C1111.7 508.0 1131.8 602.0 1152.0 602.0 L1235.5 602.0 C1255.7 602.0 1275.8 696.0 1296.0 696.0 L1379.5 696.0 C1399.7 696.0 1419.8 790.0 1440.0 790.0"/>
+<path class="mvbg-line" fill="none" d="M0 790.0 L83.5 790.0 C103.7 790.0 123.8 696.0 144.0 696.0 L227.5 696.0 C247.7 696.0 267.8 602.0 288.0 602.0 L371.5 602.0 C391.7 602.0 411.8 508.0 432.0 508.0 L515.5 508.0 C535.7 508.0 555.8 414.0 576.0 414.0 L659.5 414.0 C679.7 414.0 699.8 320.0 720.0 320.0 L803.5 320.0 C823.7 320.0 843.8 414.0 864.0 414.0 L947.5 414.0 C967.7 414.0 987.8 508.0 1008.0 508.0 L1091.5 508.0 C1111.7 508.0 1131.8 602.0 1152.0 602.0 L1235.5 602.0 C1255.7 602.0 1275.8 696.0 1296.0 696.0 L1379.5 696.0 C1399.7 696.0 1419.8 790.0 1440.0 790.0"/>
+</svg></div>
+</div>
 </div>
 
 
@@ -463,5 +455,17 @@ if(now!==last){last=now;tot.classList.remove('mv-anim');void tot.offsetWidth;tot
 }).observe(tot,{childList:true,characterData:true,subtree:true});}
 }catch(e){}})();
 </script>
+<style>
+#mvbg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#f7f7f6 0%,#f3f3f2 60%,#eeeeed 100%)}
+#mvbg .mvbg-grid{position:absolute;inset:0;background-image:linear-gradient(#59595b 1px,transparent 1px),linear-gradient(90deg,#59595b 1px,transparent 1px);background-size:240px 150px;opacity:.07}
+#mvbg .mvbg-strip{position:absolute;top:0;left:0;height:100%;width:200%;display:flex;will-change:transform;transform:translate3d(0,0,0);animation:mvbgScroll 64s linear infinite}
+#mvbg .mvbg-pane{position:relative;width:50%;height:100%}
+#mvbg .mvbg-pane svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#mvbg .mvbg-line{stroke:#59595b;stroke-width:2.2;stroke-opacity:.42;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;shape-rendering:geometricPrecision}
+#mvbg .mvbg-glow{stroke:#59595b;stroke-width:9;stroke-opacity:.07;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@keyframes mvbgScroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){#mvbg .mvbg-strip{animation:none}}
+@media(max-width:560px){#mvbg .mvbg-line{stroke-width:1.8}#mvbg .mvbg-glow{stroke-width:6}#mvbg .mvbg-grid{opacity:.06}}
+</style>
 </body>
 </html>
