@@ -898,4 +898,42 @@ a.frow:hover{color:#a6e08f!important}
 })();
 </script>
 <script src="reel.js" defer></script>
+<style id="peoplehero">
+.mvbg-bars{display:none!important}
+.phero{position:relative}
+.phero .art{position:absolute;inset:0;z-index:0;pointer-events:none;background:url(hero-people.svg) center/cover no-repeat;opacity:.9}
+.phero .art::after{content:"";position:absolute;inset:0;background:radial-gradient(58% 62% at 50% 46%,rgba(34,39,44,.9) 0%,rgba(38,43,49,.62) 58%,rgba(38,43,49,.12) 100%)}
+.phero .phi{position:relative;z-index:2}
+.phero .ppl{display:flex;justify-content:center;align-items:center;margin:26px auto 0;position:relative;z-index:3;direction:ltr;gap:0}
+.phero .ppl button{padding:0;border:0;background:none;cursor:pointer;margin-left:-16px;border-radius:50%;transition:transform .18s ease,box-shadow .18s ease;opacity:0;transform:translateY(10px);animation:pplIn .55s ease forwards}
+.phero .ppl button:first-child{margin-left:0}
+.phero .ppl button:hover,.phero .ppl button:focus-visible{transform:translateY(-4px) scale(1.06);outline:none;box-shadow:0 0 0 3px rgba(98,186,71,.65)}
+.phero .ppl img{display:block;width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.92);box-shadow:0 10px 24px -10px rgba(0,0,0,.75);background:#2a2f35}
+@keyframes pplIn{to{opacity:1;transform:none}}
+@media(max-width:560px){.phero .art{opacity:.85;background-size:175% auto;background-position:50% 16%}.phero .art::after{background:linear-gradient(180deg,rgba(34,39,44,.9) 0%,rgba(38,43,49,.6) 52%,rgba(38,43,49,.32) 100%)}.phero .ppl{margin-top:20px}.phero .ppl img{width:46px;height:46px}.phero .ppl button{margin-left:-13px}}
+</style>
+<script id="peopleherojs">
+(function(){
+  var hero=document.querySelector('.phero'), host=document.querySelector('.phero .phi');
+  if(!hero||!host) return;
+  function build(){
+    if(!window.TEAM) return;
+    if(!hero.querySelector('.art')){ var a=document.createElement('div'); a.className='art'; a.setAttribute('aria-hidden','true'); hero.insertBefore(a, hero.firstChild); }
+    if(!host.querySelector('.ppl')){
+      var want=["د. رشا شوقي","د. محمد يوسف","د. أحمد مختار","د. براءة نبيل","د. ريهام عز الدين","د. لميس فايز"];
+      var box=document.createElement('div'); box.className='ppl';
+      want.forEach(function(n,i){
+        var t=window.TEAM[n]; if(!t||!t.photo) return;
+        var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','افتح بروفايل '+n); b.title=n;
+        b.style.animationDelay=(i*70)+'ms';
+        b.addEventListener('click',function(){ if(typeof bioOpen==='function') bioOpen(n); });
+        var im=document.createElement('img'); im.src=t.photo; im.alt=n; im.decoding='async';
+        b.appendChild(im); box.appendChild(b);
+      });
+      if(box.children.length) host.appendChild(box);
+    }
+  }
+  if(window.TEAM) build(); else window.addEventListener('load',build);
+})();
+</script>
 </body></html>
