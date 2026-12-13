@@ -901,8 +901,9 @@ a.frow:hover{color:#a6e08f!important}
 <style id="peoplehero">
 .mvbg-bars{display:none!important}
 .phero{position:relative}
-.phero .art{position:absolute;inset:0;z-index:0;pointer-events:none;background:url(hero-people.svg) center/cover no-repeat;opacity:.9}
-.phero .art::after{content:"";position:absolute;inset:0;background:radial-gradient(58% 62% at 50% 46%,rgba(34,39,44,.9) 0%,rgba(38,43,49,.62) 58%,rgba(38,43,49,.12) 100%)}
+.phero .art{position:absolute;inset:0;z-index:0;pointer-events:none;background-color:#232a30;background-position:center 42%;background-size:cover;background-repeat:no-repeat}
+.phero .art::after{content:"";position:absolute;inset:0;background:radial-gradient(78% 78% at 50% 46%,rgba(14,18,22,.80) 0%,rgba(14,18,22,.55) 58%,rgba(14,18,22,.30) 100%),linear-gradient(180deg,rgba(14,18,22,.55) 0%,rgba(14,18,22,.45) 50%,rgba(14,18,22,.68) 100%)}
+@media(max-width:560px){.phero .art::after{background:radial-gradient(90% 70% at 50% 42%,rgba(14,18,22,.86) 0%,rgba(14,18,22,.62) 60%,rgba(14,18,22,.40) 100%),linear-gradient(180deg,rgba(14,18,22,.62) 0%,rgba(14,18,22,.50) 50%,rgba(14,18,22,.74) 100%)}}
 .phero .phi{position:relative;z-index:2}
 .phero .ppl{display:flex;justify-content:center;align-items:center;margin:26px auto 0;position:relative;z-index:3;direction:ltr;gap:0}
 .phero .ppl button{padding:0;border:0;background:none;cursor:pointer;margin-left:-16px;border-radius:50%;transition:transform .18s ease,box-shadow .18s ease;opacity:0;transform:translateY(10px);animation:pplIn .55s ease forwards}
@@ -910,8 +911,9 @@ a.frow:hover{color:#a6e08f!important}
 .phero .ppl button:hover,.phero .ppl button:focus-visible{transform:translateY(-4px) scale(1.06);outline:none;box-shadow:0 0 0 3px rgba(98,186,71,.65)}
 .phero .ppl img{display:block;width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.92);box-shadow:0 10px 24px -10px rgba(0,0,0,.75);background:#2a2f35}
 @keyframes pplIn{to{opacity:1;transform:none}}
-@media(max-width:560px){.phero .art{opacity:.85;background-size:175% auto;background-position:50% 16%}.phero .art::after{background:linear-gradient(180deg,rgba(34,39,44,.9) 0%,rgba(38,43,49,.6) 52%,rgba(38,43,49,.32) 100%)}.phero .ppl{margin-top:20px}.phero .ppl img{width:46px;height:46px}.phero .ppl button{margin-left:-13px}}
+@media(max-width:560px){.phero .ppl{margin-top:20px}.phero .ppl img{width:46px;height:46px}.phero .ppl button{margin-left:-13px}}
 </style>
+<script src="hero.js" defer></script>
 <script id="peopleherojs">
 (function(){
   var hero=document.querySelector('.phero'), host=document.querySelector('.phero .phi');
