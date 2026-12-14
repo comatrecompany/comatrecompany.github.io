@@ -26,3 +26,9 @@
     document.head.appendChild(st);
   }).catch(function(){ /* keep the plain background if the photo cannot load */ });
 })();
+/* Comatre leads -> Google Sheet + instant alert (Apps Script webhook) */
+(function(){var U="https://script.google.com/macros/s/AKfycbxKUdz24ocCoFmBZkkqNbdES-Kp_tdyKESqkkJ1Kpwu5agcoIOh3QIQIhcSRy2P0QB5/exec";
+            function send(e){var f=e.target;if(!f||!f.id)return;if(["rqForm","bkForm","enForm","cvForm"].indexOf(f.id)<0)return;
+                             try{var d=new FormData(f);if(!d.get("الاسم")||!d.get("الهاتف"))return;var p=new URLSearchParams();d.forEach(function(v,k){if(typeof v==="string")p.append(k,v);});p.set("_form",f.id);
+                                 fetch(U,{method:"POST",body:p.toString(),headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},mode:"no-cors",keepalive:true}).catch(function(){});}catch(x){}}
+            document.addEventListener("submit",send,true);})();
