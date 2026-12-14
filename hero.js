@@ -27,8 +27,45 @@
   }).catch(function(){ /* keep the plain background if the photo cannot load */ });
 })();
 /* Comatre leads -> Google Sheet + instant alert (Apps Script webhook) */
-(function(){var U="https://script.google.com/macros/s/AKfycbxKUdz24ocCoFmBZkkqNbdES-Kp_tdyKESqkkJ1Kpwu5agcoIOh3QIQIhcSRy2P0QB5/exec";
-            function send(e){var f=e.target;if(!f||!f.id)return;if(["rqForm","bkForm","enForm","cvForm"].indexOf(f.id)<0)return;
-                             try{var d=new FormData(f);if(!d.get("الاسم")||!d.get("الهاتف"))return;var p=new URLSearchParams();d.forEach(function(v,k){if(typeof v==="string")p.append(k,v);});p.set("_form",f.id);
-                                 fetch(U,{method:"POST",body:p.toString(),headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},mode:"no-cors",keepalive:true}).catch(function(){});}catch(x){}}
-            document.addEventListener("submit",send,true);})();
+(function(){
+  var U="https://script.google.com/macros/s/AKfycbxXQex_fjk8LaOZkeBSRXPPDL2jjFB8ySIjHSZoBfDmigqJsPjw5E5mPh2DaMy9qKab/exec";
+  var FORMS=["rqForm","bkForm","enForm","cvForm"];
+  function push(p,keepalive){
+    try{
+      return fetch(U,{method:"POST",body:p.toString(),headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},mode:"no-cors",keepalive:!!keepalive}).catch(function(){});
+    }catch(x){return Promise.resolve();}
+  }
+  function send(e){
+    var f=e.target;
+    if(!f||!f.id||FORMS.indexOf(f.id)<0)return;
+    if(f._cvPosted)return;
+    var d;
+    try{d=new FormData(f);}catch(x){return;}
+    if(!d.get("الاسم")||!d.get("الهاتف"))return;
+    var p=new URLSearchParams();
+    d.forEach(function(v,k){if(typeof v==="string")p.append(k,v);});
+    p.set("_form",f.id);
+    var fi=null;
+    if(f.id==="cvForm"){var el=f.querySelector('input[type=file]');if(el&&el.files&&el.files.length)fi=el.files[0];}
+    if(!fi||fi.size>5*1024*1024){push(p,true);return;}
+    /* CV with a file: send the file first, then let the page's own submit continue
+       (the page navigates to FormSubmit, which would cancel an in-flight upload). */
+    e.preventDefault();e.stopPropagation();
+    var done=false,go=function(){
+      if(done)return;done=true;f._cvPosted=1;
+      try{f.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));}catch(x){}
+    };
+    setTimeout(go,12000);
+    var r=new FileReader();
+    r.onload=function(){
+      var s=String(r.result||""),i=s.indexOf(",");if(i>0)s=s.slice(i+1);
+      p.set("cvName",fi.name||"cv.pdf");
+      p.set("cvType",fi.type||"application/octet-stream");
+      p.set("cvData",s);
+      push(p,false).then(go,go);
+    };
+    r.onerror=function(){p.set("cvNote","تعذر قراءة الملف");push(p,true).then(go,go);};
+    r.readAsDataURL(fi);
+  }
+  document.addEventListener("submit",send,true);
+})();
