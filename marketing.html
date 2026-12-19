@@ -109,7 +109,7 @@ body{background:transparent!important}
 <style id="mvBackArt">
 
 </style>
-</head><body>
+<style>.bb p{margin:0 0 10px;line-height:1.9}</style></head><body>
 <div id="mvbg" aria-hidden="true">
 <div class="mvbg-grid"></div>
 <div class="mvbg-bars"><i style="--h:34%;--d:11s;--dl:-2s"></i><i style="--h:52%;--d:9.5s;--dl:-4.5s"></i><i style="--h:41%;--d:13s;--dl:-1s"></i><i style="--h:66%;--d:10.5s;--dl:-6s"></i><i style="--h:47%;--d:12s;--dl:-3s"></i><i style="--h:58%;--d:9s;--dl:-7.5s"></i><i style="--h:30%;--d:14s;--dl:-5s"></i><i style="--h:63%;--d:10s;--dl:-8s"></i><i style="--h:44%;--d:11.5s;--dl:-2.5s"></i><i style="--h:55%;--d:9.8s;--dl:-6.5s"></i><i style="--h:36%;--d:12.5s;--dl:-4s"></i><i style="--h:60%;--d:10.8s;--dl:-9s"></i><i style="--h:49%;--d:13.5s;--dl:-3.5s"></i><i style="--h:28%;--d:9.2s;--dl:-7s"></i></div>
@@ -292,6 +292,7 @@ const CVF=`<div class="cvf" id="cv"><h3 style="margin-top:0">📄 قدّم سي�
 document.addEventListener("submit",e=>{if(e.target.id!="cvForm")return;const f=$("#cvFile").files[0];if(f&&f.size>5*1024*1024){e.preventDefault();alert("حجم الملف أكبر من 5 ميجابايت. من فضلك قلّل حجمه.");return}if(e.target.dataset.done)return;e.preventDefault();const fm=e.target,fd=new FormData(fm);fd.set("_captcha","false");const b=fm.querySelector("button[type=submit]");if(b){b.disabled=true;b.textContent="جاري الإرسال..."}fetch("https://formsubmit.co/5c2d3cbc734147a8d3a79782e7f855b5",{method:"POST",body:fd,mode:"no-cors"}).catch(()=>{}).finally(()=>{fm.dataset.done=1;fm.submit()})});
 if(location.search.includes("cv=sent"))setTimeout(()=>alert("تم استلام سيرتك الذاتية. شكراً لك، سنتواصل معك عند توفر فرصة مناسبة."),400);
 const CONS=[
+{ico:"🍽️",n:"محمد عبد الرحمن عليان",t:"استشاري مطاعم وأغذية",d:"صاحب ومُدير براند سفن تو – سلسلة مطاعم مصرية"},
 {ico:"💼",n:"د. ريهام عز الدين",t:"استشارات أعمال",d:"استشاري تطوير أعمال: تشخيص الوضع الحالي ووضع حلول عملية للتطوير"},
 {ico:"🧭",n:"د. محمد يوسف",t:"استشارات استراتيجية",d:"استشاري تخطيط استراتيجي وخبير تطوير مؤسسي: استراتيجية الشركة وخطط النمو والتحول المؤسسي"},
 {ico:"📣",n:"د. رشا شوقي",t:"تسويق ومقيّم دولي معتمد",d:"خطط تسويق ومراكز تقييم معتمدة للأفراد والفرق"},
@@ -321,6 +322,7 @@ const ES=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&
 function bioOpen(n){const t=TEAM[n];if(!t)return;const o=document.createElement("div");o.className="bov";o.id="bov";
 const exp=t.exp.map(g=>`${g.h?`<h5>${ES(g.h)}</h5>`:""}<ul>${g.items.map(i=>`<li>${ES(i)}</li>`).join("")}</ul>`).join("");
 o.innerHTML=`<div class=bio role=dialog aria-label="${ES(n)}"><div class=bh><button class=bx aria-label="إغلاق" onclick="bioClose()">×</button><img src="${t.photo}" alt="${ES(n)}"><div><h2>${ES(n)}</h2><p>${ES(t.title.replace(/ \| /g," · "))}</p></div></div><div class=bb>
+${(t.bio||[]).length?`<div class=bs><h4>نبذة</h4>${t.bio.map(x=>`<p>${ES(x)}</p>`).join("")}</div>`:""}
 ${exp?`<div class=bs><h4>الخبرات الرئيسية</h4>${exp}</div>`:""}
 ${t.edu.length?`<div class=bs><h4>المؤهلات والشهادات</h4><ul>${t.edu.map(i=>`<li>${ES(i)}</li>`).join("")}</ul></div>`:""}
 ${t.courses.length?`<div class=bs><h4>أبرز الكورسات مع كوماتري</h4><div class=chips>${t.courses.map(i=>`<span>${ES(i)}</span>`).join("")}</div></div>`:""}
