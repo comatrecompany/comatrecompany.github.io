@@ -292,7 +292,7 @@ const CVF=`<div class="cvf" id="cv"><h3 style="margin-top:0">📄 قدّم سي�
 document.addEventListener("submit",e=>{if(e.target.id!="cvForm")return;const f=$("#cvFile").files[0];if(f&&f.size>5*1024*1024){e.preventDefault();alert("حجم الملف أكبر من 5 ميجابايت. من فضلك قلّل حجمه.");return}if(e.target.dataset.done)return;e.preventDefault();const fm=e.target,fd=new FormData(fm);fd.set("_captcha","false");const b=fm.querySelector("button[type=submit]");if(b){b.disabled=true;b.textContent="جاري الإرسال..."}fetch("https://formsubmit.co/5c2d3cbc734147a8d3a79782e7f855b5",{method:"POST",body:fd,mode:"no-cors"}).catch(()=>{}).finally(()=>{fm.dataset.done=1;fm.submit()})});
 if(location.search.includes("cv=sent"))setTimeout(()=>alert("تم استلام سيرتك الذاتية. شكراً لك، سنتواصل معك عند توفر فرصة مناسبة."),400);
 const CONS=[
-{ico:"🍽️",n:"محمد عبد الرحمن عليان",t:"استشاري مطاعم وأغذية",d:"استشاري مطاعم وأغذية: تشغيل سلاسل المطاعم وتطوير الفروع والتوسع فيها وتحسين هامش الربح وضبط التكاليف والجودة"},
+{ico:"🍽️",n:"محمد عبد الرحمن عليان",t:"استشاري مطاعم وأغذية",d:"تشغيل سلاسل المطاعم وتطوير الفروع والتوسع فيها وتحسين هامش الربح وضبط التكاليف والجودة"},
 {ico:"💼",n:"د. ريهام عز الدين",t:"استشارات أعمال",d:"استشاري تطوير أعمال: تشخيص الوضع الحالي ووضع حلول عملية للتطوير"},
 {ico:"🧭",n:"د. محمد يوسف",t:"استشارات استراتيجية",d:"استشاري تخطيط استراتيجي وخبير تطوير مؤسسي: استراتيجية الشركة وخطط النمو والتحول المؤسسي"},
 {ico:"📣",n:"د. رشا شوقي",t:"تسويق ومقيّم دولي معتمد",d:"خطط تسويق ومراكز تقييم معتمدة للأفراد والفرق"},
