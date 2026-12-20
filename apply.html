@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التقديم على وظيفة | كوماتري</title>
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#62ba47;--g2:#4e9e38;--ink:#1c2733;--ink2:#3c4448;--mut:#6d7773;--line:#e2e8e4;--bg:#f4f7f3}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:10px;padding:10px 22px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
+header img{height:38px}
+header b{font-size:16px}
+.wrap{max-width:620px;margin:0 auto;padding:24px 18px 70px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 30px -24px rgba(20,40,20,.5)}
+h1{font-size:21px;margin:0 0 6px}
+p.sub{margin:0 0 18px;color:var(--mut);font-size:13.5px;line-height:1.9}
+.jobtag{display:inline-block;background:#eef6ea;border:1px solid #cfe0c8;color:#2f7a20;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:0 0 12px}
+input{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid #d5dad7;border-radius:12px;font:inherit;font-size:14px;background:#fafbfa}
+input:focus{outline:0;border-color:var(--g1);box-shadow:0 0 0 4px rgba(98,186,71,.16)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 26px;font-weight:800;font-size:14px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+button:disabled{opacity:.6}
+.priv{background:#f1f6ef;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#4a5452;margin:4px 0 12px;line-height:1.8}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;font-weight:600}
+.ck input{width:auto;margin:3px 0 0}
+.msg{margin:12px 0 0;font-size:13.5px;font-weight:700}
+.msg.err{color:#b4472f}.msg.ok{color:#2f7a20}
+.done{text-align:center;padding:14px 4px}
+.done .big{font-size:44px;line-height:1}
+.hide{display:none!important}
+</style>
+</head><body>
+<header><img src="media/logo.png" alt="Comatre"><b>كوماتري · التعيينات</b></header>
+<div class="wrap">
+  <div class="card" id="formCard">
+    <h1>التقديم على وظيفة</h1>
+    <div class="jobtag" id="jobTag">جاري تحميل الوظيفة...</div>
+    <p class="sub" id="jobSub">املأ البيانات وارفع سيرتك الذاتية، وفريق التعيينات في كوماتري هيتواصل معاك لو فيه تطابق.</p>
+    <form id="applyForm">
+      <label>الاسم بالكامل *<input name="الاسم" required></label>
+      <label>رقم الهاتف *<input name="الهاتف" type="tel" required></label>
+      <label>البريد الإلكتروني *<input name="email" type="email" required></label>
+      <label>السن *<input name="السن" type="number" min="16" max="70" required></label>
+      <label>عدد سنوات الخبرة *<input name="عدد سنوات الخبرة" type="number" min="0" max="50" required></label>
+      <label>السيرة الذاتية (PDF أو Word، حتى 5 ميجابايت) *<input id="cvFile" name="attachment" type="file" accept=".pdf,.doc,.docx" required></label>
+      <div class="priv">🔒 بياناتك وسيرتك الذاتية تُستخدم فقط لأغراض التوظيف، ومش بتتشارك مع أي جهة تانية.</div>
+      <label class="ck"><input type="checkbox" name="موافقة" value="نعم" required><span>أوافق على استخدام بياناتي لأغراض التوظيف *</span></label>
+      <p><button type="submit" id="send">إرسال السيرة الذاتية</button></p>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+
+  <div class="card done hide" id="doneCard">
+    <div class="big">✅</div>
+    <h1 style="margin-top:10px">وصلتنا سيرتك</h1>
+    <p class="sub" style="margin:8px 0 0">شكرًا لك. فريق التعيينات في كوماتري هيراجع السيرة ويتواصل معاك عند وجود فرصة مناسبة.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var CFG={apiKey:"AIzaSyCziJ5js9cKcMjcOa5F_FELtGUpXQDOro4",authDomain:"comatre-academy.firebaseapp.com",projectId:"comatre-academy",storageBucket:"comatre-academy.firebasestorage.app",messagingSenderId:"240914646087",appId:"1:240914646087:web:94950844f78f6db1c15d62"};
+  var jid=new URLSearchParams(location.search).get('j')||'';
+  var $=function(s){return document.querySelector(s)};
+  var job=null,db=null,F=null;
+
+  var DEMO_JOB={title:'مدير حسابات',clientName:'مجموعة النور الطبية'};
+
+  function msg(t,cls){var m=$('#msg');m.textContent=t||'';m.className='msg'+(cls?' '+cls:'')}
+
+  async function init(){
+    if(!jid){ $('#jobTag').textContent='رابط غير صحيح'; $('#jobSub').textContent='الرابط اللي فتحته مش تابع لوظيفة. كلّم فريق التعيينات في كوماتري.'; $('#send').disabled=true; return; }
+    if(jid==='demo'){ job=DEMO_JOB; $('#jobTag').textContent=job.title+' — '+job.clientName; return; }
+    try{
+      var base="https://www.gstatic.com/firebasejs/10.12.2/";
+      var m=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-firestore.js")]);
+      var app=m[0].initializeApp(CFG); F=m[1]; db=F.getFirestore(app);
+      var s=await F.getDoc(F.doc(db,'jobs',jid));
+      if(!s.exists()){ $('#jobTag').textContent='الوظيفة غير متاحة'; $('#jobSub').textContent='الوظيفة دي مش متاحة حاليًا. شوف باقي الوظائف أو ابعت سيرتك من صفحة التعيينات على الموقع.'; $('#send').disabled=true; return; }
+      job=s.data();
+      $('#jobTag').textContent=(job.title||'')+(job.clientName?' — '+job.clientName:'');
+      document.title=(job.title||'وظيفة')+' | كوماتري';
+    }catch(e){
+      $('#jobTag').textContent='الوظيفة غير متاحة';
+      $('#jobSub').textContent='مش قادر أحمّل بيانات الوظيفة دلوقتي. جرّب تحديث الصفحة.';
+      $('#send').disabled=true;
+    }
+  }
+
+  $('#applyForm').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var f=$('#cvFile').files[0];
+    if(f&&f.size>5*1024*1024){ msg('حجم الملف أكبر من 5 ميجابايت. من فضلك قلّل حجمه.','err'); return; }
+    var fm=new FormData(this);
+    var btn=$('#send'); btn.disabled=true; msg('جاري الإرسال...');
+    /* ١) تسجيل المتقدم في بوابة العميل (لو الخدمة متاحة) */
+    if(db&&F&&job&&job.clientId){
+      try{
+        await F.addDoc(F.collection(db,'cvs'),{
+          clientId:job.clientId, jobId:jid, jobTitle:job.title||'',
+          name:(fm.get('الاسم')||'').toString(),
+          phone:(fm.get('الهاتف')||'').toString(),
+          email:(fm.get('email')||'').toString(),
+          age:Number(fm.get('السن'))||null,
+          years:Number(fm.get('عدد سنوات الخبرة'))||null,
+          qualified:false, cvUrl:'', source:'apply-link',
+          date:new Date().toISOString()
+        });
+      }catch(err){ /* التسجيل في البوابة مش شرط لنجاح الإرسال */ }
+    }
+    /* ٢) إرسال السيرة نفسها على إيميل التعيينات */
+    try{
+      fm.set('_captcha','false');
+      fm.set('_subject','سيرة ذاتية جديدة: '+((job&&job.title)||'')+(job&&job.clientName?' — '+job.clientName:''));
+      fm.set('_template','table');
+      fm.set('الوظيفة',(job&&job.title)||'');
+      fm.set('الجهة',(job&&job.clientName)||'');
+      await fetch('https://formsubmit.co/a18c0b1384a46ab44100a5f8e4108034',{method:'POST',body:fm,mode:'no-cors'}).catch(function(){});
+      $('#formCard').classList.add('hide'); $('#doneCard').classList.remove('hide');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }catch(err){
+      msg('تعذّر الإرسال. جرّب تاني أو ابعت سيرتك على info@comatre.com','err');
+      btn.disabled=false;
+    }
+  });
+
+  init();
+})();
+</script>
+</body></html>
