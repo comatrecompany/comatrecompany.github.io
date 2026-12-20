@@ -217,7 +217,9 @@ th{font-size:11.5px;color:var(--mut);font-weight:800;background:#fafcfa}
   $('#out').addEventListener('click',async function(){ try{await Au.signOut(auth)}catch(e){} location.reload(); });
 
   async function start(u){
-    if(!u||u.email!==ADMIN_EMAIL){ if(u){await Au.signOut(auth)} $('#loginCard').classList.remove('hide'); $('#app').classList.add('hide'); $('#out').classList.add('hide'); return; }
+    if(!u||u.email!==ADMIN_EMAIL){
+      if(u){ $('#who').textContent=u.email; msg('#msg','انت داخل بحساب '+u.email+'، وبوابة التعيينات بتفتح بحساب الإدارة الأساسي. اقفل الصفحة وارجع لصفحة «حسابي» لو عايز تدخل بحساب تاني.','err'); }
+      $('#loginCard').classList.remove('hide'); $('#app').classList.add('hide'); $('#out').classList.add('hide'); return; }
     $('#loginCard').classList.add('hide'); $('#app').classList.remove('hide'); $('#out').classList.remove('hide');
     $('#who').textContent=u.email;
     try{ await listClients(); }catch(e){ msg('#cmsg','تعذّر تحميل العملاء: '+e.message,'err'); }
