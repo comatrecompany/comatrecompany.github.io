@@ -1,0 +1,39 @@
+// كوماتري — قواعد Firestore المطلوبة لبوابة عملاء التعيينات
+// تُضاف جوه المشروع comatre-academy (نفس مشروع الأكاديمية) من Firebase Console ← Firestore ← Rules
+// مهم: القواعد دي بتتضاف مع القواعد الموجودة (users / courses / progress / certs) من غير ما تتمسح.
+//
+// المجموعات الجديدة:
+//   clients/{uid}  → عميل: name, company, email, jobs:[{id,title}], qualifiedOnly, active
+//   jobs/{jobId}   → وظيفة: title, clientId, clientName  (رابط التقديم apply.html?j=jobId)
+//   cvs/{autoId}   → سيرة: clientId, jobId, jobTitle, name, phone, email, age, years, qualified, cvUrl, date
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'm.elabd@comatre.com';
+    }
+
+    match /clients/{uid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow write: if isAdmin();
+    }
+
+    match /jobs/{jobId} {
+      // القراءة عامة عشان صفحة التقديم تعرف الوظيفة والجهة
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /cvs/{cvId} {
+      // أي حد يقدر يقدّم (من صفحة التقديم) — إنشاء بس
+      allow create: if true;
+      // القراءة: العميل صاحب السيرة بس، أو الإدارة
+      allow read: if isAdmin() || (request.auth != null && resource.data.clientId == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // باقي القواعد الموجودة (users / courses / progress / certs) تفضل زي ما هي.
+  }
+}
