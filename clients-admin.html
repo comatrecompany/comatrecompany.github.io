@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إدارة عملاء التعيينات | كوماتري</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#62ba47;--g2:#4e9e38;--ink:#1c2733;--ink2:#3c4448;--mut:#6d7773;--line:#e2e8e4;--bg:#f4f7f3}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 22px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo img{height:38px}
+.logo b{font-size:17px}
+.wrap{max-width:1150px;margin:0 auto;padding:22px 18px 70px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:0 12px 30px -26px rgba(20,40,20,.55)}
+h1{font-size:21px;margin:0 0 6px}h2{font-size:16px;margin:0 0 12px}
+p.sub{margin:0 0 14px;color:var(--mut);font-size:13px;line-height:1.85}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin:0 0 10px}
+input,select{width:100%;margin-top:5px;padding:10px 11px;border:1.5px solid #d5dad7;border-radius:11px;font:inherit;font-size:13.5px;background:#fafbfa}
+button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:10px 18px;font-weight:800;font-size:13px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+button.ghost{background:#fff;color:var(--ink2);border:1.5px solid rgba(89,89,91,.3)}
+button.mini{padding:6px 12px;font-size:12px;border-radius:9px}
+button.danger{background:#fff;color:#b4472f;border:1.5px solid #e6c3ba}
+.msg{font-size:13px;font-weight:700;margin:8px 0 0}
+.msg.err{color:#b4472f}.msg.ok{color:#2f7a20}
+.login{max-width:400px;margin:8vh auto 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 8px;text-align:start;border-bottom:1px solid #eef2ef;vertical-align:top}
+th{font-size:11.5px;color:var(--mut);font-weight:800;background:#fafcfa}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800}
+.pill.ok{background:#e7f2e1;color:#2f7a20}.pill.wait{background:#fdf3e2;color:#9a6b18}
+.pill.off{background:#f2f4f3;color:#6d7773}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:#eef6ea;border:1px solid #cfe0c8;color:#2f7a20;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800}
+.chip button{background:none;border:0;color:#8aa07f;padding:0 0 0 6px;font-size:12px;cursor:pointer}
+.empty{color:var(--mut);font-size:13px;padding:14px 4px}
+.hide{display:none!important}
+.cvlist{margin:8px 0 0;background:#fafcfa;border:1px dashed #d8e4d4;border-radius:12px;padding:10px}
+</style>
+</head><body>
+<header>
+  <a class="logo" href="index.html"><img src="media/logo.png" alt="Comatre"><b>إدارة عملاء التعيينات</b></a>
+  <div><span id="who" style="font-size:13px;font-weight:700;color:#6d7773"></span> <button class="ghost mini hide" id="out" type="button">خروج</button></div>
+</header>
+<div class="wrap">
+
+  <div class="card login" id="loginCard">
+    <h1>دخول الإدارة</h1>
+    <p class="sub">الصفحة دي لإدارة كوماتري بس. الدخول بإيميل المدير المسجّل في النظام.</p>
+    <label>البريد الإلكتروني<input id="em" type="email" autocomplete="username"></label>
+    <label>كلمة المرور<input id="pw" type="password" autocomplete="current-password"></label>
+    <p><button id="login" type="button">دخول</button></p>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="card">
+      <h2>عميل جديد</h2>
+      <p class="sub">بنعمل للعميل حساب بإيميله، وبيوصله لينك يحدد منه كلمة المرور. مفيش باسورد بيتبعت في رسالة.</p>
+      <div class="row">
+        <label>اسم المسؤول<input id="nName" placeholder="م. هدى عبد الرحمن"></label>
+        <label>اسم الشركة<input id="nCompany" placeholder="مجموعة النور الطبية"></label>
+        <label>بريد العميل<input id="nEmail" type="email" placeholder="hr@company.com"></label>
+        <button id="create" type="button">إنشاء حساب</button>
+      </div>
+      <div class="msg" id="cmsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>العملاء</h2>
+      <div id="clients"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var CFG={apiKey:"AIzaSyCziJ5js9cKcMjcOa5F_FELtGUpXQDOro4",authDomain:"comatre-academy.firebaseapp.com",projectId:"comatre-academy",storageBucket:"comatre-academy.firebasestorage.app",messagingSenderId:"240914646087",appId:"1:240914646087:web:94950844f78f6db1c15d62"};
+  var ADMIN_EMAIL="m.elabd@comatre.com";
+  var $=function(s){return document.querySelector(s)};
+  var A,Au,F,db,auth;
+  var clients=[];
+  var DEMO=new URLSearchParams(location.search).get('demo')==='1';
+  var DEMO_CVS={'demo-c1':[{id:'a1',name:'أحمد سمير عبد الله',phone:'01001234567',jobTitle:'مدير حسابات',age:34,years:11,qualified:true,date:'2026-12-18'},{id:'a2',name:'كريم مصطفى فؤاد',phone:'01112223334',jobTitle:'مدير حسابات',age:38,years:14,qualified:false,date:'2026-12-15'}],
+                'demo-c2':[{id:'b1',name:'سارة يوسف مرسي',phone:'01223334445',jobTitle:'مشرف مستودعات',age:31,years:6,qualified:true,date:'2026-12-12'}]};
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function msg(id,t,cls){var m=$(id);m.textContent=t||'';m.className='msg'+(cls?' '+cls:'')}
+  function rid(){return Math.random().toString(36).slice(2,8)}
+
+  async function load(){
+    var base="https://www.gstatic.com/firebasejs/10.12.2/";
+    var m=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);
+    A=m[0];Au=m[1];F=m[2];
+    var app=A.initializeApp(CFG);auth=Au.getAuth(app);db=F.getFirestore(app);
+  }
+
+  async function listClients(){
+    if(DEMO){ render(); return; }
+    var s=await F.getDocs(F.collection(db,'clients'));
+    clients=s.docs.map(function(d){var x=d.data();x.uid=d.id;return x});
+    clients.sort(function(a,b){return String(a.company||'').localeCompare(String(b.company||''),'ar')});
+    render();
+  }
+
+  async function renderClient(c){
+    var box=document.createElement('div');
+    box.style.borderTop='1px solid #eef2ef';box.style.paddingTop='14px';box.style.marginTop='14px';
+    var jobs=(c.jobs||[]).map(function(j){
+      return '<span class="chip">'+esc(j.title)+' <button type="button" data-link="'+esc(j.id)+'" title="نسخ رابط التقديم">🔗</button><button type="button" data-del-job="'+esc(j.id)+'" title="حذف">×</button></span>';
+    }).join('');
+    box.innerHTML=
+      '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">'
+      +'<div><b style="font-size:15px">'+esc(c.company||c.name||'')+'</b> <span style="color:#6d7773;font-size:12.5px">'+esc(c.email||'')+'</span> '
+      +(c.active===false?'<span class="pill off">موقوف</span>':'<span class="pill ok">نشط</span>')+'</div>'
+      +'<div><button class="ghost mini" data-toggle type="button">'+(c.qualifiedOnly?'يعرض المتأهلين بس':'يعرض كل السير')+'</button> '
+      +'<button class="mini" data-add type="button">إضافة وظيفة</button> '
+      +'<button class="ghost mini" data-cvs type="button">السير</button></div></div>'
+      +'<div class="chips">'+(jobs||'<span class="empty" style="padding:0">مفيش وظايف لسه</span>')+'</div>'
+      +'<div class="cvs hide"></div>'
+      +'<div class="addjob hide" style="margin-top:8px"><div class="row" style="grid-template-columns:1fr auto"><label>اسم الوظيفة<input placeholder="محاسب عام"></label><button class="mini" type="button" data-save-job>حفظ</button></div></div>';
+    $('#clients').appendChild(box);
+
+    box.querySelector('[data-toggle]').addEventListener('click',async function(){
+      try{ await F.setDoc(F.doc(db,'clients',c.uid),{qualifiedOnly:!c.qualifiedOnly},{merge:true}); await listClients(); }catch(e){alert('تعذّر الحفظ: '+e.message)}
+    });
+    box.querySelector('[data-add]').addEventListener('click',function(){
+      var f=box.querySelector('.addjob');f.classList.toggle('hide');
+      if(!f.classList.contains('hide'))f.querySelector('input').focus();
+    });
+    box.querySelector('[data-save-job]').addEventListener('click',async function(){
+      var inp=box.querySelector('.addjob input'),t=inp.value.trim();
+      if(!t)return;
+      var jid=rid();
+      var jobs2=(c.jobs||[]).concat([{id:jid,title:t}]);
+      try{
+        await F.setDoc(F.doc(db,'jobs',jid),{title:t,clientId:c.uid,clientName:c.company||c.name||'',createdAt:new Date().toISOString()});
+        await F.setDoc(F.doc(db,'clients',c.uid),{jobs:jobs2},{merge:true});
+        await listClients();
+      }catch(e){alert('تعذّر الحفظ: '+e.message)}
+    });
+    box.querySelectorAll('[data-link]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var u=location.origin+location.pathname.replace(/[^\/]*$/,'')+'apply.html?j='+b.dataset.link;
+        if(navigator.clipboard){navigator.clipboard.writeText(u)}
+        alert('رابط التقديم على الوظيفة:\n'+u);
+      });
+    });
+    box.querySelectorAll('[data-del-job]').forEach(function(b){
+      b.addEventListener('click',async function(){
+        if(!confirm('حذف الوظيفة؟'))return;
+        var jobs3=(c.jobs||[]).filter(function(j){return j.id!==b.dataset.delJob});
+        try{
+          await F.deleteDoc(F.doc(db,'jobs',b.dataset.delJob));
+          await F.setDoc(F.doc(db,'clients',c.uid),{jobs:jobs3},{merge:true});
+          await listClients();
+        }catch(e){alert(e.message)}
+      });
+    });
+    box.querySelector('[data-cvs]').addEventListener('click',function(){
+      var p=box.querySelector('.cvs');
+      if(!p.classList.contains('hide')){p.classList.add('hide');return}
+      p.classList.remove('hide');
+      loadCvs(p,c);
+    });
+  }
+
+  async function loadCvs(p,c){
+    p.innerHTML='<div class="empty">جاري التحميل...</div>';
+    if(DEMO){ drawCvs(p,c,DEMO_CVS[c.uid]||[]); return; }
+    try{
+      var snap=await F.getDocs(F.query(F.collection(db,'cvs'),F.where('clientId','==',c.uid)));
+      var rows=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x});
+      drawCvs(p,c,rows);
+    }catch(e){p.innerHTML='<div class="empty">تعذّر تحميل السير: '+esc(e.message)+'</div>'}
+  }
+
+  function drawCvs(p,c,rows){
+      rows.sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''))});
+      if(!rows.length){p.innerHTML='<div class="empty">مفيش سير لسه للعميل ده.</div>';return}
+      var h='<table><thead><tr><th>الاسم</th><th>الوظيفة</th><th>السن</th><th>خبرة</th><th>الحالة</th><th></th></tr></thead><tbody>';
+      rows.forEach(function(r){
+        h+='<tr><td>'+esc(r.name)+'<br><span style="color:#6d7773;font-size:11.5px">'+esc(r.phone||'')+'</span></td><td>'+esc(r.jobTitle||'')+'</td><td>'+esc(r.age||'')+'</td><td>'+esc(r.years||'')+'</td><td>'+(r.qualified?'<span class="pill ok">متأهل</span>':'<span class="pill wait">قيد المراجعة</span>')+'</td><td><button class="mini ghost" data-q="'+r.id+'" type="button">'+(r.qualified?'إلغاء التأهيل':'تأهيل')+'</button> <button class="mini danger" data-x="'+r.id+'" type="button">حذف</button></td></tr>';
+      });
+      p.innerHTML=h+'</tbody></table>';
+      if(DEMO){ p.querySelectorAll('[data-q],[data-x]').forEach(function(b){b.addEventListener('click',function(){alert('وضع تجريبي للعرض — الحفظ بيتوقف على حساب المدير الحقيقي.')})}); return; }
+      p.querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',async function(){
+        var r=rows.filter(function(z){return z.id===b.dataset.q})[0];
+        try{ await F.setDoc(F.doc(db,'cvs',b.dataset.q),{qualified:!r.qualified},{merge:true}); await loadCvs(p,c); }
+        catch(e){ alert('تعذّر التحديث: '+e.message); }
+      })});
+      p.querySelectorAll('[data-x]').forEach(function(b){b.addEventListener('click',async function(){
+        if(!confirm('حذف السيرة من البوابة؟'))return;
+        try{ await F.deleteDoc(F.doc(db,'cvs',b.dataset.x)); await loadCvs(p,c); }
+        catch(e){ alert('تعذّر الحذف: '+e.message); }
+      })});
+  }
+
+  function render(){
+    var box=$('#clients');box.innerHTML='';
+    if(!clients.length){box.innerHTML='<div class="empty">مفيش عملاء لسه. أضف أول عميل من الفورم فوق.</div>';return}
+    clients.forEach(function(c){renderClient(c)});
+  }
+
+  $('#login').addEventListener('click',async function(){
+    var e=$('#em').value.trim(),p=$('#pw').value;
+    if(!e||!p){msg('#msg','اكتب البريد وكلمة المرور.','err');return}
+    this.disabled=true;msg('#msg','جاري الدخول...');
+    try{ await load(); await Au.signInWithEmailAndPassword(auth,e,p); }
+    catch(err){ msg('#msg','تعذّر الدخول: '+((err&&err.code)||''),'err'); }
+    finally{ this.disabled=false; }
+  });
+
+  $('#out').addEventListener('click',async function(){ try{await Au.signOut(auth)}catch(e){} location.reload(); });
+
+  async function start(u){
+    if(!u||u.email!==ADMIN_EMAIL){ if(u){await Au.signOut(auth)} $('#loginCard').classList.remove('hide'); $('#app').classList.add('hide'); $('#out').classList.add('hide'); return; }
+    $('#loginCard').classList.add('hide'); $('#app').classList.remove('hide'); $('#out').classList.remove('hide');
+    $('#who').textContent=u.email;
+    try{ await listClients(); }catch(e){ msg('#cmsg','تعذّر تحميل العملاء: '+e.message,'err'); }
+  }
+
+  $('#create').addEventListener('click',async function(){
+    var name=$('#nName').value.trim(),company=$('#nCompany').value.trim(),email=$('#nEmail').value.trim();
+    if(!name||!company||!email){msg('#cmsg','اكتب الاسم والشركة والبريد.','err');return}
+    this.disabled=true;msg('#cmsg','جاري إنشاء الحساب...');
+    try{
+      var sec=A.initializeApp(CFG,'sec'+Date.now()),sa=Au.getAuth(sec);
+      var pwd=Array.from(crypto.getRandomValues(new Uint8Array(24)),function(b){return "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#"[b%56]}).join('');
+      var c=await Au.createUserWithEmailAndPassword(sa,email,pwd);
+      await Au.sendPasswordResetEmail(sa,email);
+      await Au.signOut(sa);
+      await F.setDoc(F.doc(db,'clients',c.user.uid),{name:name,company:company,email:email,jobs:[],qualifiedOnly:false,active:true,createdAt:new Date().toISOString()});
+      msg('#cmsg','اتعمل الحساب وبعتنا للعميل لينك تحديد كلمة المرور.','ok');
+      $('#nName').value='';$('#nCompany').value='';$('#nEmail').value='';
+      await listClients();
+    }catch(err){
+      msg('#cmsg','تعذّر إنشاء الحساب: '+((err&&err.message)||''),'err');
+    }finally{ this.disabled=false; }
+  });
+
+  (async function(){
+    if(DEMO){
+      clients=[
+        {uid:'demo-c1',name:'م. هدى عبد الرحمن',company:'مجموعة النور الطبية',email:'hr@alnoor-medical.com',jobs:[{id:'j1',title:'مدير حسابات'},{id:'j2',title:'مشرف مستودعات'}],qualifiedOnly:false,active:true},
+        {uid:'demo-c2',name:'أ. كريم فؤاد',company:'شركة دلتا للتجارة والتوزيع',email:'jobs@delta-dist.com',jobs:[{id:'j3',title:'مندوب بيع'}],qualifiedOnly:true,active:true}
+      ];
+      $('#loginCard').classList.add('hide'); $('#app').classList.remove('hide'); $('#out').classList.add('hide');
+      $('#who').textContent='وضع تجريبي للعرض';
+      var b=document.querySelector('#create'); if(b) b.addEventListener('click',function(e){e.stopPropagation();alert('وضع تجريبي للعرض — إنشاء الحسابات بيتوقف على حساب المدير الحقيقي.')},true);
+      render();
+      return;
+    }
+    try{ await load(); Au.onAuthStateChanged(auth,start); }catch(e){ msg('#msg','تعذّر الاتصال بالخدمة.','err'); }
+  })();
+})();
+</script>
+</body></html>
