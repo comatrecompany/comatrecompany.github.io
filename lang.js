@@ -762,3 +762,65 @@
 
   window.comatreLang = { to: function (m) { mode = m; try { localStorage.setItem('comatreLang', m); } catch (e) {} if (m === 'en') { translateAll(); startObserver(); } else restoreAll(); } };
 })();
+
+/* ===== إعدادات الإدارة: رابط في الهيدر يظهر لحسابات الإدارة فقط ===== */
+(function () {
+  var ADMIN_EMAILS = ['m.elabd@comatre.com', 'a.mokhtar@comatre.com'];
+  var CFG = {apiKey:"AIzaSyCziJ5js9cKcMjcOa5F_FELtGUpXQDOro4",authDomain:"comatre-academy.firebaseapp.com",projectId:"comatre-academy",storageBucket:"comatre-academy.firebasestorage.app",messagingSenderId:"240914646087",appId:"1:240914646087:web:94950844f78f6db1c15d62"};
+  var BASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
+
+  /* ما فيش جلسة دخول محفوظة في المتصفح؟ ما نحمّلش أي حاجة. */
+  function hasSession() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || '';
+        if (k.indexOf('firebase:authUser') === 0) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function style() {
+    if (document.getElementById('navSettingsCss')) return;
+    var s = document.createElement('style');
+    s.id = 'navSettingsCss';
+    s.textContent = '#navSettings{display:inline-flex;align-items:center;gap:6px}' +
+      '@media(max-width:760px){#navSettings{padding:7px 9px}#navSettings .navset-t{display:none}}';
+    document.head.appendChild(s);
+  }
+
+  function add() {
+    if (document.getElementById('navSettings')) return;
+    var box = document.querySelector('header#nav .nact') || document.querySelector('.nact');
+    if (!box) return;
+    var a = document.createElement('a');
+    a.id = 'navSettings';
+    a.className = 'nacct';
+    a.href = 'settings.html';
+    a.title = 'إعدادات الإدارة';
+    a.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="navset-t">الإعدادات</span>';
+    var ref = document.getElementById('myAcct') || box.querySelector('.ncta');
+    if (ref && ref.parentNode === box) box.insertBefore(a, ref); else box.appendChild(a);
+    style();
+  }
+
+  function remove() {
+    var a = document.getElementById('navSettings');
+    if (a) a.remove();
+  }
+
+  function init() {
+    if (!hasSession()) return;
+    Promise.all([import(BASE + 'firebase-app.js'), import(BASE + 'firebase-auth.js')]).then(function (m) {
+      var A = m[0], Au = m[1], app;
+      try { app = A.getApp('comatreAdminNav'); } catch (e) { app = A.initializeApp(CFG, 'comatreAdminNav'); }
+      Au.onAuthStateChanged(Au.getAuth(app), function (u) {
+        if (u && u.email && ADMIN_EMAILS.indexOf(String(u.email).toLowerCase()) >= 0) add();
+        else remove();
+      });
+    }).catch(function () {});
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
