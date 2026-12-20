@@ -79,7 +79,8 @@ th{font-size:11.5px;color:var(--mut);font-weight:800;background:#fafcfa}
 <script>
 (function(){
   var CFG={apiKey:"AIzaSyCziJ5js9cKcMjcOa5F_FELtGUpXQDOro4",authDomain:"comatre-academy.firebaseapp.com",projectId:"comatre-academy",storageBucket:"comatre-academy.firebasestorage.app",messagingSenderId:"240914646087",appId:"1:240914646087:web:94950844f78f6db1c15d62"};
-  var ADMIN_EMAIL="m.elabd@comatre.com";
+  var ADMIN_EMAILS=["m.elabd@comatre.com","a.mokhtar@comatre.com"];
+  function isAdminEmail(e){return ADMIN_EMAILS.indexOf(String(e||"").toLowerCase())>=0}
   var $=function(s){return document.querySelector(s)};
   var A,Au,F,db,auth;
   var clients=[];
@@ -217,7 +218,9 @@ th{font-size:11.5px;color:var(--mut);font-weight:800;background:#fafcfa}
   $('#out').addEventListener('click',async function(){ try{await Au.signOut(auth)}catch(e){} location.reload(); });
 
   async function start(u){
-    if(!u||u.email!==ADMIN_EMAIL){ if(u){await Au.signOut(auth)} $('#loginCard').classList.remove('hide'); $('#app').classList.add('hide'); $('#out').classList.add('hide'); return; }
+    if(!u||!isAdminEmail(u.email)){
+      if(u){ $('#who').textContent=u.email; msg('#msg','انت داخل بحساب '+u.email+'، وبوابة التعيينات بتفتح بحساب الإدارة الأساسي. اقفل الصفحة وارجع لصفحة «حسابي» لو عايز تدخل بحساب تاني.','err'); }
+      $('#loginCard').classList.remove('hide'); $('#app').classList.add('hide'); $('#out').classList.add('hide'); return; }
     $('#loginCard').classList.add('hide'); $('#app').classList.remove('hide'); $('#out').classList.remove('hide');
     $('#who').textContent=u.email;
     try{ await listClients(); }catch(e){ msg('#cmsg','تعذّر تحميل العملاء: '+e.message,'err'); }

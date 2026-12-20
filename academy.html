@@ -566,7 +566,7 @@ async function resultsTab(tb,sel){
 }
 
 /* ---------- boot ---------- */
-API.onAuth((u,err)=>{ME=u;if(!u)return loginView(err);u.role==="trainee"?traineeView():staffView()});
+API.onAuth((u,err)=>{ME=u;if(!u)return loginView(err);if(u.role==="trainee")return traineeView();const h=(location.hash||"").replace("#","");if(["trainee","trainer","consultant","roles","courses","results"].indexOf(h)>=0)return staffView(h);staffView()});
 </script>
 <script>
 (function(){try{

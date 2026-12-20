@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الإعدادات | كوماتري</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#62ba47;--g2:#4e9e38;--ink:#1c2733;--ink2:#3c4448;--mut:#6d7773;--line:#e2e8e4;--bg:#f4f7f3;--grey:#59595b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 22px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nlogo{display:flex;align-items:center;text-decoration:none}
+.nlogo img{height:40px;display:block}
+.nact{display:flex;align-items:center;gap:8px}
+#who{font-size:12.5px;font-weight:700;color:var(--mut);direction:ltr}
+.nacct{text-decoration:none;color:var(--ink2);font-weight:700;font-size:13.5px;border:1.5px solid rgba(89,89,91,.3);border-radius:10px;padding:7px 14px;background:#fff;transition:border-color .2s,background .2s,color .2s}
+.nacct:hover{border-color:var(--g1);background:rgba(98,186,71,.08)}
+.nacct.on{border-color:var(--g1);background:rgba(98,186,71,.12);color:#2f6b1f}
+.ncta{text-decoration:none;color:#fff;font-weight:800;font-size:13.5px;border-radius:10px;padding:8px 16px;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.wrap{max-width:1020px;margin:0 auto;padding:34px 20px 70px}
+.head{margin:0 0 22px}
+.head h1{font-size:27px;margin:0 0 6px;letter-spacing:-.3px}
+.head p{margin:0;color:var(--mut);font-size:14px;line-height:1.85}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 30px -26px rgba(20,40,20,.55)}
+.tile{display:flex;gap:14px;text-decoration:none;align-items:flex-start;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tile:hover{transform:translateY(-3px);border-color:#cfe0c8;box-shadow:0 18px 34px -24px rgba(20,60,20,.5)}
+.tile .ic{flex:none;width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,rgba(98,186,71,.18),rgba(98,186,71,.06));color:var(--g2);display:flex;align-items:center;justify-content:center}
+.tile h3{margin:0 0 5px;font-size:16.5px}
+.tile p{margin:0;color:var(--mut);font-size:13px;line-height:1.8}
+.tile .go{margin-top:9px;font-size:12.5px;font-weight:800;color:var(--g2)}
+.tile .tag{position:absolute;top:14px;left:14px;font-size:11px;font-weight:800;color:#8a6a1f;background:#fdf3e2;border-radius:999px;padding:2px 9px}
+.gate{max-width:520px;margin:8vh auto 0;text-align:center;padding:30px 24px}
+.gate h2{margin:0 0 8px;font-size:19px}
+.gate p{margin:0 0 16px;color:var(--mut);font-size:13.5px;line-height:1.9}
+.gate .big{font-size:38px;line-height:1;margin-bottom:12px}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:11px;padding:11px 22px;font:inherit;font-weight:800;font-size:13.5px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink2);border:1.5px solid rgba(89,89,91,.3)}
+.spin{width:26px;height:26px;border:3px solid #e3eee0;border-top-color:var(--g1);border-radius:50%;margin:0 auto 12px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.foot{margin:22px 0 0;color:#93a099;font-size:12px;text-align:center}
+.hide{display:none!important}
+@media(max-width:760px){
+  header{padding:9px 12px;gap:8px}
+  .nlogo img{height:34px}
+  #who{display:none}
+  .nacct{padding:7px 10px;font-size:12.5px}
+  .ncta{padding:8px 11px;font-size:12.5px}
+  .wrap{padding:22px 14px 60px}
+  .head h1{font-size:22px}
+  .grid{grid-template-columns:1fr;gap:12px}
+  .card{padding:16px}
+}
+</style>
+</head><body>
+
+<header id="nav">
+  <a class="nlogo" href="index.html" aria-label="الصفحة الرئيسية"><img class="logo" src="media/logo.png" alt="Comatre"></a>
+  <div class="nact">
+    <span id="who"></span>
+    <a class="nacct on" href="settings.html">الإعدادات</a>
+    <a class="nacct" href="academy.html">حسابي</a>
+    <a class="ncta" href="index.html">الموقع</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card gate" id="gate">
+    <div class="spin"></div>
+    <p>جاري التحقق من الحساب…</p>
+  </section>
+
+  <section id="panel" class="hide">
+    <div class="head">
+      <h1>الإعدادات</h1>
+      <p>كل أدوات إدارة كوماتري في مكان واحد.</p>
+    </div>
+
+    <div class="grid">
+
+      <a class="card tile" href="clients-admin.html">
+        <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M8.5 7V5.5A2 2 0 0 1 10.5 3.5h3a2 2 0 0 1 2 2V7"/><path d="M2.5 12.5h19"/></svg></span>
+        <div>
+          <h3>إدارة عمليات التعيينات</h3>
+          <p>العملاء، الوظائف، روابط التقديم، والسير الذاتية اللي بتوصل من صفحة التقديم.</p>
+          <div class="go">افتح البوابة ←</div>
+        </div>
+      </a>
+
+      <a class="card tile" href="academy.html#roles">
+        <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.6-7 9.5-4.1-1.9-7-5.3-7-9.5V6z"/><path d="M9.2 12.2l2 2 3.6-3.9"/></svg></span>
+        <div>
+          <h3>الصلاحيات والأدوار</h3>
+          <p>مين أدمن، ومين متدرب أو مدرب أو مستشار. تغيير دور أي حساب في الأكاديمية.</p>
+          <div class="go">افتح الأدوار ←</div>
+        </div>
+      </a>
+
+      <a class="card tile" href="academy.html#courses">
+        <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 4.2-9 4.2L3 8.2z"/><path d="M6.5 10.4V15c0 1.6 2.5 2.8 5.5 2.8s5.5-1.2 5.5-2.8v-4.6"/><path d="M21 8.2v5.2"/></svg></span>
+        <div>
+          <h3>لوحة الأكاديمية</h3>
+          <p>المتدربون، المدربون، المستشارون، الكورسات والاختبارات، ونتائج الاختبارات والشهادات.</p>
+          <div class="go">افتح اللوحة ←</div>
+        </div>
+      </a>
+
+      <a class="card tile" href="index.html#admin">
+        <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>
+        <div>
+          <h3>إحصائيات التقديم</h3>
+          <p>أعداد المتقدمين لكل وظيفة، والسن وسنوات الخبرة، وطلبات الخدمات والحجوزات.</p>
+          <div class="go">افتح الإحصائيات ←</div>
+        </div>
+        <span class="tag">برمز دخول</span>
+      </a>
+
+    </div>
+
+    <p class="foot">الصفحة دي بتظهر لحسابات الإدارة بس، ومش مربوطة في قايمة الموقع لباقي الزوار.</p>
+  </section>
+
+</main>
+
+<script type="module">
+const CFG={apiKey:"AIzaSyCziJ5js9cKcMjcOa5F_FELtGUpXQDOro4",authDomain:"comatre-academy.firebaseapp.com",projectId:"comatre-academy",storageBucket:"comatre-academy.firebasestorage.app",messagingSenderId:"240914646087",appId:"1:240914646087:web:94950844f78f6db1c15d62"};
+const ADMIN_EMAILS=["m.elabd@comatre.com","a.mokhtar@comatre.com"];
+const BASE="https://www.gstatic.com/firebasejs/10.12.2/";
+const gate=document.getElementById("gate"),panel=document.getElementById("panel"),who=document.getElementById("who");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isAdmin=e=>ADMIN_EMAILS.indexOf(String(e||"").toLowerCase())>=0;
+
+function showGate(html){panel.classList.add("hide");gate.classList.remove("hide");gate.innerHTML=html}
+
+function loginCard(){
+  return `<div class="big"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#4e9e38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.6" r="1.4"/></svg></div><h2>الصفحة دي للإدارة</h2>
+  <p>إعدادات كوماتري بتفتح بحساب المدير. سجّل دخولك الأول من صفحة «حسابي»، وبعدها ارجع هنا.</p>
+  <p><a class="btn" href="academy.html">تسجيل الدخول</a> <a class="btn ghost" href="index.html">رجوع للموقع</a></p>`;
+}
+function deniedCard(email){
+  return `<div class="big"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#b4472f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3.2v5.6c0 4.5-3.1 8.1-7.5 10.2-4.4-2.1-7.5-5.7-7.5-10.2V6.2z"/><path d="M9.6 9.6l4.8 4.8M14.4 9.6l-4.8 4.8"/></svg></div><h2>الحساب ده مش حساب إدارة</h2>
+  <p>انت داخل بحساب <b dir="ltr">${esc(email)}</b>. الصفحة دي مخصصة لحسابات إدارة كوماتري بس.</p>
+  <p><a class="btn ghost" href="index.html">رجوع للموقع</a></p>`;
+}
+function errCard(){
+  return `<div class="big"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#9a6b18" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5l8.5 14.8H3.5z"/><path d="M12 10v4"/><circle cx="12" cy="16.6" r=".9" fill="#9a6b18" stroke="none"/></svg></div><h2>تعذّر التحقق من الحساب</h2>
+  <p>في مشكلة في الاتصال بالخدمة. جرّب تحديث الصفحة، ولو المشكلة فضلت كلّم الإدارة.</p>
+  <p><a class="btn ghost" href="settings.html">تحديث</a></p>`;
+}
+
+(async function(){
+  try{
+    const [A,Au]=await Promise.all([import(BASE+"firebase-app.js"),import(BASE+"firebase-auth.js")]);
+    let app;try{app=A.getApp("settingsApp")}catch(e){app=A.initializeApp(CFG,"settingsApp")}
+    const auth=Au.getAuth(app);
+    Au.onAuthStateChanged(auth,u=>{
+      if(!u){who.textContent="";showGate(loginCard());return}
+      if(!isAdmin(u.email)){who.textContent=u.email;showGate(deniedCard(u.email));return}
+      who.textContent=u.email;
+      gate.classList.add("hide");panel.classList.remove("hide");
+    });
+  }catch(e){ showGate(errCard()); }
+})();
+</script>
+</body></html>

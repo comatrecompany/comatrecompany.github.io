@@ -12,7 +12,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     function isAdmin() {
-      return request.auth != null && request.auth.token.email == 'm.elabd@comatre.com';
+      return request.auth != null && (request.auth.token.email == 'm.elabd@comatre.com'
+        || request.auth.token.email == 'a.mokhtar@comatre.com');
     }
 
     match /clients/{uid} {
