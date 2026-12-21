@@ -767,7 +767,6 @@
 (function () {
   var ADMIN_EMAILS = ['m.elabd@comatre.com', 'a.mokhtar@comatre.com'];
   var CFG = {apiKey:"AIzaSyCziJ5js9cKcMjcOa5F_FELtGUpXQDOro4",authDomain:"comatre-academy.firebaseapp.com",projectId:"comatre-academy",storageBucket:"comatre-academy.firebasestorage.app",messagingSenderId:"240914646087",appId:"1:240914646087:web:94950844f78f6db1c15d62"};
-  var BASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
 
   function style() {
     if (document.getElementById('navSettingsCss')) return;
@@ -799,19 +798,38 @@
     if (a) a.remove();
   }
 
+  /* بنقرأ جلسة الدخول المحفوظة في المتصفح (اللي بتعملها صفحة الأكاديمية) من غير ما نعمل
+     نسخة فايربيز تانية، عشان الرابط يظهر في كل الصفحات اللي فيها الهيدر. */
+  function sessionEmail(done) {
+    var req;
+    try { req = indexedDB.open('firebaseLocalStorageDb'); } catch (e) { return done(null); }
+    req.onerror = function () { done(null); };
+    req.onsuccess = function () {
+      var db = req.result;
+      try {
+        if (!db.objectStoreNames.contains('firebaseLocalStorage')) return done(null);
+        var all = db.transaction('firebaseLocalStorage', 'readonly').objectStore('firebaseLocalStorage').getAll();
+        all.onerror = function () { done(null); };
+        all.onsuccess = function () {
+          var rows = all.result || [], email = null;
+          for (var i = 0; i < rows.length; i++) {
+            var row = rows[i] || {}, key = String(row.fbase_key || ''), val = row.value || {};
+            if (key.indexOf('firebase:authUser:' + CFG.apiKey) === 0 && val && val.email) email = String(val.email);
+          }
+          done(email);
+        };
+      } catch (e) { done(null); }
+    };
+  }
+
   function init() {
-    Promise.all([import(BASE + 'firebase-app.js'), import(BASE + 'firebase-auth.js')]).then(function (m) {
-      var A = m[0], Au = m[1], app;
-      /* نستخدم نسخة فايربيز الموجودة في الصفحة لو موجودة، وإلا نعمل واحدة خاصة بينا */
-      try { app = A.getApp(); }
-      catch (e) { try { app = A.getApp('comatreAdminNav'); } catch (e2) { app = A.initializeApp(CFG, 'comatreAdminNav'); } }
-      Au.onAuthStateChanged(Au.getAuth(app), function (u) {
-        if (u && u.email && ADMIN_EMAILS.indexOf(String(u.email).toLowerCase()) >= 0) add();
-        else remove();
-      });
-    }).catch(function () {});
+    sessionEmail(function (email) {
+      if (email && ADMIN_EMAILS.indexOf(email.toLowerCase()) >= 0) add();
+      else remove();
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
