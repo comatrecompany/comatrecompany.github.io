@@ -473,10 +473,33 @@ return `<div class="dpane" id="dp_c">${tot("إجمالي طلبات الحجز",
 <div class="dpane hide" id="dp_t">${tot("إجمالي طلبات التسجيل",d.en.total)}<h4>حسب الكورس</h4>${bars(d.en.byCourse)}<h4>فرد / شركة</h4>${bars(d.en.byType)}<h4>حسب الشهر</h4>${bars(d.en.byMonth,1)}</div>
 <div class="dpane hide" id="dp_m">${tot("إجمالي طلبات الخدمات",d.sv.total+d.en.total)}<h4>حسب الخدمة</h4>${bars(Object.assign({"التسويق":0,"الاستشارات":0,"التعيينات":0},d.sv.byService,{"التدريب (تسجيل كورسات)":d.en.total}))}<h4>حسب الباقة</h4>${bars(d.sv.byPackage)}<h4>نوع الطالب</h4>${bars(d.sv.byType)}<h4>حسب الشهر</h4>${bars(d.sv.byMonth,1)}</div>
 <div class="dpane hide" id="dp_r">${tot("إجمالي السير الذاتية",cv.total)}<h4>حسب الوظيفة</h4>${bars(cv.counts)}<h4>حسب السن</h4>${bars(cv.ages)}<h4>حسب سنوات الخبرة</h4>${bars(cv.exp)}</div>`}
-async function dashLoad(){const k=$("#jkey").value,o=$("#dashOut");o.innerHTML="<p class=mut>جارٍ التحميل...</p>";try{let d;if(PREVIEW_DEMO){d=JSON.parse(JSON.stringify(DDEMO))}else{const r=await fetch(RECRUIT_URL+"?key="+encodeURIComponent(k));d=await r.json();if(!d.ok)throw 0;if(!d.bk)throw 1}
+async function dashLoad(){const k=(window.__dashKey||($("#jkey")?$("#jkey").value:"")),o=$("#dashOut");o.innerHTML="<p class=mut>جارٍ التحميل...</p>";try{let d;if(PREVIEW_DEMO){d=JSON.parse(JSON.stringify(DDEMO))}else{const r=await fetch(RECRUIT_URL+"?key="+encodeURIComponent(k));d=await r.json();if(!d.ok)throw 0;if(!d.bk)throw 1}
 o.innerHTML=(PREVIEW_DEMO?'<div class="note">⚠️ أرقام تجريبية للعرض فقط</div>':"")+`<p class=mut style="font-size:12px">تجميعية فقط، بدون أسماء أو أرقام هواتف · آخر تحديث ${new Date(d.updated||Date.now()).toLocaleString("ar-EG")}</p><p><button class="dtab on" data-t="c" onclick="dashTab('c')">💡 الاستشارات</button> <button class="dtab" data-t="t" onclick="dashTab('t')">🎓 التدريب</button> <button class="dtab" data-t="m" onclick="dashTab('m')">📣 التسويق</button> <button class="dtab" data-t="r" onclick="dashTab('r')">🧑‍💼 التعيينات</button></p>`+dashPanes(d)}catch(e){o.innerHTML='<p style="color:#b00">تعذّر التحميل. تأكد من رمز الدخول.</p>'}}
+let __keyTried=false;
+async function tryAdminKey(){
+  if(__keyTried)return;__keyTried=true;
+  const ADMINS=["m.elabd@comatre.com","a.mokhtar@comatre.com"];
+  try{
+    const base="https://www.gstatic.com/firebasejs/10.12.2/";
+    const [A,Au,F]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);
+    const CFG={apiKey:"AIzaSyCziJ5js9cKcMjcOa5F_FELtGUpXQDOro4",authDomain:"comatre-academy.firebaseapp.com",projectId:"comatre-academy",storageBucket:"comatre-academy.firebasestorage.app",messagingSenderId:"240914646087",appId:"1:240914646087:web:94950844f78f6db1c15d62"};
+    const app=A.getApps()[0]||A.initializeApp(CFG);
+    const auth=Au.getAuth(app),db=F.getFirestore(app);
+    const u=await new Promise(res=>{const off=Au.onAuthStateChanged(auth,x=>{off();res(x)})});
+    if(!u||ADMINS.indexOf(String(u.email||"").toLowerCase())<0)return;
+    const snap=await F.getDoc(F.doc(db,"config","dash"));
+    if(!snap.exists())return;
+    const k=(snap.data()||{}).statsKey;
+    if(typeof k!=="string"||!k)return;
+    window.__dashKey=k;
+    const row=$("#dashKeyRow");
+    if(row)row.innerHTML='<span style="font-size:12.5px;color:#6d7773">اللوحة مفتوحة بحساب الإدارة ✓</span>';
+    if(document.getElementById("dashOut"))dashLoad();
+  }catch(e){}
+}
 function openDash(){$("#home").classList.add("hide");$("#svc").classList.add("hide");const d=$("#detail");d.classList.remove("hide");window.scrollTo(0,0);
-d.innerHTML=`<style>.dtab{opacity:.65}.dtab.on{opacity:1;outline:2px solid #59595b}</style><button onclick="home()">← رجوع</button><h2>لوحة المدير</h2><div class=card><div class=b><p><input id="jkey" type="password" placeholder="رمز اللوحة" style="padding:6px"> <button onclick="dashLoad()">عرض / تحديث</button></p><div id="dashOut"></div></div></div>`}
+d.innerHTML=`<style>.dtab{opacity:.65}.dtab.on{opacity:1;outline:2px solid #59595b}</style><button onclick="home()">← رجوع</button><h2>لوحة المدير</h2><div class=card><div class=b><p id="dashKeyRow"><input id="jkey" type="password" placeholder="رمز اللوحة" style="padding:6px"> <button onclick="dashLoad()">عرض / تحديث</button></p><div id="dashOut"></div></div></div>`
+if(window.__dashKey){const r=$("#dashKeyRow");if(r)r.innerHTML='<span style="font-size:12.5px;color:#6d7773">اللوحة مفتوحة بحساب الإدارة ✓</span>';dashLoad()}else{tryAdminKey()}}
 function rqEsc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function rqRows(){
   const T=[["a","الاستشارات",[]],
