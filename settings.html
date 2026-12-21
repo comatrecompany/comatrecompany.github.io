@@ -154,7 +154,8 @@ function errCard(){
 (async function(){
   try{
     const [A,Au]=await Promise.all([import(BASE+"firebase-app.js"),import(BASE+"firebase-auth.js")]);
-    let app;try{app=A.getApp("settingsApp")}catch(e){app=A.initializeApp(CFG,"settingsApp")}
+    /* نفس تطبيق فايربيز الافتراضي بتاع الأكاديمية عشان جلسة الدخول تكون مشتركة */
+    let app;try{app=A.getApp()}catch(e){try{app=A.getApp("settingsApp")}catch(e2){app=A.initializeApp(CFG)}}
     const auth=Au.getAuth(app);
     Au.onAuthStateChanged(auth,u=>{
       if(!u){who.textContent="";showGate(loginCard());return}
