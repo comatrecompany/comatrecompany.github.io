@@ -150,7 +150,22 @@ footer#contact .fb{text-align:center}
   header#nav #who{display:none}
 }
 
-</style></head><body>
+</style><style id="mheadfix">
+/* هيدر الموبايل: كل عناصر الهيدر تفضل جوه الشاشة، وزرار «اطلب استشارة الآن» ما يتقصش */
+@media(max-width:600px){
+  html header#nav{padding:8px 6px;gap:4px;flex-wrap:wrap}
+  html header#nav.v2-scrolled{padding:2px 6px}
+  html header#nav .nlogo{flex:0 0 auto}
+  html header#nav .logo{height:32px}
+  html header#nav .nlinks{display:none}
+  html header#nav #who{display:none}
+  html header#nav .nact{gap:4px;flex:0 0 auto}
+  html header#nav .nacct{padding:7px 9px;font-size:12px;white-space:nowrap;flex:none}
+  html header#nav .ncta{display:inline-flex;align-items:center;padding:8px 10px;font-size:11.5px;border-radius:10px;white-space:nowrap;flex:none;box-shadow:0 6px 16px -8px rgba(78,158,56,.8)}
+  html header#nav .clang{height:30px;font-size:11px;padding:0 9px;min-width:0;margin:0;flex:none}
+}
+</style>
+</head><body>
 <div aria-hidden="true" id="mvbg">
 <div class="mvbg-grid"></div>
 <div class="mvbg-bars"><i style="--h:34%;--d:11s;--dl:-2s"></i><i style="--h:52%;--d:9.5s;--dl:-4.5s"></i><i style="--h:41%;--d:13s;--dl:-1s"></i><i style="--h:66%;--d:10.5s;--dl:-6s"></i><i style="--h:47%;--d:12s;--dl:-3s"></i><i style="--h:58%;--d:9s;--dl:-7.5s"></i><i style="--h:30%;--d:14s;--dl:-5s"></i><i style="--h:63%;--d:10s;--dl:-8s"></i><i style="--h:44%;--d:11.5s;--dl:-2.5s"></i><i style="--h:55%;--d:9.8s;--dl:-6.5s"></i><i style="--h:36%;--d:12.5s;--dl:-4s"></i><i style="--h:60%;--d:10.8s;--dl:-9s"></i><i style="--h:49%;--d:13.5s;--dl:-3.5s"></i><i style="--h:28%;--d:9.2s;--dl:-7s"></i></div>
