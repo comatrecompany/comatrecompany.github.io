@@ -269,9 +269,12 @@ table.table-erp tbody tr:last-child td{border-bottom:0}
   .sidebar{display:none;width:280px}
   .sidebar.open{display:flex}
   .main-wrap{margin-right:0}
-  .topbar{padding:0 14px;height:60px}
-  .tb-title{font-size:14.5px}
-  .tb-sub{font-size:10.5px}
+  .topbar{padding:0 12px;height:auto;min-height:58px;flex-wrap:nowrap;gap:8px}
+  .topbar>div:first-child{flex:1 1 auto;min-width:0}
+  .tb-title{font-size:14px;line-height:1.35;white-space:normal;overflow:visible;word-break:normal}
+  .tb-sub{font-size:10px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb-actions{flex:0 0 auto;gap:4px}
+  .tb-actions .btn-sm{padding:6px 8px}
   .main{padding:14px 12px calc(var(--bottom-nav-height) + 24px + env(safe-area-inset-bottom))}
   .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
   .mini-grid{grid-template-columns:1fr}
@@ -294,6 +297,14 @@ table.table-erp tbody tr:last-child td{border-bottom:0}
   align-items:center;justify-content:center;font-size:16px;color:var(--brand-charcoal);cursor:pointer}
 @media (min-width:992px){
   .mobile-only{display:none!important}
+}
+
+/* narrow phones: keep the header to one clean line */
+@media (max-width:600px){
+  .role-pill{display:none!important}
+  .tb-title{font-size:13px}
+  .tb-sub{display:none}
+  .topbar{min-height:54px;padding:0 10px}
 }
 
 </style>
@@ -2105,6 +2116,13 @@ function loadDemoData(){
     if (!confirm('فيه بيانات موجودة بالفعل. تحميل البيانات التجريبية هيضيف عليها. نكمل؟')) return;
   }
   STATE.demo = true;
+  if (!(STATE.services || []).length){
+    STATE.services = [
+      { id:'SRV-100001', name:'تصميم ومحتوى رقمي', category:'منتجات رقمية ومنصات', pricingModel:'PerUnit', price:2500, estCost:1200, desc:'تصميم منشورات وهوية بصرية — سعر الوحدة', status:'Active' },
+      { id:'SRV-100002', name:'استشارة تسويق (ساعة)', category:'تسويق', pricingModel:'Hourly', price:1200, estCost:400, desc:'جلسة استشارية بالساعة', status:'Active' },
+      { id:'SRV-100003', name:'باقة تدريب مؤسسي', category:'تدريب', pricingModel:'Fixed', price:25000, estCost:14000, desc:'برنامج تدريبي متكامل لشركة', status:'Active' }
+    ];
+  }
   const m1 = '2026-11', m2 = '2026-12';
   const push = (sector, obj) => { obj.id = nextId(SECTORS[sector].code); obj.createdAt = new Date().toISOString(); obj.createdBy = SESSION ? SESSION.email : ''; STATE[sector].push(obj); applyTreasuryForRecord(sector, obj); };
 
