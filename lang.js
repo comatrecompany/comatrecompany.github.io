@@ -800,36 +800,69 @@
 
   /* بنقرأ جلسة الدخول المحفوظة في المتصفح (اللي بتعملها صفحة الأكاديمية) من غير ما نعمل
      نسخة فايربيز تانية، عشان الرابط يظهر في كل الصفحات اللي فيها الهيدر. */
-  function sessionEmail(done) {
-    var req;
-    try { req = indexedDB.open('firebaseLocalStorageDb'); } catch (e) { return done(null); }
-    req.onerror = function () { done(null); };
+  function emailOf(v) {
+    if (!v) return null;
+    if (typeof v === 'string') {
+      try { var o = JSON.parse(v); return (o && o.email) || null; } catch (e) { return null; }
+    }
+    return v.email || null;
+  }
+
+  function fromIDB(done) {
+    var out = [], req;
+    try { req = indexedDB.open('firebaseLocalStorageDb'); } catch (e) { return done(out); }
+    req.onerror = function () { done(out); };
     req.onsuccess = function () {
-      var db = req.result;
       try {
-        if (!db.objectStoreNames.contains('firebaseLocalStorage')) return done(null);
+        var db = req.result;
+        if (!db.objectStoreNames.contains('firebaseLocalStorage')) return done(out);
         var all = db.transaction('firebaseLocalStorage', 'readonly').objectStore('firebaseLocalStorage').getAll();
-        all.onerror = function () { done(null); };
+        all.onerror = function () { done(out); };
         all.onsuccess = function () {
-          var rows = all.result || [], email = null;
+          var rows = all.result || [];
           for (var i = 0; i < rows.length; i++) {
-            var row = rows[i] || {}, key = String(row.fbase_key || ''), val = row.value || {};
-            if (key.indexOf('firebase:authUser:' + CFG.apiKey) === 0 && val && val.email) email = String(val.email);
+            var row = rows[i] || {};
+            if (String(row.fbase_key || '').indexOf('firebase:authUser') !== 0) continue;
+            var em = emailOf(row.value);
+            if (em) out.push(String(em).toLowerCase());
           }
-          done(email);
+          done(out);
         };
-      } catch (e) { done(null); }
+      } catch (e) { done(out); }
     };
   }
 
-  function init() {
-    sessionEmail(function (email) {
-      if (email && ADMIN_EMAILS.indexOf(email.toLowerCase()) >= 0) add();
-      else remove();
+  function fromStore(store) {
+    var out = [];
+    try {
+      for (var i = 0; i < store.length; i++) {
+        var k = store.key(i) || '';
+        if (k.indexOf('firebase:authUser') !== 0) continue;
+        var em = emailOf(store.getItem(k));
+        if (em) out.push(String(em).toLowerCase());
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function check() {
+    fromIDB(function (list) {
+      var all = list.concat(fromStore(window.localStorage)).concat(fromStore(window.sessionStorage));
+      var admin = false;
+      for (var i = 0; i < all.length; i++) {
+        if (ADMIN_EMAILS.indexOf(all[i]) >= 0) { admin = true; break; }
+      }
+      if (admin) add(); else remove();
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  /* الدخول بيحصل في صفحة الأكاديمية بعد ما الصفحة تكون حملت، فالفحص بيتكرر أول 30 ثانية
+     وبعد الرجوع للتاب، وكمان لو الصفحة نادت comatre:auth بعد الدخول. */
+  var tries = 0;
+  function loop() { check(); tries++; if (tries < 15) setTimeout(loop, 2000); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loop);
+  else loop();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+  window.addEventListener('focus', check);
+  window.addEventListener('comatre:auth', check);
 })();
-
