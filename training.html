@@ -342,9 +342,8 @@ const CONSSEC=`<h2>المستشارون المعتمدون</h2><div class="grid"
 document.addEventListener("submit",e=>{if(e.target.id!="bkForm")return;if(e.target.dataset.done)return;e.preventDefault();const fm=e.target,fd=new FormData(fm);fd.set("_captcha","false");const b=fm.querySelector("button[type=submit]");if(b){b.dataset.t=b.textContent;b.disabled=true;b.textContent="جاري الإرسال..."}const go=u=>fetch("https://formsubmit.co/"+u,{method:"POST",body:fd,mode:"no-cors",keepalive:true}).catch(()=>{});Promise.race([Promise.all([go("5c2d3cbc734147a8d3a79782e7f855b5"),go("a18c0b1384a46ab44100a5f8e4108034")]),new Promise(r=>setTimeout(r,3000))]).finally(()=>{const t=b&&b.dataset.t;fm.reset();if(b){b.disabled=false;b.textContent=t||"إرسال"}alert("تم استلام طلب الحجز. سيتواصل معك فريقنا لتأكيد الموعد. شكراً لك.")})});
 document.addEventListener("click",e=>{const d=document.getElementById("bkDate");if(d&&!d.min)d.min=new Date().toISOString().slice(0,10)});
 if(location.search.includes("bk=sent"))setTimeout(()=>alert("تم استلام طلب الحجز. سيتواصل معك فريقنا لتأكيد الموعد. شكراً لك."),400);
-const TRN=[
+const TRN=[["د. محمد يوسف","خبير تطوير مؤسسي واستشاري تخطيط استراتيجي","أكثر من 25 سنة خبرة قيادية واستشارية في الرعاية الصحية والأدوية والصناعة والتكنولوجيا"],
 ["د. ريهام عز الدين","استشاري تطوير أعمال وسلاسل الإمداد","خبرة تنفيذية في إدارة المبيعات وسلاسل التوريد في قطاع الصيدليات"],
-["د. محمد يوسف","خبير تطوير مؤسسي واستشاري تخطيط استراتيجي","أكثر من 25 سنة خبرة قيادية واستشارية في الرعاية الصحية والأدوية والصناعة والتكنولوجيا"],
 ["د. رشا شوقي","استشاري تسويق ومقيّم دولي معتمد","أكثر من 20 سنة في التعلم والتطوير والمبيعات والتميز التجاري"],
 ["د. محمد طنطاوي","خبير تطوير مؤسسي واستشاري سلاسل الإمداد","أكثر من 16 سنة في المشتريات وإدارة العقود"],
 ["د. أحمد مختار","خبير تطوير مؤسسي ومستشار تطوير أعمال","أكثر من 15 سنة في الموارد البشرية والتدريب والاستشارات التجارية"],
