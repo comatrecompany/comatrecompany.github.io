@@ -411,6 +411,59 @@ footer#contact .fsoc a:hover{transform:translateY(-3px) scale(1.06);box-shadow:0
 @media(min-width:761px){.mburger,.mpanel{display:none!important}}
 @media(prefers-reduced-motion:reduce){.mpanel.open{animation:none}.mburger path{transition:none}}
 </style>
+<style id="promoCSS">
+/* ===== بانر العروض ===== */
+#promoBar{position:relative;overflow:hidden;color:#fff;background:linear-gradient(100deg,#2b5f1c 0%,#3f8d2a 42%,#62ba47 100%);box-shadow:0 10px 26px -18px rgba(16,40,8,.85)}
+#promoBar::before{content:"";position:absolute;top:-40%;bottom:-40%;left:-45%;width:38%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.26),rgba(255,255,255,0));transform:skewX(-18deg);animation:promoShine 6s linear infinite;pointer-events:none}
+@keyframes promoShine{0%{left:-45%}60%{left:115%}100%{left:115%}}
+#promoBar .pslides{position:relative}
+#promoBar .pslide{display:none;align-items:center;gap:16px;max-width:1180px;margin:0 auto;padding:11px 20px 11px 54px;position:relative;z-index:1}
+html.en #promoBar .pslide{padding:11px 54px 11px 20px}
+#promoBar .pslide.on{display:flex;animation:promoIn .45s ease both}
+@keyframes promoIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#promoBar .ptag{flex:none;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12.5px;font-weight:800;padding:7px 13px;border-radius:999px;white-space:nowrap}
+#promoBar .ptxt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+#promoBar .ptitle{font-size:19px;font-weight:800;line-height:1.35}
+#promoBar .pnote{font-style:normal;font-size:12.5px;opacity:.85}
+#promoBar .pends{flex:none;font-style:normal;font-size:12px;opacity:.9;white-space:nowrap;margin-inline-start:10px}
+#promoBar .pcount{flex:none;display:flex;align-items:center;gap:6px;direction:ltr}
+#promoBar .cd{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;padding:4px 6px;border-radius:9px;background:rgba(12,32,8,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#promoBar .cd b{font:800 17px/1.1 'Cairo',Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#promoBar .cd u{text-decoration:none;font-size:9.5px;letter-spacing:.04em;opacity:.8;margin-top:2px}
+#promoBar .pcta{flex:none;display:inline-flex;align-items:center;gap:7px;background:#fff;color:#2f7a20;font-weight:800;font-size:14px;text-decoration:none;padding:11px 18px;border-radius:11px;box-shadow:0 8px 18px -10px rgba(0,0,0,.6);transition:transform .18s,box-shadow .18s}
+#promoBar .pcta:hover{transform:translateY(-2px);box-shadow:0 12px 22px -10px rgba(0,0,0,.65)}
+#promoBar .pclose{position:absolute;top:50%;left:12px;transform:translateY(-50%);z-index:2;width:30px;height:30px;border:0;border-radius:50%;background:rgba(0,0,0,.18);color:#fff;font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#promoBar .pclose:hover{background:rgba(0,0,0,.32)}
+html.en #promoBar .pclose{left:auto;right:12px}
+#promoBar .pdots{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:2}
+#promoBar .pdots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.45)}
+#promoBar .pdots i.on{background:#fff}
+@media(max-width:900px){
+ #promoBar .pslide{flex-wrap:wrap;gap:8px 10px;justify-content:flex-start;padding:10px 12px 12px 44px}
+ html.en #promoBar .pslide{padding:10px 44px 12px 12px}
+ #promoBar .ptag{font-size:11px;padding:5px 10px;order:0;align-self:center}
+ #promoBar .ptxt{flex:1 1 150px;order:1}
+ #promoBar .ptitle{font-size:16px}
+ #promoBar .pnote{font-size:11.5px}
+ #promoBar .pends{order:2;font-size:11px;margin-inline-start:0}
+ #promoBar .pcount{order:3;gap:5px;margin-inline-start:0}
+ #promoBar .pcta{order:4;width:100%;justify-content:center;font-size:13px;padding:10px 14px;margin-inline-start:0}
+ #promoBar .pclose{top:8px;left:8px;transform:none;width:26px;height:26px;font-size:15px}
+ #promoBar .cd{min-width:38px;padding:3px 4px}
+ #promoBar .cd b{font-size:15px}
+}
+/* ===== شريط صور التدريبات (جاهز، بيظهر أول ما الصور تتضاف في promo.js) ===== */
+#trainStrip{overflow:hidden;padding:6px 0 2px}
+#trainStrip .tstrip-row{display:flex;gap:14px;width:max-content;animation:tstripMove 48s linear infinite}
+#trainStrip img{height:170px;width:auto;border-radius:16px;display:block;box-shadow:0 14px 30px -18px rgba(20,30,20,.7);border:2px solid rgba(255,255,255,.85)}
+@keyframes tstripMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:560px){#trainStrip img{height:118px;border-radius:12px}#trainStrip .tstrip-row{gap:10px;animation-duration:38s}}
+@media(prefers-reduced-motion:reduce){#trainStrip .tstrip-row{animation:none}#promoBar::before{animation:none}}
+/* ===== اسم البراند يبقى الأكبر في الشاشة، و"شركاؤك للنمو" أصغر منه ===== */
+.phero .phi .pname{font-size:clamp(46px,8.4vw,104px)!important;line-height:1;margin-bottom:16px}
+.phero .phi h1{font-size:clamp(28px,3.9vw,44px)!important;line-height:1.3;margin-top:20px!important}
+@media(max-width:560px){.phero .phi .pname{letter-spacing:.14em;padding-left:.14em}.phero .phi h1{margin-top:16px!important}}
+</style>
 </head><body>
 <div id="mvbg" aria-hidden="true">
 <div class="mvbg-grid"></div>
@@ -418,15 +471,19 @@ footer#contact .fsoc a:hover{transform:translateY(-3px) scale(1.06);box-shadow:0
 </div>
 
 <header id="nav"><a href="index.html" aria-label="الصفحة الرئيسية" class="nlogo"><img class=logo src="media/logo.png" alt="Comatre"></a>
-<nav class="nlinks" aria-label="التنقل الرئيسي"><a style="color:#3f4650" href="#services" data-go="services">خدماتنا</a><a style="color:#3f4650" href="#about" data-go="about">من نحن</a><a style="color:#3f4650" href="#contact" data-go="contact">تواصل معنا</a><a style="color:#3f4650" href="academy.html">الأكاديمية</a></nav>
-<div class="nact"><span id="who"></span> <a href="academy.html" id="myAcct" class="nacct">حسابي</a><button class="ghost" id="loginBtn" style="display:none">تسجيل الدخول</button><button type="button" class="ncta" id="navCta">اطلب استشارة الآن</button><button type="button" class="mburger" id="mBurger" aria-expanded="false" aria-controls="mMenu" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="mb1" d="M4 7h16"/><path class="mb2" d="M4 12h16"/><path class="mb3" d="M4 17h16"/></svg></button></div><nav class="mpanel" id="mMenu" aria-label="قائمة التنقل"><a style="color:#3f4650" href="#services" data-go="services">خدماتنا</a><a style="color:#3f4650" href="#about" data-go="about">من نحن</a><a style="color:#3f4650" href="#contact" data-go="contact">تواصل معنا</a><a style="color:#3f4650" href="academy.html">الأكاديمية</a></nav></header>
+<nav class="nlinks" aria-label="التنقل الرئيسي"><a style="color:#3f4650" href="#services" data-go="services">خدماتنا</a><a style="color:#3f4650" href="#about" data-go="about">من نحن</a><a style="color:#3f4650" href="#contact" data-go="contact">تواصل معنا</a><a style="color:#3f4650" href="academy.html">الأكاديمية</a><a style="color:#3f4650" href="https://comatrecompany.github.io/pharmacist-exam.html" dir="ltr">HIP-Interview</a></nav>
+<div class="nact"><span id="who"></span> <a href="academy.html" id="myAcct" class="nacct">حسابي</a><button class="ghost" id="loginBtn" style="display:none">تسجيل الدخول</button><button type="button" class="ncta" id="navCta">اطلب استشارة الآن</button><button type="button" class="mburger" id="mBurger" aria-expanded="false" aria-controls="mMenu" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="mb1" d="M4 7h16"/><path class="mb2" d="M4 12h16"/><path class="mb3" d="M4 17h16"/></svg></button></div><nav class="mpanel" id="mMenu" aria-label="قائمة التنقل"><a style="color:#3f4650" href="#services" data-go="services">خدماتنا</a><a style="color:#3f4650" href="#about" data-go="about">من نحن</a><a style="color:#3f4650" href="#contact" data-go="contact">تواصل معنا</a><a style="color:#3f4650" href="academy.html">الأكاديمية</a><a style="color:#3f4650" href="https://comatrecompany.github.io/pharmacist-exam.html" dir="ltr">HIP-Interview</a></nav></header>
+<!-- ===== بانر العروض: النص والمدة بيتظبطوا من promo.js (PROMO.offers) ===== -->
+<div id="promoBar" hidden><div class="pslides"></div><div class="pdots" hidden></div><button type="button" class="pclose" aria-label="إغلاق البانر">✕</button></div>
 <div id="home"><section class="phero" aria-label="Comatre"><i class="pg pg1"></i><i class="pg pg2"></i><div class="phi">
 <div class="pname" dir="ltr">COMATRÉ</div>
 <span class="pbadge">PEOPLE · SKILLS · GROWTH</span>
 <h1>شركاؤك للنمو</h1>
 <p>حلول الاستشارات والتدريب والتسويق والتوظيف للشركات والأفراد.</p>
-<div class="pbtns"><a href="pharmacist-exam.html" class="pbtn1" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">ابدأ تقييم الصيادلة</a><button type="button" class="pbtn2" id="heroReq">اطلب خدمتك الآن</button><a href="#services" class="pbtn2" data-go="services">استكشف خدماتنا</a></div>
+<div class="pbtns"><button type="button" class="pbtn2" id="heroReq">اطلب خدمتك الآن</button><a href="#services" class="pbtn2" data-go="services">استكشف خدماتنا</a></div>
 </div></section>
+<!-- ===== شريط صور التدريبات: مخفي لحد ما الصور تتضاف في promo.js → TRAINING_IMAGES ===== -->
+<section id="trainStrip" hidden aria-label="صور من تدريبات كوماتري"></section>
 <h1 class="sr">Comatre للاستشارات والتدريب</h1></div>
 <div id="svc" class="wrap hide"></div>
 <div id="detail" class="wrap hide"></div>
@@ -1213,7 +1270,9 @@ a.frow:hover{color:#a6e08f!important}
 @keyframes pplIn{to{opacity:1;transform:none}}
 @media(max-width:560px){.phero .ppl{margin-top:20px}.phero .ppl img{width:46px;height:46px}.phero .ppl button{margin-left:-13px}}
 </style>
+<script>window.COMATRE_NO_PAGE_PHOTO=1;</script>
 <script src="hero.js" defer></script>
+<script src="promo.js" defer></script>
 <script id="peopleherojs">
 (function(){
   var hero=document.querySelector('.phero'), host=document.querySelector('.phero .phi');
