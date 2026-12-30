@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>تقييم الصيادلة — Healthy Pharmacies</title>
+<style>
+:root {
+  --ink: #0e1a17;
+  --ink-2: #33473f;
+  --muted: #647a72;
+  --line: #e2eae7;
+  --line-2: #cfdcd7;
+  --bg: #f1f5f3;
+  --card: #ffffff;
+  --brand: #0c6b4f;
+  --brand-2: #0f8a66;
+  --brand-soft: #e7f4ee;
+  --ok: #067647;
+  --ok-soft: #e7f6ee;
+  --bad: #b42318;
+  --bad-soft: #fdecea;
+  --warn: #b54708;
+  --warn-soft: #fef3e2;
+  --radius: 20px;
+  --shadow: 0 1px 2px rgba(14, 40, 33, .05), 0 18px 40px -32px rgba(14, 40, 33, .45);
+  --font: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 100% -10%, #e4f2ec 0%, rgba(228, 242, 236, 0) 60%),
+    radial-gradient(900px 420px at -10% 0%, #eef4f1 0%, rgba(238, 244, 241, 0) 55%),
+    var(--bg);
+  background-attachment: fixed;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 18px; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, .82);
+  backdrop-filter: saturate(1.2) blur(8px);
+}
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 12px; flex: none;
+  background: linear-gradient(150deg, var(--brand-2), var(--brand));
+  color: #fff; display: grid; place-items: center;
+  font-weight: 700; font-size: 15px; letter-spacing: .5px;
+}
+.brand-name { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-name b { font-size: 15px; letter-spacing: .06em; }
+.brand-name span { font-size: 12.5px; color: var(--muted); }
+.who { font-size: 13px; color: var(--muted); text-align: left; }
+.who b { color: var(--ink); font-weight: 600; }
+
+/* ---------- layout ---------- */
+main { padding: 28px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px;
+  margin-bottom: 18px;
+}
+@media (max-width: 520px) { .card { padding: 20px; border-radius: 18px; } }
+
+.eyebrow { margin: 0 0 6px; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); font-weight: 700; }
+h1 { font-size: clamp(26px, 5vw, 38px); line-height: 1.25; margin: 0 0 10px; letter-spacing: -0.01em; }
+h2 { font-size: 19px; margin: 0 0 14px; }
+h3 { font-size: 16px; margin: 0 0 8px; }
+.lede { margin: 0; color: var(--ink-2); font-size: 16.5px; max-width: 62ch; }
+.muted { color: var(--muted); }
+.small { font-size: 13.5px; }
+p { margin: 0 0 10px; }
+p:last-child { margin-bottom: 0; }
+
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.facts li {
+  font-size: 13.5px; color: var(--ink-2); background: var(--brand-soft);
+  border: 1px solid #d3e9df; border-radius: 999px; padding: 5px 12px;
+}
+
+/* ---------- form ---------- */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+label { font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+label .opt-tag { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+input[type="text"], input[type="tel"], input[type="email"] {
+  font: inherit; color: var(--ink); background: #fbfdfc;
+  border: 1px solid var(--line-2); border-radius: 12px; padding: 11px 14px; width: 100%;
+  transition: border-color .15s, box-shadow .15s;
+}
+input:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid rgba(12, 107, 79, .25); outline-offset: 2px;
+}
+input:focus { border-color: var(--brand-2); background: #fff; }
+.field.bad input { border-color: var(--bad); background: #fffafa; }
+.err { color: var(--bad); font-size: 12.5px; min-height: 0; }
+
+/* ---------- buttons ---------- */
+.btn {
+  font: inherit; font-weight: 600; cursor: pointer; border-radius: 12px;
+  border: 1px solid var(--line-2); background: #fff; color: var(--ink);
+  padding: 11px 18px; transition: transform .06s, background .15s, border-color .15s, box-shadow .15s;
+}
+.btn:hover { border-color: var(--brand-2); }
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background: linear-gradient(150deg, var(--brand-2), var(--brand));
+  border-color: var(--brand); color: #fff;
+  box-shadow: 0 8px 18px -12px rgba(12, 107, 79, .9);
+}
+.btn-primary:hover { border-color: var(--brand); filter: brightness(1.03); }
+.btn-ghost { background: transparent; }
+.btn[disabled] { opacity: .55; cursor: not-allowed; }
+.btn-block { width: 100%; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* ---------- test list ---------- */
+.tests { display: grid; gap: 12px; }
+.test-card {
+  display: flex; align-items: center; gap: 16px; width: 100%; text-align: right;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px 18px; cursor: pointer; font: inherit; color: inherit;
+  box-shadow: var(--shadow); transition: border-color .15s, transform .08s;
+}
+.test-card:hover { border-color: var(--brand-2); }
+.test-card:active { transform: translateY(1px); }
+.test-num {
+  flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+  background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 17px;
+  border: 1px solid #d3e9df;
+}
+.test-main { flex: 1; min-width: 0; }
+.test-main b { display: block; font-size: 16px; }
+.test-main span { display: block; font-size: 13px; color: var(--muted); }
+.test-side { flex: none; display: flex; align-items: center; gap: 10px; }
+.pill { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); background: #fbfdfc; white-space: nowrap; }
+.pill.done { color: var(--ok); background: var(--ok-soft); border-color: #bfe6d3; }
+.pill.low { color: var(--bad); background: var(--bad-soft); border-color: #f6cfcb; }
+.chev { color: var(--line-2); font-size: 20px; }
+
+/* ---------- exam ---------- */
+.exambar {
+  position: sticky; top: 0; z-index: 20; margin: 0 -18px 18px; padding: 12px 18px;
+  background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.exambar .ex-title { font-weight: 700; font-size: 15px; }
+.exambar .ex-title span { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.exambar .spacer { flex: 1; }
+.meter { font-size: 13px; color: var(--ink-2); background: var(--brand-soft); border: 1px solid #d3e9df; border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.timer { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.paper { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.q {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 18px 20px; box-shadow: var(--shadow); scroll-margin-top: 90px;
+}
+.q.answered { border-color: #c6e3d6; }
+.qhead { display: flex; gap: 12px; align-items: flex-start; }
+.qnum {
+  flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+  font-size: 13px; font-weight: 700; color: var(--brand); background: var(--brand-soft); border: 1px solid #d3e9df;
+}
+.qtext { flex: 1; margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink); text-align: left; }
+.opts { display: grid; gap: 8px; margin: 14px 0 0; }
+@media (min-width: 760px) { .opts { grid-template-columns: 1fr 1fr; } }
+.opt {
+  display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; font-size: 15px;
+  background: #fbfdfc; border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 12px;
+  cursor: pointer; color: var(--ink); transition: border-color .12s, background .12s;
+}
+.opt:hover { border-color: var(--brand-2); background: #f6fbf9; }
+.opt .letter {
+  flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+  font-size: 12.5px; font-weight: 700; color: var(--muted); background: #eef3f1; border: 1px solid var(--line);
+}
+.opt[aria-checked="true"] { border-color: var(--brand); background: var(--brand-soft); }
+.opt[aria-checked="true"] .letter { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.submitbar { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.submitbar .hint { font-size: 13px; color: var(--muted); }
+
+/* ---------- report ---------- */
+.score-head { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.ring { flex: none; width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center; position: relative; }
+.ring::after { content: ""; position: absolute; inset: 9px; background: #fff; border-radius: 50%; }
+.ring .val { position: relative; z-index: 1; text-align: center; line-height: 1.1; }
+.ring .val b { display: block; font-size: 30px; letter-spacing: -0.02em; }
+.ring .val span { font-size: 12.5px; color: var(--muted); }
+.score-copy { flex: 1; min-width: 220px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+.badge.pass { color: var(--ok); background: var(--ok-soft); border: 1px solid #bfe6d3; }
+.badge.fail { color: var(--bad); background: var(--bad-soft); border: 1px solid #f6cfcb; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 18px; }
+.meta div { background: #fbfdfc; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.meta dt { font-size: 12px; color: var(--muted); margin: 0 0 2px; }
+.meta dd { margin: 0; font-size: 14.5px; font-weight: 600; }
+
+.send-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; padding: 12px 14px; border-radius: 12px; font-size: 14px; border: 1px solid var(--line); background: #fbfdfc; }
+.send-row.ok { background: var(--ok-soft); border-color: #bfe6d3; color: #05543a; }
+.send-row.bad { background: var(--bad-soft); border-color: #f6cfcb; color: #8a1c14; }
+.send-row.wait { background: var(--warn-soft); border-color: #f2dcbd; color: #7a3d05; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+
+.wrongs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.wrong { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fff; }
+.wrong .wt { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+.wrong .wt p { flex: 1; margin: 0; font-size: 15px; text-align: left; }
+.ans { display: grid; gap: 6px; font-size: 14px; }
+.ans span { display: flex; gap: 8px; align-items: baseline; padding: 6px 10px; border-radius: 9px; }
+.ans .mine { background: var(--bad-soft); color: #8a1c14; }
+.ans .right { background: var(--ok-soft); color: #05543a; }
+.ans b { font-weight: 700; }
+.allgood { background: var(--ok-soft); border: 1px solid #bfe6d3; color: #05543a; border-radius: 14px; padding: 16px; text-align: center; font-weight: 600; }
+
+/* ---------- modal ---------- */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(10, 25, 20, .45); padding: 18px; }
+.modal[hidden] { display: none; }
+.modal .box { background: #fff; border-radius: 18px; padding: 22px; max-width: 420px; width: 100%; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .5); }
+.modal .box h3 { margin-bottom: 6px; }
+.modal .box .btn-row { margin-top: 18px; justify-content: flex-start; }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+footer .wrap { padding: 16px 18px 26px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.note { border-radius: 14px; padding: 12px 14px; font-size: 13.5px; border: 1px solid #f2dcbd; background: var(--warn-soft); color: #7a3d05; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+@media print {
+  body { background: #fff; }
+  .topbar, footer, .btn-row, .send-row, .modal, .exambar { display: none !important; }
+  .card { box-shadow: none; border-color: #ddd; break-inside: avoid; }
+  .q { box-shadow: none; }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 560px) {
+  .who { display: none; }
+  .brand-name b { font-size: 13.5px; letter-spacing: .04em; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 11px; font-size: 13px; }
+  .btn-row .btn { width: 100%; text-align: center; }
+  .exambar { gap: 8px; }
+  .score-head { gap: 14px; }
+  .ring { width: 108px; height: 108px; }
+  .ring .val b { font-size: 26px; }
+}
+
+/* CTA كبير — موبايل أولاً */
+.btn-xl{width:100%;font-size:19px;padding:16px 22px;border-radius:14px;font-weight:800}
+@media (max-width:520px){.btn-xl{font-size:18px;padding:17px 18px}}
+.send-row{overflow-wrap:anywhere}
+.meta dd{overflow-wrap:anywhere}
+label .req-tag { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+select { font: inherit; color: var(--ink); background: #fbfdfc; border: 1px solid var(--line-2); border-radius: 12px; padding: 11px 14px; width: 100%; transition: border-color .15s, box-shadow .15s; }
+select:focus-visible { outline: 3px solid rgba(12, 107, 79, .25); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">HP</span>
+      <span class="brand-name">
+        <b>HEALTHY PHARMACIES</b>
+        <span>تقييم الصيادلة</span>
+      </span>
+    </div>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="app"></div>
+  <noscript>
+    <div class="card">الصفحة دي محتاجة JavaScript شغال في المتصفح.</div>
+  </noscript>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Healthy Pharmacies — تقييم الصيادلة</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   إعدادات الصفحة
+   ============================================================ */
+window.HP_CONFIG = {
+  endpoint: "https://script.google.com/macros/s/AKfycbxeVZ9sane8u0m1nzp2D5KRWMCtPrxT7vT6po6-xJtxQgntuIWeUtToB2gnnUg-B9RJ/exec",
+  org: 'Healthy Pharmacies',
+  passMark: 60
+};
+
+(function () {
+  'use strict';
+
+  var CFG = window.HP_CONFIG || {};
+  var LET = ['A', 'B', 'C', 'D'];
+  var GOVERNORATES = ['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
+  var app = document.getElementById('app');
+  var whoBox = document.getElementById('who');
+  var memStore = {};
+  var timerId = null;
+  var pollId = null;
+
+  var S = {
+    ready: false,
+    closed: false,
+    error: '',
+    exam: null          /* { id, passMark, minutes, questions:[{n,q,options}] } */
+  };
+
+  /* ---------------- storage ---------------- */
+  function sget(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch (e) {
+      return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : fallback;
+    }
+  }
+  function sset(key, value) {
+    memStore[key] = value;
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* sandbox */ }
+  }
+  function sdel(key) {
+    delete memStore[key];
+    try { window.localStorage.removeItem(key); } catch (e) { /* sandbox */ }
+  }
+
+  /* ---------------- helpers ---------------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(ts) {
+    var d = new Date(ts);
+    return p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear();
+  }
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    var h = d.getHours();
+    var suffix = h < 12 ? 'ص' : 'م';
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return p2(h12) + ':' + p2(d.getMinutes()) + ' ' + suffix;
+  }
+  function qCount(n) {
+    if (n === 0) return 'مفيش أسئلة';
+    if (n === 1) return 'سؤال واحد';
+    if (n === 2) return 'سؤالين';
+    if (n >= 3 && n <= 10) return n + ' أسئلة';
+    return n + ' سؤال';
+  }
+  function fmtClock(sec) {
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function candidate() { return sget('hx.candidate', null); }
+  function attempts() { return sget('hx.attempts', []); }
+  function saveAttempts(list) { sset('hx.attempts', list.slice(0, 60)); }
+  function attemptById(id) {
+    var list = attempts();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function progressKey(testId) { return 'hx.progress.' + testId; }
+  function getProgress(testId) {
+    var p = sget(progressKey(testId), null);
+    if (!p || typeof p !== 'object') p = { answers: {}, startedAt: null };
+    if (!p.answers) p.answers = {};
+    return p;
+  }
+  function setProgress(testId, p) { sset(progressKey(testId), p); }
+  function answeredCount(answers, exam) {
+    var c = 0;
+    exam.questions.forEach(function (q) { if (answers[q.n] != null) c++; });
+    return c;
+  }
+  function examQuestions() { return (S.exam && S.exam.questions) || []; }
+  function questionByN(n) {
+    var qs = examQuestions();
+    for (var i = 0; i < qs.length; i++) if (qs[i].n === n) return qs[i];
+    return null;
+  }
+
+  /* ---------------- server ---------------- */
+  function api(params, cb) {
+    var qs = [];
+    for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) {
+      qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+    }
+    qs.push('t=' + Date.now());
+    var url = (CFG.endpoint || '') + '?' + qs.join('&');
+    var done = false;
+    var to = setTimeout(function () {
+      if (done) return;
+      done = true;
+      cb({ ok: false, error: 'timeout' });
+    }, 20000);
+    try {
+      window.fetch(url, { method: 'GET', cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (res) { if (done) return; done = true; clearTimeout(to); cb(res); })
+        .catch(function () { if (done) return; done = true; clearTimeout(to); cb({ ok: false, error: 'network' }); });
+    } catch (e) {
+      done = true; clearTimeout(to); cb({ ok: false, error: 'network' });
+    }
+  }
+
+  function loadExam(cb) {
+    api({ action: 'exam' }, function (res) {
+      if (res && res.ok && res.questions && res.questions.length) {
+        S.ready = true; S.closed = false; S.error = '';
+        S.exam = res;
+      } else if (res && res.closed) {
+        S.ready = true; S.closed = true; S.error = '';
+        S.exam = null;
+      } else {
+        S.ready = false; S.error = (res && res.error) || 'unknown';
+      }
+      if (cb) cb();
+    });
+  }
+
+  /* ---------------- views ---------------- */
+  function renderWho() {
+    var c = candidate();
+    if (!whoBox) return;
+    whoBox.innerHTML = c && c.name ? 'الممتحن: <b>' + esc(c.name) + '</b>' : '';
+  }
+
+  function renderLoading() {
+    app.innerHTML = '<section class="card"><h1>لحظة…</h1>' +
+      '<p class="lede">بنحمّل التقييم.</p></section>';
+  }
+
+  function renderError() {
+    renderWho();
+    app.innerHTML = '' +
+      '<section class="card">' +
+        '<h1>مش قادرين نحمّل التقييم</h1>' +
+        '<p class="lede">اتأكد إن الإنترنت شغال، وجرّب تاني.</p>' +
+        '<div class="btn-row" style="margin-top:16px"><button class="btn btn-primary" id="retry" type="button">جرّب تاني</button></div>' +
+      '</section>';
+    var b = document.getElementById('retry');
+    if (b) b.addEventListener('click', function () {
+      renderLoading();
+      loadExam(function () { route(); });
+    });
+  }
+
+  function renderClosed() {
+    renderWho();
+    app.innerHTML = '' +
+      '<section class="card">' +
+        '<h1>التقييم مش متاح دلوقتي</h1>' +
+        '<p class="lede">جرّب تاني بعد شوية.</p>' +
+        '<div class="btn-row" style="margin-top:16px"><button class="btn btn-primary" id="refresh" type="button">حدّث الصفحة</button></div>' +
+      '</section>';
+    var b = document.getElementById('refresh');
+    if (b) b.addEventListener('click', function () {
+      renderLoading();
+      loadExam(function () { route(); });
+    });
+    if (!pollId) {
+      pollId = setInterval(function () {
+        loadExam(function () {
+          if (S.closed) return;
+          clearInterval(pollId); pollId = null;
+          route();
+        });
+      }, 60000);
+    }
+  }
+
+  function govOptions(selected) {
+    var out = '<option value="">اختار المحافظة</option>';
+    GOVERNORATES.forEach(function (g) {
+      out += '<option value="' + g + '"' + (g === selected ? ' selected' : '') + '>' + g + '</option>';
+    });
+    return out;
+  }
+
+  function renderHome() {
+    renderWho();
+    if (pollId) { clearInterval(pollId); pollId = null; }
+    var c = candidate() || {};
+    var n = examQuestions().length;
+
+    app.innerHTML = '' +
+      '<section class="card">' +
+        '<h1>تقييم الصيادلة</h1>' +
+        '<div class="btn-row" style="margin-top:18px"><button class="btn btn-primary btn-xl" id="cta-start" type="button">ابدأ التقييم</button></div>' +
+        '<p class="small muted" style="margin-top:8px;text-align:center">مدة التقييم ' + ((S.exam && S.exam.minutes) || CFG.minutes || 10) + ' دقايق.</p>' +
+      '</section>' +
+
+      '<section class="card">' +
+        '<h2>بياناتك</h2>' +
+        '<div class="grid">' +
+          '<div class="field full" id="f-name">' +
+            '<label for="i-name">الاسم بالكامل <span class="req-tag">(مطلوب)</span></label>' +
+            '<input id="i-name" type="text" autocomplete="name" placeholder="مثال: أحمد محمد علي" value="' + esc(c.name || '') + '">' +
+            '<span class="err" id="e-name"></span>' +
+          '</div>' +
+          '<div class="field" id="f-phone">' +
+            '<label for="i-phone">رقم الموبايل <span class="req-tag">(مطلوب)</span></label>' +
+            '<input id="i-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" value="' + esc(c.phone || '') + '">' +
+            '<span class="err" id="e-phone"></span>' +
+          '</div>' +
+          '<div class="field full">' +
+            '<label for="i-branch">المحافظة أو المدينة <span class="opt-tag">(اختياري)</span></label>' +
+            '<select id="i-branch">' + govOptions(GOVERNORATES.indexOf(c.branch) >= 0 ? c.branch : '') + '</select>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+
+      '<p class="small muted" style="margin-top:18px;text-align:center">النجاح من ' + (S.exam.passMark || CFG.passMark || 60) + '٪.</p>';
+
+    var cta = document.getElementById('cta-start');
+    if (cta) cta.addEventListener('click', function () {
+      if (validateCandidate()) { startTest(); return; }
+      var el = document.getElementById('i-name');
+      if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    });
+    ['i-name', 'i-phone', 'i-branch'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) ['input', 'change'].forEach(function (evt) { el.addEventListener(evt, function () {
+        var f = el.closest('.field');
+        if (f) {
+          f.classList.remove('bad');
+          var e = f.querySelector('.err');
+          if (e) e.textContent = '';
+        }
+        sset('hx.candidate', {
+          name: (document.getElementById('i-name') || {}).value || '',
+          phone: (document.getElementById('i-phone') || {}).value || '',
+          email: '',
+          branch: (document.getElementById('i-branch') || {}).value || ''
+        });
+      }); });
+    });
+  }
+
+  function validateCandidate() {
+    var name = ((document.getElementById('i-name') || {}).value || '').trim();
+    var phone = ((document.getElementById('i-phone') || {}).value || '').trim();
+    var branch = ((document.getElementById('i-branch') || {}).value || '').trim();
+    var ok = true;
+
+    if (name.length < 3) {
+      ok = false;
+      document.getElementById('f-name').classList.add('bad');
+      document.getElementById('e-name').textContent = 'اكتب الاسم بالكامل.';
+    }
+    var digits = phone.replace(/[^0-9]/g, '');
+    if (digits.length < 8 || digits.length > 15) {
+      ok = false;
+      document.getElementById('f-phone').classList.add('bad');
+      document.getElementById('e-phone').textContent = 'رقم الموبايل مش مكتمل.';
+    }
+    if (!ok) {
+      var firstBad = document.querySelector('.field.bad input');
+      if (firstBad) firstBad.focus();
+      return null;
+    }
+    var c = { name: name, phone: phone, email: '', branch: branch };
+    sset('hx.candidate', c);
+    renderWho();
+    return c;
+  }
+
+  function startTest() {
+    var c = candidate();
+    if (!c || !c.name || !c.phone) { location.hash = '#/'; return; }
+    var p = getProgress(S.exam.id);
+    if (!p.startedAt) { p.startedAt = Date.now(); setProgress(S.exam.id, p); }
+    location.hash = '#/exam';
+  }
+
+  function renderExam() {
+    renderWho();
+    var c = candidate();
+    if (!c || !c.name || !c.phone) { location.hash = '#/'; return; }
+
+    var exam = S.exam;
+    var p = getProgress(exam.id);
+    if (!p.startedAt) { p.startedAt = Date.now(); setProgress(exam.id, p); }
+
+    var qs = exam.questions.map(function (q) {
+      var opts = q.options.map(function (text, i) {
+        var on = p.answers[q.n] === i ? 'true' : 'false';
+        return '<button type="button" class="opt" role="radio" aria-checked="' + on + '" data-n="' + q.n + '" data-i="' + i + '">' +
+          '<span class="letter">' + LET[i] + '</span><span class="otext" dir="ltr">' + esc(text) + '</span></button>';
+      }).join('');
+      return '<li class="q' + (p.answers[q.n] != null ? ' answered' : '') + '" id="q-' + q.n + '" data-q="' + q.n + '">' +
+        '<div class="qhead"><span class="qnum">' + q.n + '</span>' +
+        '<p class="qtext" dir="ltr">' + esc(q.q) + '</p></div>' +
+        '<div class="opts" role="radiogroup" dir="ltr">' + opts + '</div>' +
+      '</li>';
+    }).join('');
+
+    app.innerHTML = '' +
+      '<div class="exambar">' +
+        '<div class="ex-title">تقييم الصيادلة<span>' + esc(c.name) + '</span></div>' +
+        '<div class="spacer"></div>' +
+        '<div class="meter" id="meter"></div>' +
+        '<div class="timer" id="timer"></div>' +
+      '</div>' +
+      '<ol class="paper">' + qs + '</ol>' +
+      '<div class="submitbar">' +
+        '<p class="hint">راجع إجاباتك قبل التسليم.</p>' +
+        '<button class="btn btn-primary" type="button" id="submit-exam">تسليم التقييم</button>' +
+      '</div>' +
+      '<div class="modal" id="confirm-modal" hidden>' +
+        '<div class="box" role="dialog" aria-modal="true" aria-labelledby="cm-title">' +
+          '<h3 id="cm-title">تسليم التقييم؟</h3>' +
+          '<p class="small" id="cm-body"></p>' +
+          '<div class="btn-row">' +
+            '<button class="btn btn-primary" type="button" id="cm-yes">أيوة، سلّم</button>' +
+            '<button class="btn btn-ghost" type="button" id="cm-no">رجع للأسئلة</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    function refreshMeter() {
+      var done = answeredCount(p.answers, exam);
+      var m = document.getElementById('meter');
+      if (m) m.textContent = 'تم ' + done + ' من ' + exam.questions.length;
+    }
+    refreshMeter();
+
+    app.querySelectorAll('.opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var n = parseInt(btn.getAttribute('data-n'), 10);
+        var i = parseInt(btn.getAttribute('data-i'), 10);
+        p.answers[n] = i;
+        setProgress(exam.id, p);
+        var qEl = document.getElementById('q-' + n);
+        qEl.querySelectorAll('.opt').forEach(function (o) {
+          o.setAttribute('aria-checked', o === btn ? 'true' : 'false');
+        });
+        qEl.classList.add('answered');
+        refreshMeter();
+      });
+    });
+
+    var totalSec = Math.max(60, Math.round(((S.exam && S.exam.minutes) || CFG.minutes || 10) * 60));
+    var startedAt = p.startedAt;
+    var autoDone = false;
+    var remaining = function () { return totalSec - Math.floor((Date.now() - startedAt) / 1000); };
+    var tick = function () {
+      var el = document.getElementById('timer');
+      if (!el) { clearInterval(timerId); timerId = null; return; }
+      var left = remaining();
+      if (left <= 0) {
+        el.textContent = '00:00';
+        el.style.color = '#b42318';
+        clearInterval(timerId); timerId = null;
+        if (!autoDone) { autoDone = true; submitTest(p); }
+        return;
+      }
+      el.textContent = fmtClock(left);
+      if (left <= 60) el.style.color = '#b42318';
+    };
+    tick();
+    if (!autoDone) timerId = setInterval(tick, 1000);
+
+    var modal = document.getElementById('confirm-modal');
+    document.getElementById('submit-exam').addEventListener('click', function () {
+      var missing = exam.questions.length - answeredCount(p.answers, exam);
+      document.getElementById('cm-body').textContent = missing > 0
+        ? ('فاضل ' + qCount(missing) + ' من غير إجابة، وهيتحسبوا غلط. تسلّم كده؟')
+        : 'جاوبت على كل الأسئلة. تسلّم وتشوف النتيجة؟';
+      modal.hidden = false;
+    });
+    document.getElementById('cm-no').addEventListener('click', function () { modal.hidden = true; });
+    document.getElementById('cm-yes').addEventListener('click', function () {
+      modal.hidden = true;
+      submitTest(p);
+    });
+  }
+
+  function submitTest(p) {
+    var exam = S.exam;
+    var c = candidate();
+    var finishedAt = Date.now();
+    var answers = exam.questions.map(function (q) {
+      var chosen = p.answers[q.n] == null ? null : p.answers[q.n];
+      return {
+        n: q.n,
+        q: q.q,
+        options: q.options,
+        chosen: chosen == null ? null : LET[chosen]
+      };
+    });
+    var attempt = {
+      id: 'a' + finishedAt.toString(36) + Math.floor(Math.random() * 1296).toString(36),
+      examId: exam.id,
+      candidate: c,
+      startedAt: p.startedAt,
+      finishedAt: finishedAt,
+      durationSec: Math.max(1, Math.round((finishedAt - p.startedAt) / 1000)),
+      answers: answers,
+      score: null,
+      total: exam.questions.length,
+      percent: null,
+      pass: false,
+      passMark: exam.passMark || CFG.passMark || 60,
+      graded: false,
+      wrong: [],
+      send: 'pending'
+    };
+    var list = attempts();
+    list.unshift(attempt);
+    saveAttempts(list);
+    sdel(progressKey(exam.id));
+    clearInterval(timerId);
+    location.hash = '#/report/' + attempt.id;
+  }
+
+  function ringGradient(percent, passMark) {
+    var color = percent >= passMark ? '#0c6b4f' : '#b42318';
+    return 'background: conic-gradient(' + color + ' 0 ' + percent + '%, #eef3f1 ' + percent + '% 100%);';
+  }
+
+  function persistAttempt(a) {
+    var list = attempts();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === a.id) { list[i] = a; break; }
+    }
+    saveAttempts(list);
+  }
+
+  function renderReport(attemptId) {
+    renderWho();
+    var a = attemptById(attemptId);
+    if (!a) {
+      app.innerHTML = '<section class="card"><h2>التقرير مش موجود</h2><p class="muted">التقرير ده مش محفوظ على الجهاز ده.</p>' +
+        '<div class="btn-row" style="margin-top:14px"><a class="btn" href="#/">رجوع</a></div></section>';
+      return;
+    }
+    if (!a.graded) return renderGrading(a);
+    var wrong = a.wrong || [];
+    var skipped = wrong.filter(function (x) { return x.chosen === null; }).length;
+
+    var wrongHtml = '';
+    if (!wrong.length) {
+      wrongHtml = '<div class="allgood">كل الإجابات صح — ' + a.score + ' من ' + a.total + '.</div>';
+    } else {
+      wrongHtml = '<ul class="wrongs">' + wrong.map(function (x) {
+        return '<li class="wrong">' +
+          '<div class="wt"><span class="qnum">' + x.ln + '</span><p dir="ltr">' + esc(x.q) + '</p></div>' +
+          '<div class="ans">' +
+            '<span class="mine"><b>إجابتك:</b> ' + (x.chosen === null ? 'سؤال من غير إجابة' : '<span dir="ltr">' + esc(x.chosen) + ') ' + esc(x.chosenText) + '</span>') + '</span>' +
+            '<span class="right"><b>الصح:</b> <span dir="ltr">' + esc(x.correct) + ') ' + esc(x.correctText) + '</span></span>' +
+          '</div>' +
+        '</li>';
+      }).join('') + '</ul>';
+    }
+
+    app.innerHTML = '' +
+      '<section class="card">' +
+        '<div class="score-head">' +
+          '<div class="ring" style="' + ringGradient(a.percent, a.passMark) + '"><div class="val"><b>' + a.percent + '٪</b><span>' + a.score + ' من ' + a.total + '</span></div></div>' +
+          '<div class="score-copy">' +
+            '<p class="eyebrow">تقييم الصيادلة</p>' +
+            '<h1 style="margin-bottom:8px">' + esc(a.candidate.name) + '</h1>' +
+            '<span class="badge ' + (a.pass ? 'pass' : 'fail') + '">' + (a.pass ? 'ناجح' : 'لم يجتز') + '</span>' +
+            '<p class="small muted" style="margin-top:8px">النجاح من ' + a.passMark + '٪ — ' + (a.pass ? 'النتيجة فوق الحد.' : 'النتيجة أقل من الحد.') + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<dl class="meta">' +
+          '<div><dt>الموبايل</dt><dd dir="ltr" style="text-align:right">' + esc(a.candidate.phone) + '</dd></div>' +
+          '<div><dt>المدة</dt><dd>' + fmtClock(a.durationSec) + '</dd></div>' +
+          '<div><dt>التاريخ</dt><dd>' + fmtDate(a.finishedAt) + '</dd></div>' +
+          '<div><dt>الوقت</dt><dd>' + fmtTime(a.finishedAt) + '</dd></div>' +
+          '<div><dt>أسئلة غلط</dt><dd>' + qCount(wrong.length) + (skipped ? ' (' + skipped + ' من غير إجابة)' : '') + '</dd></div>' +
+        '</dl>' +
+        '<div class="send-row" id="send-row"><span class="dot"></span><span id="send-text">جارٍ التحقق من الإرسال…</span></div>' +
+      '</section>' +
+
+      '<section class="card">' +
+        '<h2>الأسئلة اللي غلطت فيها</h2>' +
+        (wrong.length ? '<p class="small muted" style="margin-top:-6px">راجع الأسئلة دي مع إجابة كل واحد فيك.</p>' : '') +
+        wrongHtml +
+      '</section>' +
+
+      '<section class="card">' +
+        '<div class="btn-row">' +
+          '<button class="btn btn-ghost" type="button" id="print">طباعة / حفظ PDF</button>' +
+        '</div>' +
+      '</section>';
+
+    document.getElementById('print').addEventListener('click', function () { try { window.print(); } catch (e) {} });
+    updateSendRow(a);
+  }
+
+  function setSendState(kind, text, extraHtml) {
+    var row = document.getElementById('send-row');
+    if (!row) return;
+    row.className = 'send-row ' + kind;
+    var t = document.getElementById('send-text');
+    if (t) t.innerHTML = text + (extraHtml || '');
+  }
+
+  function updateSendRow(a) {
+    if (a.send === 'sent') {
+      setSendState('ok', 'تم إرسال النتيجة.');
+    } else if (a.send === 'sending') {
+      setSendState('wait', 'لحظة…');
+    } else if (a.send === 'failed') {
+      setSendState('bad', 'النتيجة محفوظة على الجهاز.', ' <button class="btn" type="button" id="resend" style="margin-inline-start:8px;padding:6px 12px">جرّب تاني</button>');
+      var r = document.getElementById('resend');
+      if (r) r.addEventListener('click', function () { a.send = 'pending'; renderReport(a.id); });
+    } else {
+      setSendState('wait', 'النتيجة محفوظة.');
+    }
+  }
+
+  function payloadFor(a) {
+    return {
+      kind: 'healthy-pharmacist-exam',
+      attemptId: a.id,
+      examId: a.examId,
+      candidate: a.candidate,
+      startedAt: a.startedAt,
+      finishedAt: a.finishedAt,
+      durationSec: a.durationSec,
+      total: a.total,
+      answers: a.answers.map(function (x) {
+        return { n: x.n, q: x.q, options: x.options, chosen: x.chosen };
+      })
+    };
+  }
+
+  function renderGrading(a) {
+    renderWho();
+    app.innerHTML = '' +
+      '<section class="card">' +
+        '<h1>لحظة…</h1>' +
+        '<p class="lede">' + esc((a.candidate && a.candidate.name) || '') + '</p>' +
+        '<div class="send-row" id="send-row"><span class="dot"></span><span id="send-text">لحظة…</span></div>' +
+        '<div class="btn-row" style="margin-top:16px"><button class="btn btn-primary" id="retry-grade" type="button" hidden>جرّب تاني</button></div>' +
+      '</section>';
+    var retry = document.getElementById('retry-grade');
+    if (retry) retry.addEventListener('click', function () {
+      retry.hidden = true;
+      setSendState('wait', 'لحظة…');
+      gradeAttempt(a, function () { renderReport(a.id); }, function () { retry.hidden = false; });
+    });
+    gradeAttempt(a, function () { renderReport(a.id); }, function () { retry.hidden = false; });
+  }
+
+  function gradeAttempt(a, onDone, onFail) {
+    var endpoint = (CFG.endpoint || '').trim();
+    if (!endpoint) {
+      setSendState('bad', 'مش قادرين نسجّل النتيجة دلوقتي.');
+      if (onFail) onFail();
+      return;
+    }
+    var finished = false;
+    var to = setTimeout(function () {
+      if (finished) return;
+      finished = true;
+      setSendState('bad', 'الاتصال خد وقت أطول من المتوقع. جرّب تاني.');
+      if (onFail) onFail();
+    }, 25000);
+
+    try {
+      window.fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payloadFor(a))
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (finished) return;
+        finished = true; clearTimeout(to);
+        if (res && res.ok && typeof res.score === 'number') {
+          a.score = res.score;
+          a.total = res.total || a.total;
+          a.percent = res.percent;
+          a.pass = !!res.pass;
+          a.graded = true;
+          a.wrong = (res.wrong || []).map(function (w) {
+            var local = (typeof w.ln === 'number') ? w.ln : w.n;
+            var q = questionByN(local);
+            var ci = w.chosen ? LET.indexOf(w.chosen) : -1;
+            var ri = LET.indexOf(w.correct);
+            return {
+              n: w.n,
+              ln: local,
+              q: q ? q.q : '',
+              chosen: w.chosen || null,
+              chosenText: (q && ci > -1) ? q.options[ci] : null,
+              correct: w.correct,
+              correctText: (q && ri > -1) ? q.options[ri] : '',
+              ok: false
+            };
+          });
+          a.send = res.mailed ? 'sent' : 'graded';
+          if (res.mailedTo) a.mailed = res.mailedTo;
+          persistAttempt(a);
+          if (onDone) onDone();
+        } else {
+          setSendState('bad', 'مش قادرين نسجّل النتيجة دلوقتي. جرّب تاني.');
+          if (onFail) onFail();
+        }
+      }).catch(function () {
+        if (finished) return;
+        finished = true; clearTimeout(to);
+        setSendState('bad', 'اتأكد من الإنترنت وجرّب تاني.');
+        if (onFail) onFail();
+      });
+    } catch (e) {
+      setSendState('bad', 'جرّب تاني.');
+      if (onFail) onFail();
+    }
+  }
+
+  /* ---------------- router ---------------- */
+  function route() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    if (!S.ready) { if (S.error) renderError(); else renderLoading(); return; }
+    if (S.closed) return renderClosed();
+
+    var h = (location.hash || '').replace(/^#\/?/, '');
+    var parts = h.split('/');
+    if (parts[0] === 'exam') return renderExam();
+    if (parts[0] === 'report' && parts[1]) return renderReport(parts[1]);
+    return renderHome();
+  }
+
+  window.addEventListener('hashchange', route);
+  if (!location.hash) location.hash = '#/';
+  renderLoading();
+  loadExam(function () { route(); });
+})();
+
+</script>
+</body>
+</html>
