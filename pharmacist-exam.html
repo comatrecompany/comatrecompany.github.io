@@ -269,6 +269,9 @@ footer .wrap { padding: 16px 18px 26px; display: flex; justify-content: space-be
 .btn-xl{width:100%;font-size:19px;padding:16px 22px;border-radius:14px;font-weight:800}
 @media (max-width:520px){.btn-xl{font-size:18px;padding:17px 18px}}
 
+
+.send-row{overflow-wrap:anywhere}
+.meta dd{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -302,1085 +305,31 @@ footer .wrap { padding: 16px 18px 26px; display: flex; justify-content: space-be
 
 <script>
 /* ============================================================
-   إعدادات الموقع — كل اللي محتاج يتغيّر بعدين موجود هنا في مكان واحد
+   إعدادات الصفحة
    ============================================================ */
-window.HEALTHY_EXAM_CONFIG = {
-
-  /* اسم الجهة اللي بيظهر في الصفحة */
-  org: 'Healthy Pharmacies',
-
-  /* نسبة النجاح في كل اختبار */
-  passMark: 60,
-
-  /* لينك الإرسال (Apps Script Web App اللي آخره /exec).
-     سيبه فاضي دلوقتي: الموقع هيشتغل ويصحح ويعرض التقرير، وبس يتحط
-     اللينك هنا النتيجة هتتبعت لوحدها لإدارة التعيينات + نسخة لمحمود.
-     الخطوات في README.md */
+window.HP_CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbxeVZ9sane8u0m1nzp2D5KRWMCtPrxT7vT6po6-xJtxQgntuIWeUtToB2gnnUg-B9RJ/exec",
-
-  /* إيميل بديل يفتح ببرنامج البريد على الجهاز (اختياري، لو الإرسال مش متظبط) */
-  fallbackMail: ''
-};
-
-/* Generated from the Healthy Pharmacies 100-question paper. Options re-ordered, answers verified. */
-window.HEALTHY_EXAM_DATA = {
- "meta": {
-  "org": "Healthy Pharmacies",
-  "titleAr": "تقييم الصيادلة",
-  "passMark": 60,
-  "minutes": 20
- },
- "tests": [
-  {
-   "id": 1,
-   "from": 1,
-   "to": 25,
-   "questions": [
-    {
-     "n": 1,
-     "q": "A patient with allergic rhinitis needs a non-sedating antihistamine. Which is an appropriate option?",
-     "options": [
-      "Telfast",
-      "Controloc",
-      "Crestor",
-      "Augmentin"
-     ]
-    },
-    {
-     "n": 2,
-     "q": "Telfast contains:",
-     "options": [
-      "Loratadine",
-      "Fexofenadine",
-      "Desloratadine",
-      "Cetirizine"
-     ]
-    },
-    {
-     "n": 3,
-     "q": "All are second-generation antihistamines EXCEPT:",
-     "options": [
-      "Ventolin",
-      "Aerius",
-      "Zyrtec",
-      "Telfast"
-     ]
-    },
-    {
-     "n": 4,
-     "q": "Ventolin is mainly used as:",
-     "options": [
-      "An antihistamine",
-      "An antibiotic",
-      "A long-acting inhaled corticosteroid",
-      "A short-acting bronchodilator"
-     ]
-    },
-    {
-     "n": 5,
-     "q": "Ventolin contains:",
-     "options": [
-      "Salmeterol",
-      "Budesonide",
-      "Ipratropium",
-      "Salbutamol"
-     ]
-    },
-    {
-     "n": 6,
-     "q": "Symbicort combines:",
-     "options": [
-      "Fluticasone + salbutamol",
-      "Ipratropium + salbutamol",
-      "Budesonide + formoterol",
-      "Beclomethasone + montelukast"
-     ]
-    },
-    {
-     "n": 7,
-     "q": "Seretide contains:",
-     "options": [
-      "Fluticasone + salmeterol",
-      "Budesonide + formoterol",
-      "Salbutamol + ipratropium",
-      "Montelukast + cetirizine"
-     ]
-    },
-    {
-     "n": 8,
-     "q": "Which is a rescue reliever inhaler?",
-     "options": [
-      "Seretide",
-      "Symbicort maintenance pack",
-      "Ventolin",
-      "Pulmicort"
-     ]
-    },
-    {
-     "n": 9,
-     "q": "Augmentin contains:",
-     "options": [
-      "Amoxicillin + flucloxacillin",
-      "Amoxicillin + clavulanic acid",
-      "Cefixime",
-      "Azithromycin"
-     ]
-    },
-    {
-     "n": 10,
-     "q": "Curam is a brand combination of:",
-     "options": [
-      "Ampicillin + sulbactam",
-      "Amoxicillin + clavulanic acid",
-      "Cefuroxime + clavulanate",
-      "Cefixime + sulbactam"
-     ]
-    },
-    {
-     "n": 11,
-     "q": "Which pair shares the same active ingredients?",
-     "options": [
-      "Augmentin and Curam",
-      "Curam and Suprax",
-      "Zinnat and Tavanic",
-      "Augmentin and Zithromax"
-     ]
-    },
-    {
-     "n": 12,
-     "q": "Zithromax contains:",
-     "options": [
-      "Azithromycin",
-      "Cefuroxime",
-      "Levofloxacin",
-      "Clarithromycin"
-     ]
-    },
-    {
-     "n": 13,
-     "q": "Klacid contains:",
-     "options": [
-      "Doxycycline",
-      "Clarithromycin",
-      "Ciprofloxacin",
-      "Azithromycin"
-     ]
-    },
-    {
-     "n": 14,
-     "q": "Suprax contains:",
-     "options": [
-      "Cefpodoxime",
-      "Cefixime",
-      "Cefuroxime",
-      "Ceftriaxone"
-     ]
-    },
-    {
-     "n": 15,
-     "q": "Tavanic contains:",
-     "options": [
-      "Ofloxacin",
-      "Moxifloxacin",
-      "Levofloxacin",
-      "Ciprofloxacin"
-     ]
-    },
-    {
-     "n": 16,
-     "q": "Monuril contains:",
-     "options": [
-      "Nitrofurantoin",
-      "Amoxicillin",
-      "Ciprofloxacin",
-      "Fosfomycin"
-     ]
-    },
-    {
-     "n": 17,
-     "q": "Flagyl contains:",
-     "options": [
-      "Ornidazole",
-      "Tinidazole",
-      "Metronidazole",
-      "Secnidazole"
-     ]
-    },
-    {
-     "n": 18,
-     "q": "Which medicine is an antibiotic and should not be used for viral common cold without a bacterial indication?",
-     "options": [
-      "Augmentin",
-      "Panadol",
-      "Otrivin",
-      "Telfast"
-     ]
-    },
-    {
-     "n": 19,
-     "q": "Cataflam contains:",
-     "options": [
-      "Diclofenac sodium",
-      "Naproxen",
-      "Ibuprofen",
-      "Diclofenac potassium"
-     ]
-    },
-    {
-     "n": 20,
-     "q": "Voltaren contains:",
-     "options": [
-      "Ketoprofen",
-      "Diclofenac potassium",
-      "Diclofenac sodium",
-      "Celecoxib"
-     ]
-    },
-    {
-     "n": 21,
-     "q": "Brufen contains:",
-     "options": [
-      "Diclofenac",
-      "Meloxicam",
-      "Ibuprofen",
-      "Paracetamol"
-     ]
-    },
-    {
-     "n": 22,
-     "q": "Which pair contains paracetamol?",
-     "options": [
-      "Panadol and Cetal",
-      "Cataflam and Voltaren",
-      "Mobic and Celebrex",
-      "Brufen and Profinal"
-     ]
-    },
-    {
-     "n": 23,
-     "q": "Mobic contains:",
-     "options": [
-      "Naproxen",
-      "Etoricoxib",
-      "Celecoxib",
-      "Meloxicam"
-     ]
-    },
-    {
-     "n": 24,
-     "q": "Celebrex contains:",
-     "options": [
-      "Ibuprofen",
-      "Celecoxib",
-      "Diclofenac",
-      "Meloxicam"
-     ]
-    },
-    {
-     "n": 25,
-     "q": "All are NSAIDs EXCEPT:",
-     "options": [
-      "Cataflam",
-      "Brufen",
-      "Mobic",
-      "Panadol"
-     ]
-    }
-   ]
-  },
-  {
-   "id": 2,
-   "from": 26,
-   "to": 50,
-   "questions": [
-    {
-     "n": 26,
-     "q": "Which medicine is a proton pump inhibitor (PPI)?",
-     "options": [
-      "Gaviscon",
-      "Nexium",
-      "Motilium",
-      "Buscopan"
-     ]
-    },
-    {
-     "n": 27,
-     "q": "Nexium contains:",
-     "options": [
-      "Pantoprazole",
-      "Lansoprazole",
-      "Omeprazole",
-      "Esomeprazole"
-     ]
-    },
-    {
-     "n": 28,
-     "q": "Controloc contains:",
-     "options": [
-      "Esomeprazole",
-      "Pantoprazole",
-      "Famotidine",
-      "Rabeprazole"
-     ]
-    },
-    {
-     "n": 29,
-     "q": "Losec contains:",
-     "options": [
-      "Famotidine",
-      "Pantoprazole",
-      "Domperidone",
-      "Omeprazole"
-     ]
-    },
-    {
-     "n": 30,
-     "q": "Which pair has the same active ingredient?",
-     "options": [
-      "Nexium and Controloc",
-      "Losec and Pariet",
-      "Controloc and Pepcid",
-      "Nexium and Esomeprazole"
-     ]
-    },
-    {
-     "n": 31,
-     "q": "Motilium contains:",
-     "options": [
-      "Metoclopramide",
-      "Domperidone",
-      "Hyoscine",
-      "Ondansetron"
-     ]
-    },
-    {
-     "n": 32,
-     "q": "Buscopan is mainly used for:",
-     "options": [
-      "Intestinal spasms",
-      "Bacterial infection",
-      "High cholesterol",
-      "Allergic rhinitis"
-     ]
-    },
-    {
-     "n": 33,
-     "q": "Gaviscon is mainly used for:",
-     "options": [
-      "Diarrhea",
-      "Urinary infection",
-      "Constipation",
-      "Acid reflux symptoms"
-     ]
-    },
-    {
-     "n": 34,
-     "q": "Glucophage contains:",
-     "options": [
-      "Metformin",
-      "Sitagliptin",
-      "Gliclazide",
-      "Glimepiride"
-     ]
-    },
-    {
-     "n": 35,
-     "q": "Which pair contains metformin?",
-     "options": [
-      "Jardiance and Forxiga",
-      "Amaryl and Diamicron",
-      "Januvia and Galvus",
-      "Glucophage and Cidophage"
-     ]
-    },
-    {
-     "n": 36,
-     "q": "Januvia contains:",
-     "options": [
-      "Sitagliptin",
-      "Linagliptin",
-      "Vildagliptin",
-      "Empagliflozin"
-     ]
-    },
-    {
-     "n": 37,
-     "q": "Galvus contains:",
-     "options": [
-      "Sitagliptin",
-      "Gliclazide",
-      "Vildagliptin",
-      "Dapagliflozin"
-     ]
-    },
-    {
-     "n": 38,
-     "q": "Jardiance contains:",
-     "options": [
-      "Metformin",
-      "Dapagliflozin",
-      "Empagliflozin",
-      "Canagliflozin"
-     ]
-    },
-    {
-     "n": 39,
-     "q": "Amaryl contains:",
-     "options": [
-      "Gliclazide",
-      "Glimepiride",
-      "Pioglitazone",
-      "Metformin"
-     ]
-    },
-    {
-     "n": 40,
-     "q": "Diamicron MR contains:",
-     "options": [
-      "Repaglinide",
-      "Glipizide",
-      "Gliclazide",
-      "Glimepiride"
-     ]
-    },
-    {
-     "n": 41,
-     "q": "Lantus is:",
-     "options": [
-      "Insulin glargine; long-acting basal insulin",
-      "Regular insulin; short-acting",
-      "Premixed insulin",
-      "Insulin aspart; rapid-acting"
-     ]
-    },
-    {
-     "n": 42,
-     "q": "NovoRapid contains:",
-     "options": [
-      "Insulin detemir",
-      "Insulin degludec",
-      "Insulin glargine",
-      "Insulin aspart"
-     ]
-    },
-    {
-     "n": 43,
-     "q": "Mixtard 30 is:",
-     "options": [
-      "Rapid-acting insulin only",
-      "Long-acting insulin only",
-      "Premixed insulin",
-      "GLP-1 receptor agonist"
-     ]
-    },
-    {
-     "n": 44,
-     "q": "Ozempic contains:",
-     "options": [
-      "Semaglutide",
-      "Dulaglutide",
-      "Tirzepatide",
-      "Liraglutide"
-     ]
-    },
-    {
-     "n": 45,
-     "q": "Rybelsus and Ozempic share:",
-     "options": [
-      "Dulaglutide",
-      "Tirzepatide",
-      "Semaglutide",
-      "Liraglutide"
-     ]
-    },
-    {
-     "n": 46,
-     "q": "Mounjaro contains:",
-     "options": [
-      "Liraglutide",
-      "Tirzepatide",
-      "Exenatide",
-      "Semaglutide"
-     ]
-    },
-    {
-     "n": 47,
-     "q": "Crestor contains:",
-     "options": [
-      "Rosuvastatin",
-      "Atorvastatin",
-      "Pravastatin",
-      "Simvastatin"
-     ]
-    },
-    {
-     "n": 48,
-     "q": "Lipitor contains:",
-     "options": [
-      "Atorvastatin",
-      "Rosuvastatin",
-      "Fenofibrate",
-      "Simvastatin"
-     ]
-    },
-    {
-     "n": 49,
-     "q": "Which pair has the same active ingredient?",
-     "options": [
-      "Crestor and Lipitor",
-      "Crestor and Rosuvastatin",
-      "Lipitor and Zocor",
-      "Atacand and Concor"
-     ]
-    },
-    {
-     "n": 50,
-     "q": "Concor contains:",
-     "options": [
-      "Amlodipine",
-      "Losartan",
-      "Bisoprolol",
-      "Ramipril"
-     ]
-    }
-   ]
-  },
-  {
-   "id": 3,
-   "from": 51,
-   "to": 75,
-   "questions": [
-    {
-     "n": 51,
-     "q": "Norvasc contains:",
-     "options": [
-      "Amlodipine",
-      "Valsartan",
-      "Bisoprolol",
-      "Candesartan"
-     ]
-    },
-    {
-     "n": 52,
-     "q": "Exforge combines:",
-     "options": [
-      "Valsartan + hydrochlorothiazide",
-      "Ramipril + amlodipine",
-      "Amlodipine + valsartan",
-      "Amlodipine + bisoprolol"
-     ]
-    },
-    {
-     "n": 53,
-     "q": "Plavix contains:",
-     "options": [
-      "Enoxaparin",
-      "Apixaban",
-      "Clopidogrel",
-      "Rivaroxaban"
-     ]
-    },
-    {
-     "n": 54,
-     "q": "Which is a brand of rivaroxaban?",
-     "options": [
-      "Xarelto",
-      "Eliquis",
-      "Clexane",
-      "Plavix"
-     ]
-    },
-    {
-     "n": 55,
-     "q": "Eliquis contains:",
-     "options": [
-      "Enoxaparin",
-      "Apixaban",
-      "Rivaroxaban",
-      "Clopidogrel"
-     ]
-    },
-    {
-     "n": 56,
-     "q": "Clexane contains:",
-     "options": [
-      "Warfarin",
-      "Enoxaparin",
-      "Apixaban",
-      "Dalteparin"
-     ]
-    },
-    {
-     "n": 57,
-     "q": "Arixtra contains:",
-     "options": [
-      "Fondaparinux",
-      "Rivaroxaban",
-      "Clopidogrel",
-      "Enoxaparin"
-     ]
-    },
-    {
-     "n": 58,
-     "q": "Which pair has the same active ingredient?",
-     "options": [
-      "Xarelto and rivaroxaban",
-      "Xarelto and Eliquis",
-      "Eliquis and Arixtra",
-      "Plavix and Clexane"
-     ]
-    },
-    {
-     "n": 59,
-     "q": "Roaccutane contains:",
-     "options": [
-      "Tretinoin",
-      "Isotretinoin",
-      "Benzoyl peroxide",
-      "Adapalene"
-     ]
-    },
-    {
-     "n": 60,
-     "q": "Differin contains:",
-     "options": [
-      "Adapalene",
-      "Clindamycin",
-      "Isotretinoin",
-      "Azelaic acid"
-     ]
-    },
-    {
-     "n": 61,
-     "q": "Azaderm contains:",
-     "options": [
-      "Hydroquinone",
-      "Adapalene",
-      "Tretinoin",
-      "Azelaic acid"
-     ]
-    },
-    {
-     "n": 62,
-     "q": "Fucidin contains:",
-     "options": [
-      "Clotrimazole",
-      "Mupirocin",
-      "Mometasone",
-      "Fusidic acid"
-     ]
-    },
-    {
-     "n": 63,
-     "q": "Canesten contains:",
-     "options": [
-      "Miconazole",
-      "Ketoconazole",
-      "Clotrimazole",
-      "Terbinafine"
-     ]
-    },
-    {
-     "n": 64,
-     "q": "Daktarin contains:",
-     "options": [
-      "Nystatin",
-      "Miconazole",
-      "Terbinafine",
-      "Clotrimazole"
-     ]
-    },
-    {
-     "n": 65,
-     "q": "Lamisil contains:",
-     "options": [
-      "Terbinafine",
-      "Clotrimazole",
-      "Fluconazole",
-      "Miconazole"
-     ]
-    },
-    {
-     "n": 66,
-     "q": "Elocom contains:",
-     "options": [
-      "Clobetasol",
-      "Betamethasone",
-      "Hydrocortisone",
-      "Mometasone"
-     ]
-    },
-    {
-     "n": 67,
-     "q": "Bepanthen contains:",
-     "options": [
-      "Zinc oxide",
-      "Urea",
-      "Dexpanthenol",
-      "Fusidic acid"
-     ]
-    },
-    {
-     "n": 68,
-     "q": "Which product is primarily a skin barrier / soothing repair product?",
-     "options": [
-      "Crestor",
-      "Tavanic",
-      "Augmentin",
-      "Bepanthen"
-     ]
-    },
-    {
-     "n": 69,
-     "q": "La Roche-Posay Effaclar range is mainly intended for:",
-     "options": [
-      "Diaper rash",
-      "Oily and acne-prone skin",
-      "Severely dry skin only",
-      "Hair dandruff"
-     ]
-    },
-    {
-     "n": 70,
-     "q": "Bioderma Atoderm range is mainly intended for:",
-     "options": [
-      "Dry and very dry sensitive skin",
-      "Oily acne-prone skin",
-      "Fungal nail infection",
-      "Pigmentation only"
-     ]
-    },
-    {
-     "n": 71,
-     "q": "Bioderma Cicabio is mainly used for:",
-     "options": [
-      "Treating hypertension",
-      "Soothing and repairing compromised skin",
-      "Treating bacterial UTI",
-      "Reducing cholesterol"
-     ]
-    },
-    {
-     "n": 72,
-     "q": "Which ingredient is commonly used as a topical depigmenting agent?",
-     "options": [
-      "Salbutamol",
-      "Clopidogrel",
-      "Metformin",
-      "Azelaic acid"
-     ]
-    },
-    {
-     "n": 73,
-     "q": "Tantum Rosa products are associated with:",
-     "options": [
-      "Asthma",
-      "Hypertension",
-      "Vaginal hygiene / local use",
-      "Diabetes"
-     ]
-    },
-    {
-     "n": 74,
-     "q": "Gynozol contains an antifungal agent from which group?",
-     "options": [
-      "Penicillin antibiotic",
-      "Anticoagulant",
-      "Macrolide antibiotic",
-      "Azole antifungal"
-     ]
-    },
-    {
-     "n": 75,
-     "q": "Fluconazole is classified as:",
-     "options": [
-      "Antihistamine",
-      "Antiviral",
-      "Antifungal",
-      "Anticoagulant"
-     ]
-    }
-   ]
-  },
-  {
-   "id": 4,
-   "from": 76,
-   "to": 100,
-   "questions": [
-    {
-     "n": 76,
-     "q": "SiderAL is commonly used as a supplement for:",
-     "options": [
-      "Vitamin K replacement",
-      "Calcium supplementation",
-      "Iron supplementation",
-      "Antacid therapy"
-     ]
-    },
-    {
-     "n": 77,
-     "q": "Centrum is best classified as:",
-     "options": [
-      "Multivitamin and mineral supplement",
-      "Antibiotic",
-      "Anticoagulant",
-      "PPI"
-     ]
-    },
-    {
-     "n": 78,
-     "q": "NOW Maca is marketed mainly for support of:",
-     "options": [
-      "Blood clot prevention",
-      "Energy and sexual wellness",
-      "Acid reflux",
-      "Bacterial infections"
-     ]
-    },
-    {
-     "n": 79,
-     "q": "Eprex and Recormon are examples of:",
-     "options": [
-      "Antibiotics",
-      "Erythropoiesis-stimulating agents",
-      "Insulins",
-      "Vaccines"
-     ]
-    },
-    {
-     "n": 80,
-     "q": "Sandimmun contains:",
-     "options": [
-      "Methotrexate",
-      "Azathioprine",
-      "Cyclosporine",
-      "Adalimumab"
-     ]
-    },
-    {
-     "n": 81,
-     "q": "Which medicine is a biologic monoclonal antibody?",
-     "options": [
-      "Humira",
-      "Controloc",
-      "Cataflam",
-      "Glucophage"
-     ]
-    },
-    {
-     "n": 82,
-     "q": "Which pair has the same active ingredient?",
-     "options": [
-      "Panadol and Cetal",
-      "Cataflam and Brufen",
-      "Nexium and Motilium",
-      "Ventolin and Seretide"
-     ]
-    },
-    {
-     "n": 83,
-     "q": "Which pair contains different active ingredients but belongs to the same therapeutic class (statins)?",
-     "options": [
-      "Zocor and Plavix",
-      "Crestor and Lipitor",
-      "Lipitor and Concor",
-      "Crestor and Nexium"
-     ]
-    },
-    {
-     "n": 84,
-     "q": "A patient asks for a brand alternative with the SAME active ingredient as Nexium. Which is the best match?",
-     "options": [
-      "Famotidine",
-      "Gaviscon",
-      "An esomeprazole brand",
-      "Pantoprazole"
-     ]
-    },
-    {
-     "n": 85,
-     "q": "A patient asks for a brand alternative with the SAME active ingredient as Plavix. Which should you look for?",
-     "options": [
-      "Enoxaparin",
-      "Rivaroxaban",
-      "Clopidogrel",
-      "Apixaban"
-     ]
-    },
-    {
-     "n": 86,
-     "q": "Which statement about antibiotic alternatives is correct?",
-     "options": [
-      "Same active ingredient and strength are key when matching a generic equivalent",
-      "Brand name alone confirms equivalence",
-      "Different antibiotic classes are always interchangeable",
-      "Any antibiotic can replace another"
-     ]
-    },
-    {
-     "n": 87,
-     "q": "Which is the safest action when a requested brand is unavailable?",
-     "options": [
-      "Recommend an antibiotic",
-      "Choose any medicine for the same symptom",
-      "Check the active ingredient, strength, dosage form and prescription before suggesting an equivalent",
-      "Double the dose of another brand"
-     ]
-    },
-    {
-     "n": 88,
-     "q": "Which medicine is an anticoagulant rather than an antiplatelet?",
-     "options": [
-      "Clopidogrel",
-      "Aspirin low dose",
-      "Plavix",
-      "Xarelto"
-     ]
-    },
-    {
-     "n": 89,
-     "q": "Which medicine is an antiplatelet?",
-     "options": [
-      "Plavix",
-      "Arixtra",
-      "Clexane",
-      "Xarelto"
-     ]
-    },
-    {
-     "n": 90,
-     "q": "Ciprocin contains which active ingredient?",
-     "options": [
-      "Amoxicillin",
-      "Ciprofloxacin",
-      "Levofloxacin",
-      "Azithromycin"
-     ]
-    },
-    {
-     "n": 91,
-     "q": "Eltroxin contains:",
-     "options": [
-      "Bisoprolol",
-      "Carbimazole",
-      "Levothyroxine",
-      "Metformin"
-     ]
-    },
-    {
-     "n": 92,
-     "q": "Lasix contains which diuretic?",
-     "options": [
-      "Furosemide",
-      "Spironolactone",
-      "Hydrochlorothiazide",
-      "Indapamide"
-     ]
-    },
-    {
-     "n": 93,
-     "q": "Otrivin nasal spray contains:",
-     "options": [
-      "Saline only",
-      "Fluticasone",
-      "Azelastine",
-      "Xylometazoline"
-     ]
-    },
-    {
-     "n": 94,
-     "q": "Antinal contains:",
-     "options": [
-      "Domperidone",
-      "Nifuroxazide",
-      "Loperamide",
-      "Metronidazole"
-     ]
-    },
-    {
-     "n": 95,
-     "q": "Zyrtec contains:",
-     "options": [
-      "Chlorpheniramine",
-      "Cetirizine",
-      "Loratadine",
-      "Fexofenadine"
-     ]
-    },
-    {
-     "n": 96,
-     "q": "Singulair contains:",
-     "options": [
-      "Salbutamol",
-      "Budesonide",
-      "Tiotropium",
-      "Montelukast"
-     ]
-    },
-    {
-     "n": 97,
-     "q": "Panadol Extra combines paracetamol with:",
-     "options": [
-      "Pseudoephedrine",
-      "Chlorpheniramine",
-      "Ibuprofen",
-      "Caffeine"
-     ]
-    },
-    {
-     "n": 98,
-     "q": "Maalox is mainly used as:",
-     "options": [
-      "An antacid",
-      "An antibiotic",
-      "A laxative",
-      "A PPI"
-     ]
-    },
-    {
-     "n": 99,
-     "q": "Aldomet contains:",
-     "options": [
-      "Enalapril",
-      "Amlodipine",
-      "Bisoprolol",
-      "Methyldopa"
-     ]
-    },
-    {
-     "n": 100,
-     "q": "Duphaston contains:",
-     "options": [
-      "Clomiphene",
-      "Folic acid",
-      "Estradiol",
-      "Dydrogesterone"
-     ]
-    }
-   ]
-  }
- ]
+  org: 'Healthy Pharmacies',
+  passMark: 60
 };
 
 (function () {
   'use strict';
 
-  var CFG = window.HEALTHY_EXAM_CONFIG || {};
-  var DATA = window.HEALTHY_EXAM_DATA || { tests: [] };
+  var CFG = window.HP_CONFIG || {};
   var LET = ['A', 'B', 'C', 'D'];
-  var PASS_MARK = typeof CFG.passMark === 'number' ? CFG.passMark : 60;
-
-  var TEST_TOPICS = {
-    1: 'الحساسية والجهاز التنفسي · المضادات الحيوية · المسكنات',
-    2: 'الجهاز الهضمي · السكري · القلب والضغط',
-    3: 'مضادات التخثر · العناية بالبشرة · الفطريات والمكملات',
-    4: 'المكملات والمناعة · أدوية متنوعة · بدائل الأسماء التجارية'
-  };
-
   var app = document.getElementById('app');
   var whoBox = document.getElementById('who');
   var memStore = {};
   var timerId = null;
+  var pollId = null;
+
+  var S = {
+    ready: false,
+    closed: false,
+    error: '',
+    exam: null          /* { id, passMark, minutes, questions:[{n,q,options}] } */
+  };
 
   /* ---------------- storage ---------------- */
   function sget(key, fallback) {
@@ -1406,16 +355,6 @@ window.HEALTHY_EXAM_DATA = {
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  function testById(id) {
-    for (var i = 0; i < DATA.tests.length; i++) if (DATA.tests[i].id === id) return DATA.tests[i];
-    return null;
-  }
-  function allQuestions() {
-    var out = [];
-    DATA.tests.forEach(function (t) { out = out.concat(t.questions); });
-    return out;
-  }
-  function fmtNum(n) { return String(n); }
   function p2(n) { return (n < 10 ? '0' : '') + n; }
   function fmtDate(ts) {
     var d = new Date(ts);
@@ -1447,11 +386,6 @@ window.HEALTHY_EXAM_DATA = {
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
-  function latestFor(testId) {
-    var list = attempts(), found = null;
-    list.forEach(function (a) { if (a.testId === testId) found = a; });
-    return found;
-  }
   function progressKey(testId) { return 'hx.progress.' + testId; }
   function getProgress(testId) {
     var p = sget(progressKey(testId), null);
@@ -1460,10 +394,55 @@ window.HEALTHY_EXAM_DATA = {
     return p;
   }
   function setProgress(testId, p) { sset(progressKey(testId), p); }
-  function answeredCount(answers, test) {
+  function answeredCount(answers, exam) {
     var c = 0;
-    test.questions.forEach(function (q) { if (answers[q.n] != null) c++; });
+    exam.questions.forEach(function (q) { if (answers[q.n] != null) c++; });
     return c;
+  }
+  function examQuestions() { return (S.exam && S.exam.questions) || []; }
+  function questionByN(n) {
+    var qs = examQuestions();
+    for (var i = 0; i < qs.length; i++) if (qs[i].n === n) return qs[i];
+    return null;
+  }
+
+  /* ---------------- server ---------------- */
+  function api(params, cb) {
+    var qs = [];
+    for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) {
+      qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+    }
+    qs.push('t=' + Date.now());
+    var url = (CFG.endpoint || '') + '?' + qs.join('&');
+    var done = false;
+    var to = setTimeout(function () {
+      if (done) return;
+      done = true;
+      cb({ ok: false, error: 'timeout' });
+    }, 20000);
+    try {
+      window.fetch(url, { method: 'GET', cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (res) { if (done) return; done = true; clearTimeout(to); cb(res); })
+        .catch(function () { if (done) return; done = true; clearTimeout(to); cb({ ok: false, error: 'network' }); });
+    } catch (e) {
+      done = true; clearTimeout(to); cb({ ok: false, error: 'network' });
+    }
+  }
+
+  function loadExam(cb) {
+    api({ action: 'exam' }, function (res) {
+      if (res && res.ok && res.questions && res.questions.length) {
+        S.ready = true; S.closed = false; S.error = '';
+        S.exam = res;
+      } else if (res && res.closed) {
+        S.ready = true; S.closed = true; S.error = '';
+        S.exam = null;
+      } else {
+        S.ready = false; S.error = (res && res.error) || 'unknown';
+      }
+      if (cb) cb();
+    });
   }
 
   /* ---------------- views ---------------- */
@@ -1473,39 +452,69 @@ window.HEALTHY_EXAM_DATA = {
     whoBox.innerHTML = c && c.name ? 'الممتحن: <b>' + esc(c.name) + '</b>' : '';
   }
 
+  function renderLoading() {
+    app.innerHTML = '<section class="card"><h1>لحظة…</h1>' +
+      '<p class="lede">بنحمّل التقييم.</p></section>';
+  }
+
+  function renderError() {
+    renderWho();
+    app.innerHTML = '' +
+      '<section class="card">' +
+        '<h1>مش قادرين نحمّل التقييم</h1>' +
+        '<p class="lede">اتأكد إن الإنترنت شغال، وجرّب تاني.</p>' +
+        '<div class="btn-row" style="margin-top:16px"><button class="btn btn-primary" id="retry" type="button">جرّب تاني</button></div>' +
+      '</section>';
+    var b = document.getElementById('retry');
+    if (b) b.addEventListener('click', function () {
+      renderLoading();
+      loadExam(function () { route(); });
+    });
+  }
+
+  function renderClosed() {
+    renderWho();
+    app.innerHTML = '' +
+      '<section class="card">' +
+        '<p class="eyebrow">اختبار قبول — صيدلي</p>' +
+        '<h1>التقييم مش مفتوح دلوقتي</h1>' +
+        '<p class="lede">لو وصلك لينك التقييم، استنى شوية وجرّب تحدّث الصفحة، أو كلّم مسؤول التعيينات.</p>' +
+        '<div class="btn-row" style="margin-top:16px"><button class="btn btn-primary" id="refresh" type="button">حدّث الصفحة</button></div>' +
+      '</section>';
+    var b = document.getElementById('refresh');
+    if (b) b.addEventListener('click', function () {
+      renderLoading();
+      loadExam(function () { route(); });
+    });
+    if (!pollId) {
+      pollId = setInterval(function () {
+        loadExam(function () {
+          if (S.closed) return;
+          clearInterval(pollId); pollId = null;
+          route();
+        });
+      }, 60000);
+    }
+  }
+
   function renderHome() {
     renderWho();
+    if (pollId) { clearInterval(pollId); pollId = null; }
     var c = candidate() || {};
-    var cards = DATA.tests.map(function (t) {
-      var last = latestFor(t.id);
-      var pill = '<span class="pill">لم يبدأ</span>';
-      if (last) {
-        var cls = last.pass ? 'done' : 'low';
-        pill = '<span class="pill ' + cls + '">نتيجتك ' + last.score + '/' + last.total + '</span>';
-      }
-      return '' +
-        '<button class="test-card" data-start="' + t.id + '" type="button">' +
-          '<span class="test-num">' + t.id + '</span>' +
-          '<span class="test-main">' +
-            '<b>الاختبار ' + t.id + '</b>' +
-            '<span>الأسئلة ' + t.from + '–' + t.to + ' · ' + t.questions.length + ' سؤال</span>' +
-            '<span>' + esc(TEST_TOPICS[t.id] || '') + '</span>' +
-          '</span>' +
-          '<span class="test-side">' + pill + '<span class="chev">‹</span></span>' +
-        '</button>';
-    }).join('');
+    var n = examQuestions().length;
 
     app.innerHTML = '' +
       '<section class="card">' +
         '<p class="eyebrow">اختبار قبول — صيدلي</p>' +
         '<h1>تقييم الصيادلة</h1>' +
-        '<p class="lede">١٠٠ سؤال على أربعة اختبارات، ٢٥ سؤال لكل اختبار. كل سؤال له إجابة واحدة صحيحة، والمقصود مطابقة البدائل بالمادة الفعالة والتركيز وشكل الجرعة.</p>' +
+        '<p class="lede">' + n + ' سؤال اختيار من متعدد. كل سؤال له إجابة واحدة صحيحة، والمقصود مطابقة البدائل بالمادة الفعالة والتركيز وشكل الجرعة.</p>' +
         '<ul class="facts">' +
-          '<li>٤ اختبارات منفصلة</li><li>٢٥ سؤال لكل اختبار</li>' +
-          '<li>التصحيح تلقائي</li><li>النتيجة تروح لإدارة التعيينات</li>' +
+          '<li>' + n + ' سؤال</li>' +
+          '<li>التصحيح تلقائي</li>' +
+          '<li>النتيجة تروح لإدارة التعيينات</li>' +
         '</ul>' +
-        '<div class="btn-row" style="margin-top:18px"><button class="btn btn-primary btn-xl" id="cta-start" type="button">ابدأ تقييم الصيادلة</button></div>' +
-        '<p class="small muted" style="margin-top:8px">اكتب اسمك ورقمك ودوس ابدأ — الاختبار بيفتح على طول.</p>' +
+        '<div class="btn-row" style="margin-top:18px"><button class="btn btn-primary btn-xl" id="cta-start" type="button">ابدأ التقييم</button></div>' +
+        '<p class="small muted" style="margin-top:8px">اكتب اسمك ورقمك ودوس ابدأ — التقييم بيفتح على طول.</p>' +
       '</section>' +
 
       '<section class="card">' +
@@ -1526,31 +535,26 @@ window.HEALTHY_EXAM_DATA = {
             '<input id="i-branch" type="text" placeholder="مثال: المعادي — القاهرة" value="' + esc(c.branch || '') + '">' +
           '</div>' +
         '</div>' +
-        '<p class="small muted" style="margin-top:12px">الاسم والموبايل مطلوبين. الاختبار بيطلع باسمك، والنتيجة بتوصل لإدارة التعيينات في هيلثي.</p>' +
+        '<p class="small muted" style="margin-top:12px">الاسم والموبايل مطلوبين. التقييم بيطلع باسمك، والنتيجة بتوصل لإدارة التعيينات.</p>' +
       '</section>' +
 
-      '<h2 style="margin:22px 0 10px">أو اختار اختبار معين</h2>' +
-      '<section class="tests">' + cards + '</section>' +
-
-      '<p class="small muted" style="margin-top:18px;text-align:center">كل اختبار بيتحسب لوحده من ٢٥. النجاح من ' + PASS_MARK + '٪.</p>';
+      '<p class="small muted" style="margin-top:18px;text-align:center">النجاح من ' + (S.exam.passMark || CFG.passMark || 60) + '٪.</p>';
 
     var cta = document.getElementById('cta-start');
     if (cta) cta.addEventListener('click', function () {
-      if (validateCandidate()) { startTest(1); return; }
-      var n = document.getElementById('i-name');
-      if (n) { n.focus(); n.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      if (validateCandidate()) { startTest(); return; }
+      var el = document.getElementById('i-name');
+      if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     });
-    app.querySelectorAll('[data-start]').forEach(function (btn) {
-      btn.addEventListener('click', function () { startTest(parseInt(btn.getAttribute('data-start'), 10)); });
-    });
-    ['i-name', 'i-phone', 'i-email', 'i-branch'].forEach(function (id) {
+    ['i-name', 'i-phone', 'i-branch'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener('input', function () {
-        el.closest('.field').classList.remove('bad');
+        var f = el.closest('.field');
+        if (f) f.classList.remove('bad');
         sset('hx.candidate', {
           name: (document.getElementById('i-name') || {}).value || '',
           phone: (document.getElementById('i-phone') || {}).value || '',
-          email: (document.getElementById('i-email') || {}).value || '',
+          email: '',
           branch: (document.getElementById('i-branch') || {}).value || ''
         });
       });
@@ -1558,13 +562,10 @@ window.HEALTHY_EXAM_DATA = {
   }
 
   function validateCandidate() {
-    var name = (document.getElementById('i-name') || {}).value || '';
-    var phone = (document.getElementById('i-phone') || {}).value || '';
-    var email = (document.getElementById('i-email') || {}).value || '';
-    var branch = (document.getElementById('i-branch') || {}).value || '';
+    var name = ((document.getElementById('i-name') || {}).value || '').trim();
+    var phone = ((document.getElementById('i-phone') || {}).value || '').trim();
+    var branch = ((document.getElementById('i-branch') || {}).value || '').trim();
     var ok = true;
-
-    name = name.trim(); phone = phone.trim(); email = email.trim(); branch = branch.trim();
 
     if (name.length < 3) {
       ok = false;
@@ -1577,56 +578,35 @@ window.HEALTHY_EXAM_DATA = {
       document.getElementById('f-phone').classList.add('bad');
       document.getElementById('e-phone').textContent = 'رقم الموبايل مش مكتمل.';
     }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      ok = false;
-      document.getElementById('f-email').classList.add('bad');
-      document.getElementById('e-email').textContent = 'الإيميل مش مظبوط.';
-    }
     if (!ok) {
       var firstBad = document.querySelector('.field.bad input');
       if (firstBad) firstBad.focus();
       return null;
     }
-    var c = { name: name, phone: phone, email: email, branch: branch };
+    var c = { name: name, phone: phone, email: '', branch: branch };
     sset('hx.candidate', c);
     renderWho();
     return c;
   }
 
-  function startTest(id) {
-    var test = testById(id);
-    if (!test) return;
+  function startTest() {
     var c = candidate();
-    if ((!c || !c.name || !c.phone) && document.getElementById('i-name')) {
-      c = validateCandidate();
-      if (!c) {
-        var bad = document.querySelector('.field.bad input');
-        if (bad) bad.scrollIntoView({ block: 'center' });
-        return;
-      }
-    }
-    if (!c || !c.name || !c.phone) {
-      if (location.hash.indexOf('#/') !== 0) location.hash = '#/';
-      var el = document.getElementById('i-name');
-      if (el) { el.focus(); el.scrollIntoView({ block: 'center' }); }
-      return;
-    }
-    var p = getProgress(id);
-    if (!p.startedAt) { p.startedAt = Date.now(); setProgress(id, p); }
-    location.hash = '#/test/' + id;
+    if (!c || !c.name || !c.phone) { location.hash = '#/'; return; }
+    var p = getProgress(S.exam.id);
+    if (!p.startedAt) { p.startedAt = Date.now(); setProgress(S.exam.id, p); }
+    location.hash = '#/exam';
   }
 
-  function renderExam(id) {
-    var test = testById(id);
-    if (!test) return renderHome();
+  function renderExam() {
     renderWho();
     var c = candidate();
     if (!c || !c.name || !c.phone) { location.hash = '#/'; return; }
 
-    var p = getProgress(id);
-    if (!p.startedAt) { p.startedAt = Date.now(); setProgress(id, p); }
+    var exam = S.exam;
+    var p = getProgress(exam.id);
+    if (!p.startedAt) { p.startedAt = Date.now(); setProgress(exam.id, p); }
 
-    var qs = test.questions.map(function (q) {
+    var qs = exam.questions.map(function (q) {
       var opts = q.options.map(function (text, i) {
         var on = p.answers[q.n] === i ? 'true' : 'false';
         return '<button type="button" class="opt" role="radio" aria-checked="' + on + '" data-n="' + q.n + '" data-i="' + i + '">' +
@@ -1641,7 +621,7 @@ window.HEALTHY_EXAM_DATA = {
 
     app.innerHTML = '' +
       '<div class="exambar">' +
-        '<div class="ex-title">الاختبار ' + test.id + '<span>' + esc(c.name) + '</span></div>' +
+        '<div class="ex-title">تقييم الصيادلة<span>' + esc(c.name) + '</span></div>' +
         '<div class="spacer"></div>' +
         '<div class="meter" id="meter"></div>' +
         '<div class="timer" id="timer"></div>' +
@@ -1649,11 +629,11 @@ window.HEALTHY_EXAM_DATA = {
       '<ol class="paper">' + qs + '</ol>' +
       '<div class="submitbar">' +
         '<p class="hint">راجع إجاباتك قبل التسليم. التصحيح بيتم بعد التسليم على طول.</p>' +
-        '<button class="btn btn-primary" type="button" id="submit-exam">تسليم الاختبار</button>' +
+        '<button class="btn btn-primary" type="button" id="submit-exam">تسليم التقييم</button>' +
       '</div>' +
       '<div class="modal" id="confirm-modal" hidden>' +
         '<div class="box" role="dialog" aria-modal="true" aria-labelledby="cm-title">' +
-          '<h3 id="cm-title">تسليم الاختبار؟</h3>' +
+          '<h3 id="cm-title">تسليم التقييم؟</h3>' +
           '<p class="small" id="cm-body"></p>' +
           '<div class="btn-row">' +
             '<button class="btn btn-primary" type="button" id="cm-yes">أيوة، سلّم</button>' +
@@ -1663,9 +643,9 @@ window.HEALTHY_EXAM_DATA = {
       '</div>';
 
     function refreshMeter() {
-      var done = answeredCount(p.answers, test);
+      var done = answeredCount(p.answers, exam);
       var m = document.getElementById('meter');
-      if (m) m.textContent = 'تم ' + done + ' من ' + test.questions.length;
+      if (m) m.textContent = 'تم ' + done + ' من ' + exam.questions.length;
     }
     refreshMeter();
 
@@ -1674,7 +654,7 @@ window.HEALTHY_EXAM_DATA = {
         var n = parseInt(btn.getAttribute('data-n'), 10);
         var i = parseInt(btn.getAttribute('data-i'), 10);
         p.answers[n] = i;
-        setProgress(id, p);
+        setProgress(exam.id, p);
         var qEl = document.getElementById('q-' + n);
         qEl.querySelectorAll('.opt').forEach(function (o) {
           o.setAttribute('aria-checked', o === btn ? 'true' : 'false');
@@ -1695,7 +675,7 @@ window.HEALTHY_EXAM_DATA = {
 
     var modal = document.getElementById('confirm-modal');
     document.getElementById('submit-exam').addEventListener('click', function () {
-      var missing = test.questions.length - answeredCount(p.answers, test);
+      var missing = exam.questions.length - answeredCount(p.answers, exam);
       document.getElementById('cm-body').textContent = missing > 0
         ? ('فاضل ' + qCount(missing) + ' من غير إجابة، وهيتحسبوا غلط. تسلّم كده؟')
         : 'جاوبت على كل الأسئلة. تسلّم وتشوف النتيجة؟';
@@ -1704,14 +684,15 @@ window.HEALTHY_EXAM_DATA = {
     document.getElementById('cm-no').addEventListener('click', function () { modal.hidden = true; });
     document.getElementById('cm-yes').addEventListener('click', function () {
       modal.hidden = true;
-      submitTest(test, p);
+      submitTest(p);
     });
   }
 
-  function submitTest(test, p) {
+  function submitTest(p) {
+    var exam = S.exam;
     var c = candidate();
     var finishedAt = Date.now();
-    var answers = test.questions.map(function (q) {
+    var answers = exam.questions.map(function (q) {
       var chosen = p.answers[q.n] == null ? null : p.answers[q.n];
       return {
         n: q.n,
@@ -1722,18 +703,17 @@ window.HEALTHY_EXAM_DATA = {
     });
     var attempt = {
       id: 'a' + finishedAt.toString(36) + Math.floor(Math.random() * 1296).toString(36),
-      testId: test.id,
-      testTitle: 'الاختبار ' + test.id,
+      examId: exam.id,
       candidate: c,
       startedAt: p.startedAt,
       finishedAt: finishedAt,
       durationSec: Math.max(1, Math.round((finishedAt - p.startedAt) / 1000)),
       answers: answers,
       score: null,
-      total: test.questions.length,
+      total: exam.questions.length,
       percent: null,
       pass: false,
-      passMark: PASS_MARK,
+      passMark: exam.passMark || CFG.passMark || 60,
       graded: false,
       wrong: [],
       send: 'pending'
@@ -1741,14 +721,22 @@ window.HEALTHY_EXAM_DATA = {
     var list = attempts();
     list.unshift(attempt);
     saveAttempts(list);
-    sdel(progressKey(test.id));
+    sdel(progressKey(exam.id));
     clearInterval(timerId);
     location.hash = '#/report/' + attempt.id;
   }
 
-  function ringGradient(percent) {
-    var color = percent >= PASS_MARK ? '#0c6b4f' : '#b42318';
+  function ringGradient(percent, passMark) {
+    var color = percent >= passMark ? '#0c6b4f' : '#b42318';
     return 'background: conic-gradient(' + color + ' 0 ' + percent + '%, #eef3f1 ' + percent + '% 100%);';
+  }
+
+  function persistAttempt(a) {
+    var list = attempts();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === a.id) { list[i] = a; break; }
+    }
+    saveAttempts(list);
   }
 
   function renderReport(attemptId) {
@@ -1756,7 +744,7 @@ window.HEALTHY_EXAM_DATA = {
     var a = attemptById(attemptId);
     if (!a) {
       app.innerHTML = '<section class="card"><h2>التقرير مش موجود</h2><p class="muted">التقرير ده مش محفوظ على الجهاز ده.</p>' +
-        '<div class="btn-row" style="margin-top:14px"><a class="btn" href="#/">رجوع للاختبارات</a></div></section>';
+        '<div class="btn-row" style="margin-top:14px"><a class="btn" href="#/">رجوع</a></div></section>';
       return;
     }
     if (!a.graded) return renderGrading(a);
@@ -1769,7 +757,7 @@ window.HEALTHY_EXAM_DATA = {
     } else {
       wrongHtml = '<ul class="wrongs">' + wrong.map(function (x) {
         return '<li class="wrong">' +
-          '<div class="wt"><span class="qnum">' + x.n + '</span><p dir="ltr">' + esc(x.q) + '</p></div>' +
+          '<div class="wt"><span class="qnum">' + x.ln + '</span><p dir="ltr">' + esc(x.q) + '</p></div>' +
           '<div class="ans">' +
             '<span class="mine"><b>إجابتك:</b> ' + (x.chosen === null ? 'سؤال من غير إجابة' : '<span dir="ltr">' + esc(x.chosen) + ') ' + esc(x.chosenText) + '</span>') + '</span>' +
             '<span class="right"><b>الصح:</b> <span dir="ltr">' + esc(x.correct) + ') ' + esc(x.correctText) + '</span></span>' +
@@ -1781,16 +769,15 @@ window.HEALTHY_EXAM_DATA = {
     app.innerHTML = '' +
       '<section class="card">' +
         '<div class="score-head">' +
-          '<div class="ring" style="' + ringGradient(a.percent) + '"><div class="val"><b>' + a.percent + '٪</b><span>' + a.score + ' من ' + a.total + '</span></div></div>' +
+          '<div class="ring" style="' + ringGradient(a.percent, a.passMark) + '"><div class="val"><b>' + a.percent + '٪</b><span>' + a.score + ' من ' + a.total + '</span></div></div>' +
           '<div class="score-copy">' +
-            '<p class="eyebrow">' + esc(a.testTitle) + '</p>' +
+            '<p class="eyebrow">تقييم الصيادلة</p>' +
             '<h1 style="margin-bottom:8px">' + esc(a.candidate.name) + '</h1>' +
             '<span class="badge ' + (a.pass ? 'pass' : 'fail') + '">' + (a.pass ? 'ناجح' : 'لم يجتز') + '</span>' +
             '<p class="small muted" style="margin-top:8px">النجاح من ' + a.passMark + '٪ — ' + (a.pass ? 'النتيجة فوق الحد.' : 'النتيجة أقل من الحد.') + '</p>' +
           '</div>' +
         '</div>' +
         '<dl class="meta">' +
-          '<div><dt>الاختبار</dt><dd>' + esc(a.testTitle) + '</dd></div>' +
           '<div><dt>الموبايل</dt><dd dir="ltr" style="text-align:right">' + esc(a.candidate.phone) + '</dd></div>' +
           '<div><dt>المدة</dt><dd>' + fmtClock(a.durationSec) + '</dd></div>' +
           '<div><dt>التاريخ</dt><dd>' + fmtDate(a.finishedAt) + '</dd></div>' +
@@ -1808,21 +795,16 @@ window.HEALTHY_EXAM_DATA = {
 
       '<section class="card">' +
         '<div class="btn-row">' +
-          '<a class="btn btn-primary" href="#/">اختبار آخر</a>' +
-          '<button class="btn" type="button" id="retake">إعادة نفس الاختبار</button>' +
           '<button class="btn btn-ghost" type="button" id="print">طباعة / حفظ PDF</button>' +
         '</div>' +
       '</section>';
 
-    document.getElementById('retake').addEventListener('click', function () { startTest(a.testId); });
     document.getElementById('print').addEventListener('click', function () { try { window.print(); } catch (e) {} });
-
     updateSendRow(a);
   }
 
-  function sendRowEl() { return document.getElementById('send-row'); }
   function setSendState(kind, text, extraHtml) {
-    var row = sendRowEl();
+    var row = document.getElementById('send-row');
     if (!row) return;
     row.className = 'send-row ' + kind;
     var t = document.getElementById('send-text');
@@ -1831,15 +813,13 @@ window.HEALTHY_EXAM_DATA = {
 
   function updateSendRow(a) {
     if (a.send === 'sent') {
-      setSendState('ok', 'اترسلت النتيجة لإدارة التعيينات في هيلثي' + (a.mailed ? ' (' + esc(a.mailed) + ')' : '') + '.');
+      setSendState('ok', 'اترسلت النتيجة لإدارة التعيينات في هيلثي.');
     } else if (a.send === 'sending') {
       setSendState('wait', 'بيتم إرسال النتيجة…');
     } else if (a.send === 'failed') {
       setSendState('bad', 'الإرسال ما تمّش. النتيجة محفوظة على الجهاز.', ' <button class="btn" type="button" id="resend" style="margin-inline-start:8px;padding:6px 12px">جرّب تاني</button>');
       var r = document.getElementById('resend');
       if (r) r.addEventListener('click', function () { a.send = 'pending'; renderReport(a.id); });
-    } else if (a.send === 'local') {
-      setSendState('wait', 'الإرسال لسه مش متظبط في النسخة دي — التقرير محفوظ على الجهاز، ولما يتحدد إيميل التعيينات الإرسال هيشتغل لوحده.');
     } else {
       setSendState('wait', 'النتيجة محفوظة، مستنية الإرسال.');
     }
@@ -1849,8 +829,7 @@ window.HEALTHY_EXAM_DATA = {
     return {
       kind: 'healthy-pharmacist-exam',
       attemptId: a.id,
-      testId: a.testId,
-      testTitle: a.testTitle,
+      examId: a.examId,
       candidate: a.candidate,
       startedAt: a.startedAt,
       finishedAt: a.finishedAt,
@@ -1866,9 +845,9 @@ window.HEALTHY_EXAM_DATA = {
     renderWho();
     app.innerHTML = '' +
       '<section class="card">' +
-        '<p class="eyebrow">' + esc(a.testTitle) + '</p>' +
+        '<p class="eyebrow">تقييم الصيادلة</p>' +
         '<h1>بنصحّح إجاباتك…</h1>' +
-        '<p class="lede">' + esc((a.candidate && a.candidate.name) || '') + ' — تم تسليم ' + a.total + ' سؤال. التصحيح بيحصل على سيرفر هيلثي، ثانية واحدة.</p>' +
+        '<p class="lede">' + esc((a.candidate && a.candidate.name) || '') + ' — تم تسليم ' + a.total + ' سؤال. التصحيح بيحصل على السيرفر، ثانية واحدة.</p>' +
         '<div class="send-row" id="send-row"><span class="dot"></span><span id="send-text">جارٍ الإرسال…</span></div>' +
         '<div class="btn-row" style="margin-top:16px"><button class="btn btn-primary" id="retry-grade" type="button" hidden>جرّب تاني</button></div>' +
       '</section>';
@@ -1879,14 +858,6 @@ window.HEALTHY_EXAM_DATA = {
       gradeAttempt(a, function () { renderReport(a.id); }, function () { retry.hidden = false; });
     });
     gradeAttempt(a, function () { renderReport(a.id); }, function () { retry.hidden = false; });
-  }
-
-  function persistAttempt(a) {
-    var list = attempts();
-    for (var i = 0; i < list.length; i++) {
-      if (list[i].id === a.id) { list[i] = a; break; }
-    }
-    saveAttempts(list);
   }
 
   function gradeAttempt(a, onDone, onFail) {
@@ -1919,14 +890,13 @@ window.HEALTHY_EXAM_DATA = {
           a.pass = !!res.pass;
           a.graded = true;
           a.wrong = (res.wrong || []).map(function (w) {
-            var q = null;
-            DATA.tests.forEach(function (t) {
-              t.questions.forEach(function (x) { if (x.n === w.n) q = x; });
-            });
+            var local = (typeof w.ln === 'number') ? w.ln : w.n;
+            var q = questionByN(local);
             var ci = w.chosen ? LET.indexOf(w.chosen) : -1;
             var ri = LET.indexOf(w.correct);
             return {
               n: w.n,
+              ln: local,
               q: q ? q.q : '',
               chosen: w.chosen || null,
               chosenText: (q && ci > -1) ? q.options[ci] : null,
@@ -1959,20 +929,20 @@ window.HEALTHY_EXAM_DATA = {
   /* ---------------- router ---------------- */
   function route() {
     if (timerId) { clearInterval(timerId); timerId = null; }
+    if (!S.ready) { if (S.error) renderError(); else renderLoading(); return; }
+    if (S.closed) return renderClosed();
+
     var h = (location.hash || '').replace(/^#\/?/, '');
     var parts = h.split('/');
-    if (parts[0] === 'test' && parts[1]) {
-      var id = parseInt(parts[1], 10);
-      if (testById(id)) return renderExam(id);
-      return renderHome();
-    }
+    if (parts[0] === 'exam') return renderExam();
     if (parts[0] === 'report' && parts[1]) return renderReport(parts[1]);
     return renderHome();
   }
 
   window.addEventListener('hashchange', route);
   if (!location.hash) location.hash = '#/';
-  route();
+  renderLoading();
+  loadExam(function () { route(); });
 })();
 
 </script>
