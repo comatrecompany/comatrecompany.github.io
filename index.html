@@ -447,6 +447,16 @@ html body header#nav{top:var(--promoH,0px)!important}
  #promoBar .pgroup[aria-hidden="true"]{display:none}
  #promoBar .pmarq{justify-content:center}
 }
+/* ===== سلايدر صور التدريبات (CSS) ===== */
+/* ===== سلايدر صور التدريبات (مكان صف الصور تحت أزرار الهيرو) ===== */
+body.hasTrainSlider .phero .ppl{display:none!important}
+#trainSlider{margin:28px auto 0!important;width:min(1180px,calc(100vw - 40px));position:relative;z-index:2}
+#trainSlider .tsv{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px -34px rgba(0,0,0,.95);background:rgba(0,0,0,.25)}
+#trainSlider .tsv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;opacity:0;transition:opacity .55s ease}
+#trainSlider .tsv img.on{opacity:1}
+@media(max-width:900px){#trainSlider{width:calc(100vw - 20px);margin-top:22px!important}#trainSlider .tsv{aspect-ratio:4/3;border-radius:16px}}
+@media(prefers-reduced-motion:reduce){#trainSlider .tsv img{transition:none}}
+
 /* ===== شريط صور التدريبات (جاهز، بيظهر أول ما الصور تتضاف في promo.js) ===== */
 #trainStrip{overflow:hidden;padding:6px 0 2px}
 #trainStrip .tstrip-row{display:flex;gap:14px;width:max-content;animation:tstripMove 48s linear infinite}
@@ -477,7 +487,12 @@ html body header#nav{top:var(--promoH,0px)!important}
 <h1>شركاؤك للنمو</h1>
 <p>حلول الاستشارات والتدريب والتسويق والتوظيف للشركات والأفراد.</p>
 <div class="pbtns"><button type="button" class="pbtn2" id="heroReq">اطلب خدمتك الآن</button><a href="#services" class="pbtn2" data-go="services">استكشف خدماتنا</a></div>
+
+<!-- ===== سلايدر صور التدريبات: الصور في promo.js → TRAINING_IMAGES ===== -->
+
 </div></section>
+<!-- ===== سلايدر صور التدريبات ===== -->
+<section id="trainSlider" hidden aria-label="صور من تدريبات كوماتري"><div class="tsv"></div></section>
 <!-- ===== شريط صور التدريبات: مخفي لحد ما الصور تتضاف في promo.js → TRAINING_IMAGES ===== -->
 <section id="trainStrip" hidden aria-label="صور من تدريبات كوماتري"></section>
 <h1 class="sr">Comatre للاستشارات والتدريب</h1></div>
@@ -1266,7 +1281,7 @@ a.frow:hover{color:#a6e08f!important}
 @keyframes pplIn{to{opacity:1;transform:none}}
 @media(max-width:560px){.phero .ppl{margin-top:20px}.phero .ppl img{width:46px;height:46px}.phero .ppl button{margin-left:-13px}}
 </style>
-<script>window.COMATRE_NO_PAGE_PHOTO=1;</script>
+<script>window.COMATRE_PAGE_PHOTO_WIDE="media/page-photo.txt?v=1";window.COMATRE_PAGE_PHOTO_MOBILE="media/page-photo-m.txt?v=1";</script>
 <script src="hero.js" defer></script>
 <script src="promo.js" defer></script>
 <script id="peopleherojs">
