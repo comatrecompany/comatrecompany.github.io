@@ -2,6 +2,12 @@
    الاستخدام: <script src="lang.js"></script> في آخر الصفحة. بيضيف زرار جنب اللوجو ويحوّل كل نص معروف في القاموس. */
 (function () {
   var DICT = {
+ /* بوكس المحاضرة التعريفية (صفحة التدريب) */
+ "محاضرة تعريفية مجانية": "Free intro lecture",
+ "شوف كورس تحليل البيانات قبل ما تحجز": "See the Data Analysis course before you book",
+ "محاضرة تعريفية 30 دقيقة بتشرح الكورس بيغطي إيه، ومفتوحة للكل من غير تسجيل دخول.": "A 30-minute intro lecture on what the course covers, open to everyone with no login.",
+ "اتفرج على المحاضرة التعريفية": "Watch the intro lecture",
+ "الأكاديمية": "Academy",
  "فرد": "Individual",
  "ج.م": "EGP",
  "شهر": "month",
