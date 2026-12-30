@@ -1,145 +1,207 @@
 /* ==========================================================================
-   كوماتري — بانر العروض (الصفحة الرئيسية) + شريط صور التدريبات
+   كوماتري — شريط العروض المتحرك (الصفحة الرئيسية) + شريط صور التدريبات
    --------------------------------------------------------------------------
-   عشان تغيّر العرض بعد كده: عدّل OFFERS تحت وبس.
-     enabled      = true / false        (قفل البانر خالص)
+   عشان تغيّر العرض بعد كده: عدّل PROMO تحت وبس.
+     enabled      = true / false        (قفل الشريط خالص)
      startAt      = وقت بداية العرض     (بيتظبط يوم النشر)
-     durationDays = مدة العرض بالأيام    (البانر بيختفي لوحده بعد انتهاء المدة)
-     offers[]     = عرض أو أكتر — لو أكتر من واحد بيتقلبوا لوحدهم كل rotateSeconds
-   عشان تضيف صور التدريبات: حط مسارات الصور في TRAINING_IMAGES (سطر واحد لكل صورة)
+     durationDays = مدة العرض بالأيام    (الشريط بيختفي لوحده بعد انتهاء المدة)
+     speed        = سرعة الحركة بالبكسل في الثانية (مرجع ليدي: 55)
+     href         = لينك الشريط (صفحة الكورس)
+     msg1/msg2    = الرسالتين، وshort للنسخة القصيرة على الموبايل
+   عشان تضيف صور التدريبات: حط مسارات الصور في TRAINING_IMAGES (سطر لكل صورة)
    ========================================================================== */
 (function () {
+  'use strict';
+
   var PROMO = {
     enabled: true,
     startAt: '2026-12-30T17:11:00+02:00',
     durationDays: 7,
-    rotateSeconds: 6,
-    offers: [
-      {
-        href: 'training.html?course=Data%20Analysis%20Course%202026',
-        ar: { tag: 'عرض خاص', title: 'خصم 50% على كورس تحليل البيانات', note: 'لفترة محدودة', cta: 'احجز مكانك الآن' },
-        en: { tag: 'Special offer', title: '50% off the Data Analysis course', note: 'Limited time', cta: 'Book your place' }
-      }
-    ]
+    speed: 55,
+    href: 'training.html?course=Data%20Analysis%20Course%202026',
+    msg1: {
+      ar: 'خصم ٥٠٪ على كورس تحليل البيانات',
+      en: '50% off the Data Analysis course',
+      arShort: 'خصم ٥٠٪ على كورس البيانات',
+      enShort: '50% off the Data course'
+    }
   };
 
   /* صور التدريبات — مثال: 'media/train-1.jpg' */
   var TRAINING_IMAGES = [];
 
-  var LBL = {
-    ar: { ends: 'ينتهي خلال', d: 'يوم', h: 'ساعة', m: 'دقيقة', s: 'ثانية', close: 'إغلاق البانر' },
-    en: { ends: 'Ends in', d: 'DAYS', h: 'HRS', m: 'MIN', s: 'SEC', close: 'Close banner' }
-  };
-
   function isEn() {
     var h = document.documentElement;
     return h.getAttribute('lang') === 'en' || h.classList.contains('en');
   }
-  function txt() { return isEn() ? 'en' : 'ar'; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function toAr(v) {
+    var map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    return String(v).replace(/[0-9]/g, function (d) { return map[+d]; });
+  }
+  function num(v) { return isEn() ? String(v) : toAr(v); }
+  function isShort() {
+    return !!(window.matchMedia && window.matchMedia('(max-width:600px)').matches);
+  }
 
-  var bar, slides, endsAt, timer, rotTimer, idx = 0;
+  var bar, marq, track, count, timer, endsAt, lastDays = -1;
 
   function endTime() {
     var s = new Date(PROMO.startAt).getTime();
     if (isNaN(s)) return NaN;
     return s + PROMO.durationDays * 86400000;
   }
-
-  function kill() {
-    if (timer) clearInterval(timer);
-    if (rotTimer) clearInterval(rotTimer);
-    timer = rotTimer = null;
-    if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+  function daysLeft() {
+    return Math.ceil((endsAt - Date.now()) / 86400000);
+  }
+  function arDays(d) {
+    if (d === 1) return 'يوم';
+    if (d === 2) return 'يومين';
+    if (d >= 3 && d <= 10) return 'أيام';
+    return 'يوم';
+  }
+  function msgs() {
+    var en = isEn(), short = isShort(), d = daysLeft();
+    var m1 = en ? (short ? PROMO.msg1.enShort : PROMO.msg1.en)
+                : (short ? PROMO.msg1.arShort : PROMO.msg1.ar);
+    var m2;
+    if (en) {
+      m2 = d >= 2 ? (short ? 'Ends in ' + d + ' days' : 'Offer ends in ' + d + ' days')
+                  : (d === 1 ? (short ? 'Ends tomorrow' : 'Offer ends tomorrow')
+                             : (short ? 'Ends today' : 'Offer ends today'));
+    } else {
+      m2 = d >= 2 ? (short ? 'ينتهي بعد ' + num(d) + ' ' + arDays(d) : 'العرض ينتهي بعد ' + num(d) + ' ' + arDays(d))
+                  : (d === 1 ? (short ? 'ينتهي غدًا' : 'العرض ينتهي غدًا')
+                             : (short ? 'ينتهي اليوم' : 'العرض ينتهي اليوم'));
+    }
+    return [m1, m2];
   }
 
-  function slideHTML(o) {
-    var L = LBL[txt()], t = o[txt()] || o.ar;
-    return '<div class="pslide">' +
-      '<span class="ptag">' + t.tag + '</span>' +
-      '<span class="ptxt"><b class="ptitle">' + t.title + '</b>' +
-      '<i class="pnote">' + t.note + '</i></span>' +
-      '<i class="pends">' + L.ends + '</i>' +
-      '<span class="pcount" dir="ltr" aria-live="off">' +
-        '<span class="cd"><b data-u="d">00</b><u>' + L.d + '</u></span>' +
-        '<span class="cd"><b data-u="h">00</b><u>' + L.h + '</u></span>' +
-        '<span class="cd"><b data-u="m">00</b><u>' + L.m + '</u></span>' +
-        '<span class="cd"><b data-u="s">00</b><u>' + L.s + '</u></span>' +
-      '</span>' +
-      '<a class="pcta" href="' + o.href + '">' + t.cta + ' <span aria-hidden="true">←</span></a>' +
-      '</div>';
+  function cells() {
+    var L = isEn() ? { d: 'd', h: 'h', m: 'm', s: 's' } : { d: 'ي', h: 'س', m: 'د', s: 'ث' };
+    return '<b data-u="d">00</b><u>' + L.d + '</u>' +
+           '<b data-u="h">00</b><u>' + L.h + '</u>' +
+           '<b data-u="m">00</b><u>' + L.m + '</u>' +
+           '<b data-u="s">00</b><u>' + L.s + '</u>';
   }
 
-  function render() {
-    var html = '';
-    for (var i = 0; i < PROMO.offers.length; i++) html += slideHTML(PROMO.offers[i]);
-    slides.innerHTML = html;
-    var dots = bar.querySelector('.pdots');
-    if (PROMO.offers.length > 1) {
-      var d = '';
-      for (var j = 0; j < PROMO.offers.length; j++) d += '<i' + (j === idx ? ' class="on"' : '') + '></i>';
-      dots.innerHTML = d;
-      dots.hidden = false;
-    } else { dots.innerHTML = ''; dots.hidden = true; }
-    bar.querySelector('.pclose').setAttribute('aria-label', LBL[txt()].close);
-    show(idx);
-  }
-
-  function show(n) {
-    idx = n % PROMO.offers.length;
-    var all = slides.querySelectorAll('.pslide');
-    for (var i = 0; i < all.length; i++) all[i].classList.toggle('on', i === idx);
-    var dots = bar.querySelectorAll('.pdots i');
-    for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('on', k === idx);
-    tick();
-  }
-
-  function tick() {
-    if (!endsAt) return;
+  function tickCount() {
+    if (!endsAt || !count) return;
     var left = endsAt - Date.now();
-    if (left <= 0) { kill(); return; }
-    var cur = slides.querySelector('.pslide.on');
-    if (!cur) return;
+    if (left < 0) left = 0;
     var s = Math.floor(left / 1000);
     var d = Math.floor(s / 86400); s -= d * 86400;
     var h = Math.floor(s / 3600); s -= h * 3600;
     var m = Math.floor(s / 60); s -= m * 60;
     var map = { d: d, h: h, m: m, s: s };
-    var cells = cur.querySelectorAll('.cd b');
-    for (var i = 0; i < cells.length; i++) {
-      var u = cells[i].getAttribute('data-u');
-      cells[i].textContent = pad(map[u]);
+    var bs = count.querySelectorAll('b');
+    for (var i = 0; i < bs.length; i++) {
+      var u = bs[i].getAttribute('data-u');
+      if (map[u] != null) { var v = pad(map[u]); bs[i].textContent = isEn() ? v : toAr(v); }
     }
+  }
+
+  function render() {
+    if (!bar || !track) return;
+    var m = msgs();
+    var sep = '<span class="psep" aria-hidden="true">✦</span>';
+    var pair = '<span class="pmsg">' + esc(m[0]) + '</span>' + sep +
+               '<span class="pmsg">' + esc(m[1]) + '</span>' + sep;
+
+    /* نقيس عرض الزوج مرة واحدة عشان نعرف نكرره كفاية لتغطية الشريط */
+    var probe = document.createElement('div');
+    probe.className = 'pgroup';
+    probe.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:0;pointer-events:none';
+    probe.innerHTML = pair;
+    marq.appendChild(probe);
+    var pairW = probe.offsetWidth || 220;
+    marq.removeChild(probe);
+
+    var barW = marq.clientWidth || 800;
+    var n = Math.max(2, Math.min(12, Math.ceil((barW * 1.25) / Math.max(pairW, 1))));
+    var one = '';
+    for (var i = 0; i < n; i++) one += pair;
+
+    track.innerHTML = '<div class="pgroup">' + one + '</div>' +
+                      '<div class="pgroup" aria-hidden="true">' + one + '</div>';
+
+    var g = track.firstChild.offsetWidth || pairW * n;
+    var dur = Math.max(8, g / (PROMO.speed || 55));
+    track.style.setProperty('--dur', dur.toFixed(2) + 's');
+
+    if (count) count.innerHTML = cells();
+    lastDays = daysLeft();
+    tickCount();
+  }
+
+  function setOffset() {
+    try {
+      document.documentElement.style.setProperty('--promoH', (bar && !bar.hidden ? bar.offsetHeight : 0) + 'px');
+    } catch (e) {}
+  }
+
+  function kill() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+    try { document.documentElement.style.setProperty('--promoH', '0px'); } catch (e) {}
   }
 
   function init() {
     bar = document.getElementById('promoBar');
     if (!bar) return;
-    if (!PROMO.enabled || !PROMO.offers || !PROMO.offers.length) { kill(); return; }
+    if (!PROMO.enabled) { kill(); return; }
     endsAt = endTime();
-    if (!endsAt || Date.now() >= endsAt) { kill(); return; }
+    if (!endsAt || isNaN(endsAt) || Date.now() >= endsAt) { kill(); return; }
     try { if (sessionStorage.getItem('comatrePromoOff') === '1') { kill(); return; } } catch (e) {}
 
-    slides = bar.querySelector('.pslides');
+    marq = bar.querySelector('.pmarq');
+    track = bar.querySelector('.ptrack');
+    count = bar.querySelector('.pcount');
+
+    var cover = bar.querySelector('.pcover');
+    if (cover && PROMO.href) cover.setAttribute('href', PROMO.href);
+
     render();
     bar.hidden = false;
-    bar.classList.add('on');
+    setOffset();
 
-    timer = setInterval(tick, 1000);
-    if (PROMO.offers.length > 1) {
-      rotTimer = setInterval(function () { show(idx + 1); }, Math.max(3, PROMO.rotateSeconds) * 1000);
-    }
+    timer = setInterval(function () {
+      if (Date.now() >= endsAt) { kill(); return; }
+      tickCount();
+      if (daysLeft() !== lastDays) render();  /* النص بيتحدّث كل ما يوم يعدّي */
+    }, 1000);
 
-    bar.querySelector('.pclose').addEventListener('click', function () {
-      try { sessionStorage.setItem('comatrePromoOff', '1'); } catch (e) {}
+    bar.querySelector('.pclose').addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      try { sessionStorage.setItem('comatrePromoOff', '1'); } catch (err) {}
       kill();
     });
 
-    /* لو الزائر بدّل اللغة، نعيد رسم نصوص البانر بالإنجليزي/العربي */
+    /* لو الزائر بدّل اللغة، نعيد بناء الرسائل باللغة التانية */
     if (window.MutationObserver) {
       new MutationObserver(function () { if (bar && bar.parentNode) render(); })
         .observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class'] });
     }
+
+    /* الخط بيغيّر عرض النص، فبنعيد القياس بعد ما يحمّل */
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { if (bar && bar.parentNode) render(); });
+    }
+    window.addEventListener('load', function () { if (bar && bar.parentNode) render(); });
+
+    var rt = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        if (!bar || !bar.parentNode) return;
+        setOffset();
+        render();
+      }, 200);
+    });
   }
 
   /* شريط صور التدريبات: مخفي لحد ما الصور تتضاف في TRAINING_IMAGES */
@@ -150,7 +212,6 @@
     for (var i = 0; i < TRAINING_IMAGES.length; i++) {
       row += '<img src="' + TRAINING_IMAGES[i] + '" alt="من تدريبات كوماتري" loading="lazy">';
     }
-    /* الصف بيتكرر مرتين عشان الحركة تبقى متصلة */
     host.innerHTML = '<div class="tstrip-row">' + row + row + '</div>';
     host.hidden = false;
   }
