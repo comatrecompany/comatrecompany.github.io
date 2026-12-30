@@ -299,7 +299,6 @@ footer .wrap { padding: 16px 18px 26px; display: flex; justify-content: space-be
 <footer>
   <div class="wrap">
     <span>Healthy Pharmacies — تقييم الصيادلة</span>
-    <span>النتيجة تُرسل لإدارة التعيينات</span>
   </div>
 </footer>
 
@@ -476,9 +475,8 @@ window.HP_CONFIG = {
     renderWho();
     app.innerHTML = '' +
       '<section class="card">' +
-        '<p class="eyebrow">اختبار قبول — صيدلي</p>' +
-        '<h1>التقييم مش مفتوح دلوقتي</h1>' +
-        '<p class="lede">لو وصلك لينك التقييم، استنى شوية وجرّب تحدّث الصفحة، أو كلّم مسؤول التعيينات.</p>' +
+        '<h1>التقييم مش متاح دلوقتي</h1>' +
+        '<p class="lede">جرّب تاني بعد شوية.</p>' +
         '<div class="btn-row" style="margin-top:16px"><button class="btn btn-primary" id="refresh" type="button">حدّث الصفحة</button></div>' +
       '</section>';
     var b = document.getElementById('refresh');
@@ -505,20 +503,12 @@ window.HP_CONFIG = {
 
     app.innerHTML = '' +
       '<section class="card">' +
-        '<p class="eyebrow">اختبار قبول — صيدلي</p>' +
         '<h1>تقييم الصيادلة</h1>' +
-        '<p class="lede">' + n + ' سؤال اختيار من متعدد. كل سؤال له إجابة واحدة صحيحة، والمقصود مطابقة البدائل بالمادة الفعالة والتركيز وشكل الجرعة.</p>' +
-        '<ul class="facts">' +
-          '<li>' + n + ' سؤال</li>' +
-          '<li>التصحيح تلقائي</li>' +
-          '<li>النتيجة تروح لإدارة التعيينات</li>' +
-        '</ul>' +
         '<div class="btn-row" style="margin-top:18px"><button class="btn btn-primary btn-xl" id="cta-start" type="button">ابدأ التقييم</button></div>' +
-        '<p class="small muted" style="margin-top:8px">اكتب اسمك ورقمك ودوس ابدأ — التقييم بيفتح على طول.</p>' +
       '</section>' +
 
       '<section class="card">' +
-        '<h2>بياناتك قبل ما تبدأ</h2>' +
+        '<h2>بياناتك</h2>' +
         '<div class="grid">' +
           '<div class="field full" id="f-name">' +
             '<label for="i-name">الاسم بالكامل</label>' +
@@ -535,7 +525,7 @@ window.HP_CONFIG = {
             '<input id="i-branch" type="text" placeholder="مثال: المعادي — القاهرة" value="' + esc(c.branch || '') + '">' +
           '</div>' +
         '</div>' +
-        '<p class="small muted" style="margin-top:12px">الاسم والموبايل مطلوبين. التقييم بيطلع باسمك، والنتيجة بتوصل لإدارة التعيينات.</p>' +
+        '<p class="small muted" style="margin-top:12px">الاسم والموبايل مطلوبين.</p>' +
       '</section>' +
 
       '<p class="small muted" style="margin-top:18px;text-align:center">النجاح من ' + (S.exam.passMark || CFG.passMark || 60) + '٪.</p>';
@@ -628,7 +618,7 @@ window.HP_CONFIG = {
       '</div>' +
       '<ol class="paper">' + qs + '</ol>' +
       '<div class="submitbar">' +
-        '<p class="hint">راجع إجاباتك قبل التسليم. التصحيح بيتم بعد التسليم على طول.</p>' +
+        '<p class="hint">راجع إجاباتك قبل التسليم.</p>' +
         '<button class="btn btn-primary" type="button" id="submit-exam">تسليم التقييم</button>' +
       '</div>' +
       '<div class="modal" id="confirm-modal" hidden>' +
@@ -813,15 +803,15 @@ window.HP_CONFIG = {
 
   function updateSendRow(a) {
     if (a.send === 'sent') {
-      setSendState('ok', 'اترسلت النتيجة لإدارة التعيينات في هيلثي.');
+      setSendState('ok', 'تم إرسال النتيجة.');
     } else if (a.send === 'sending') {
-      setSendState('wait', 'بيتم إرسال النتيجة…');
+      setSendState('wait', 'لحظة…');
     } else if (a.send === 'failed') {
-      setSendState('bad', 'الإرسال ما تمّش. النتيجة محفوظة على الجهاز.', ' <button class="btn" type="button" id="resend" style="margin-inline-start:8px;padding:6px 12px">جرّب تاني</button>');
+      setSendState('bad', 'النتيجة محفوظة على الجهاز.', ' <button class="btn" type="button" id="resend" style="margin-inline-start:8px;padding:6px 12px">جرّب تاني</button>');
       var r = document.getElementById('resend');
       if (r) r.addEventListener('click', function () { a.send = 'pending'; renderReport(a.id); });
     } else {
-      setSendState('wait', 'النتيجة محفوظة، مستنية الإرسال.');
+      setSendState('wait', 'النتيجة محفوظة.');
     }
   }
 
@@ -845,16 +835,15 @@ window.HP_CONFIG = {
     renderWho();
     app.innerHTML = '' +
       '<section class="card">' +
-        '<p class="eyebrow">تقييم الصيادلة</p>' +
-        '<h1>بنصحّح إجاباتك…</h1>' +
-        '<p class="lede">' + esc((a.candidate && a.candidate.name) || '') + ' — تم تسليم ' + a.total + ' سؤال. التصحيح بيحصل على السيرفر، ثانية واحدة.</p>' +
-        '<div class="send-row" id="send-row"><span class="dot"></span><span id="send-text">جارٍ الإرسال…</span></div>' +
+        '<h1>لحظة…</h1>' +
+        '<p class="lede">' + esc((a.candidate && a.candidate.name) || '') + '</p>' +
+        '<div class="send-row" id="send-row"><span class="dot"></span><span id="send-text">لحظة…</span></div>' +
         '<div class="btn-row" style="margin-top:16px"><button class="btn btn-primary" id="retry-grade" type="button" hidden>جرّب تاني</button></div>' +
       '</section>';
     var retry = document.getElementById('retry-grade');
     if (retry) retry.addEventListener('click', function () {
       retry.hidden = true;
-      setSendState('wait', 'بيتم إرسال الإجابات…');
+      setSendState('wait', 'لحظة…');
       gradeAttempt(a, function () { renderReport(a.id); }, function () { retry.hidden = false; });
     });
     gradeAttempt(a, function () { renderReport(a.id); }, function () { retry.hidden = false; });
@@ -863,7 +852,7 @@ window.HP_CONFIG = {
   function gradeAttempt(a, onDone, onFail) {
     var endpoint = (CFG.endpoint || '').trim();
     if (!endpoint) {
-      setSendState('bad', 'التصحيح مش متظبط في النسخة دي — كلّم إدارة التعيينات.');
+      setSendState('bad', 'مش قادرين نسجّل النتيجة دلوقتي.');
       if (onFail) onFail();
       return;
     }
@@ -871,7 +860,7 @@ window.HP_CONFIG = {
     var to = setTimeout(function () {
       if (finished) return;
       finished = true;
-      setSendState('bad', 'الاتصال بالسيرفر خد وقت أطول من المتوقع. جرّب تاني.');
+      setSendState('bad', 'الاتصال خد وقت أطول من المتوقع. جرّب تاني.');
       if (onFail) onFail();
     }, 25000);
 
@@ -910,18 +899,17 @@ window.HP_CONFIG = {
           persistAttempt(a);
           if (onDone) onDone();
         } else {
-          var msg = (res && res.error) ? ('السيرفر رفض الطلب: ' + res.error) : 'السيرفر مرجّعش نتيجة.';
-          setSendState('bad', msg + ' جرّب تاني.');
+          setSendState('bad', 'مش قادرين نسجّل النتيجة دلوقتي. جرّب تاني.');
           if (onFail) onFail();
         }
       }).catch(function () {
         if (finished) return;
         finished = true; clearTimeout(to);
-        setSendState('bad', 'الإرسال فشل — اتأكد من الإنترنت وجرّب تاني.');
+        setSendState('bad', 'اتأكد من الإنترنت وجرّب تاني.');
         if (onFail) onFail();
       });
     } catch (e) {
-      setSendState('bad', 'الإرسال فشل. جرّب تاني.');
+      setSendState('bad', 'جرّب تاني.');
       if (onFail) onFail();
     }
   }
