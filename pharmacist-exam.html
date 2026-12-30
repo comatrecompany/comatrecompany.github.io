@@ -505,6 +505,7 @@ window.HP_CONFIG = {
       '<section class="card">' +
         '<h1>تقييم الصيادلة</h1>' +
         '<div class="btn-row" style="margin-top:18px"><button class="btn btn-primary btn-xl" id="cta-start" type="button">ابدأ التقييم</button></div>' +
+        '<p class="small muted" style="margin-top:8px;text-align:center">مدة التقييم ' + ((S.exam && S.exam.minutes) || CFG.minutes || 10) + ' دقايق.</p>' +
       '</section>' +
 
       '<section class="card">' +
@@ -654,14 +655,26 @@ window.HP_CONFIG = {
       });
     });
 
+    var totalSec = Math.max(60, Math.round(((S.exam && S.exam.minutes) || CFG.minutes || 10) * 60));
     var startedAt = p.startedAt;
+    var autoDone = false;
+    var remaining = function () { return totalSec - Math.floor((Date.now() - startedAt) / 1000); };
     var tick = function () {
       var el = document.getElementById('timer');
-      if (!el) { clearInterval(timerId); return; }
-      el.textContent = fmtClock((Date.now() - startedAt) / 1000);
+      if (!el) { clearInterval(timerId); timerId = null; return; }
+      var left = remaining();
+      if (left <= 0) {
+        el.textContent = '00:00';
+        el.style.color = '#b42318';
+        clearInterval(timerId); timerId = null;
+        if (!autoDone) { autoDone = true; submitTest(p); }
+        return;
+      }
+      el.textContent = fmtClock(left);
+      if (left <= 60) el.style.color = '#b42318';
     };
     tick();
-    timerId = setInterval(tick, 1000);
+    if (!autoDone) timerId = setInterval(tick, 1000);
 
     var modal = document.getElementById('confirm-modal');
     document.getElementById('submit-exam').addEventListener('click', function () {
