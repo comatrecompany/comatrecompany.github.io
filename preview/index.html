@@ -1281,7 +1281,7 @@ a.frow:hover{color:#a6e08f!important}
 @keyframes pplIn{to{opacity:1;transform:none}}
 @media(max-width:560px){.phero .ppl{margin-top:20px}.phero .ppl img{width:46px;height:46px}.phero .ppl button{margin-left:-13px}}
 </style>
-<script>window.COMATRE_NO_PAGE_PHOTO=1;</script>
+<script>window.COMATRE_PAGE_PHOTO_WIDE="media/page-photo.txt?v=1";window.COMATRE_PAGE_PHOTO_MOBILE="media/page-photo-m.txt?v=1";</script>
 <script>
 /* Page-wide fixed background photo (Pexels 9034242, RDNE Stock project).
    The image is shipped as base64 text parts so the page needs no binary upload.
@@ -1296,9 +1296,9 @@ a.frow:hover{color:#a6e08f!important}
     document.head.appendChild(off);
     return;
   }
-  var WIDE="media/hero-photo.txt?v=1", MOBILE="media/hero-photo-m.txt?v=1";
-  var DESK="linear-gradient(180deg,rgba(246,248,245,.60) 0%,rgba(246,248,245,.70) 45%,rgba(246,248,245,.78) 100%)";
-  var MOBG="linear-gradient(180deg,rgba(246,248,245,.52) 0%,rgba(246,248,245,.66) 50%,rgba(246,248,245,.80) 100%)";
+  var WIDE=window.COMATRE_PAGE_PHOTO_WIDE||"media/hero-photo.txt?v=1", MOBILE=window.COMATRE_PAGE_PHOTO_MOBILE||"media/hero-photo-m.txt?v=1";
+  var DESK="linear-gradient(180deg,rgba(246,248,245,.52) 0%,rgba(246,248,245,.64) 45%,rgba(246,248,245,.74) 100%)";
+  var MOBG="linear-gradient(180deg,rgba(246,248,245,.46) 0%,rgba(246,248,245,.60) 50%,rgba(246,248,245,.76) 100%)";
   function toUrl(u){
     return fetch(u,{cache:"force-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
       .then(function(t){ return 'url("data:image/jpeg;base64,'+t.replace(/\s+/g,"")+'")'; });
