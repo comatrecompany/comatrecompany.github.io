@@ -28,7 +28,32 @@
   };
 
   /* صور التدريبات — مثال: 'media/train-1.jpg' */
-  var TRAINING_IMAGES = [];
+  var TRAINING_IMAGES = [
+    'media/train/train-01.jpg',
+    'media/train/train-02.jpg',
+    'media/train/train-03.jpg',
+    'media/train/train-04.jpg',
+    'media/train/train-05.jpg',
+    'media/train/train-06.jpg',
+    'media/train/train-07.jpg',
+    'media/train/train-08.jpg',
+    'media/train/train-09.jpg',
+    'media/train/train-10.jpg',
+    'media/train/train-11.jpg',
+    'media/train/train-12.jpg',
+    'media/train/train-13.jpg',
+    'media/train/train-14.jpg',
+    'media/train/train-15.jpg',
+    'media/train/train-16.jpg',
+    'media/train/train-17.jpg',
+    'media/train/train-18.jpg',
+    'media/train/train-19.jpg',
+    'media/train/train-20.jpg',
+    'media/train/train-21.jpg',
+    'media/train/train-22.jpg',
+    'media/train/train-23.jpg',
+    'media/train/train-24.jpg'
+  ];
 
   function isEn() {
     var h = document.documentElement;
@@ -204,16 +229,38 @@
     });
   }
 
-  /* شريط صور التدريبات: مخفي لحد ما الصور تتضاف في TRAINING_IMAGES */
+  /* سلايدر صور التدريبات: بيتغيّر لوحده كل 3 ثواني */
+  var SLIDE_MS = 3000;
   function strip() {
-    var host = document.getElementById('trainStrip');
+    var host = document.getElementById('trainSlider');
     if (!host || !TRAINING_IMAGES.length) return;
-    var row = '';
+    var box = host.querySelector('.tsv');
+    var html = '';
     for (var i = 0; i < TRAINING_IMAGES.length; i++) {
-      row += '<img src="' + TRAINING_IMAGES[i] + '" alt="من تدريبات كوماتري" loading="lazy">';
+      html += '<img src="' + TRAINING_IMAGES[i] + '" alt="من تدريبات كوماتري"' +
+              (i === 0 ? ' class="on"' : '') + (i === 0 ? '' : ' loading="lazy"') + '>';
     }
-    host.innerHTML = '<div class="tstrip-row">' + row + row + '</div>';
+    box.innerHTML = html;
     host.hidden = false;
+    document.body.classList.add('hasTrainSlider');
+
+    var imgs = box.querySelectorAll('img');
+    var idx = 0, t = null, paused = false;
+
+    function show(n) {
+      n = (n + imgs.length) % imgs.length;
+      if (n === idx && imgs[n].classList.contains('on')) return;
+      for (var k = 0; k < imgs.length; k++) imgs[k].classList.toggle('on', k === n);
+      idx = n;
+    }
+    function start() {
+      if (t) clearInterval(t);
+      t = setInterval(function () { if (!paused) show(idx + 1); }, SLIDE_MS);
+    }
+    box.addEventListener('mouseenter', function () { paused = true; });
+    box.addEventListener('mouseleave', function () { paused = false; });
+    document.addEventListener('visibilitychange', function () { paused = document.hidden; });
+    start();
   }
 
   function boot() { init(); strip(); }
