@@ -268,24 +268,34 @@ footer .wrap { padding: 16px 18px 26px; display: flex; justify-content: space-be
 /* CTA كبير — موبايل أولاً */
 .btn-xl{width:100%;font-size:19px;padding:16px 22px;border-radius:14px;font-weight:800}
 @media (max-width:520px){.btn-xl{font-size:18px;padding:17px 18px}}
-
-
 .send-row{overflow-wrap:anywhere}
 .meta dd{overflow-wrap:anywhere}
+label .req-tag { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+select { font: inherit; color: var(--ink); background: #fbfdfc; border: 1px solid var(--line-2); border-radius: 12px; padding: 11px 14px; width: 100%; transition: border-color .15s, box-shadow .15s; }
+select:focus-visible { outline: 3px solid rgba(12, 107, 79, .25); outline-offset: 2px; }
+.hgroup { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.clogo { display: inline-flex; align-items: center; line-height: 0; flex: none; text-decoration: none; }
+.clogo img { height: 40px; width: auto; display: block; }
+@media (max-width: 560px) { .clogo img { height: 32px; } .hgroup { gap: 10px; } }
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">HP</span>
-      <span class="brand-name">
-        <b>HEALTHY PHARMACIES</b>
-        <span>تقييم الصيادلة</span>
-      </span>
+    <div class="hgroup">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">HP</span>
+        <span class="brand-name">
+          <b>HEALTHY PHARMACIES</b>
+          <span>تقييم الصيادلة</span>
+        </span>
+      </div>
+      <div class="who" id="who"></div>
     </div>
-    <div class="who" id="who"></div>
+    <a class="clogo" href="/index.html" aria-label="Comatré — الصفحة الرئيسية">
+      <img src="/media/logo.png" alt="Comatré">
+    </a>
   </div>
 </header>
 
@@ -317,6 +327,7 @@ window.HP_CONFIG = {
 
   var CFG = window.HP_CONFIG || {};
   var LET = ['A', 'B', 'C', 'D'];
+  var GOVERNORATES = ['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
   var app = document.getElementById('app');
   var whoBox = document.getElementById('who');
   var memStore = {};
@@ -495,6 +506,14 @@ window.HP_CONFIG = {
     }
   }
 
+  function govOptions(selected) {
+    var out = '<option value="">اختار المحافظة</option>';
+    GOVERNORATES.forEach(function (g) {
+      out += '<option value="' + g + '"' + (g === selected ? ' selected' : '') + '>' + g + '</option>';
+    });
+    return out;
+  }
+
   function renderHome() {
     renderWho();
     if (pollId) { clearInterval(pollId); pollId = null; }
@@ -512,21 +531,20 @@ window.HP_CONFIG = {
         '<h2>بياناتك</h2>' +
         '<div class="grid">' +
           '<div class="field full" id="f-name">' +
-            '<label for="i-name">الاسم بالكامل</label>' +
+            '<label for="i-name">الاسم بالكامل <span class="req-tag">(مطلوب)</span></label>' +
             '<input id="i-name" type="text" autocomplete="name" placeholder="مثال: أحمد محمد علي" value="' + esc(c.name || '') + '">' +
             '<span class="err" id="e-name"></span>' +
           '</div>' +
           '<div class="field" id="f-phone">' +
-            '<label for="i-phone">رقم الموبايل</label>' +
+            '<label for="i-phone">رقم الموبايل <span class="req-tag">(مطلوب)</span></label>' +
             '<input id="i-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" value="' + esc(c.phone || '') + '">' +
             '<span class="err" id="e-phone"></span>' +
           '</div>' +
           '<div class="field full">' +
-            '<label for="i-branch">الفرع أو المدينة <span class="opt-tag">(اختياري)</span></label>' +
-            '<input id="i-branch" type="text" placeholder="مثال: المعادي — القاهرة" value="' + esc(c.branch || '') + '">' +
+            '<label for="i-branch">المحافظة أو المدينة <span class="opt-tag">(اختياري)</span></label>' +
+            '<select id="i-branch">' + govOptions(GOVERNORATES.indexOf(c.branch) >= 0 ? c.branch : '') + '</select>' +
           '</div>' +
         '</div>' +
-        '<p class="small muted" style="margin-top:12px">الاسم والموبايل مطلوبين.</p>' +
       '</section>' +
 
       '<p class="small muted" style="margin-top:18px;text-align:center">النجاح من ' + (S.exam.passMark || CFG.passMark || 60) + '٪.</p>';
@@ -539,16 +557,20 @@ window.HP_CONFIG = {
     });
     ['i-name', 'i-phone', 'i-branch'].forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) el.addEventListener('input', function () {
+      if (el) ['input', 'change'].forEach(function (evt) { el.addEventListener(evt, function () {
         var f = el.closest('.field');
-        if (f) f.classList.remove('bad');
+        if (f) {
+          f.classList.remove('bad');
+          var e = f.querySelector('.err');
+          if (e) e.textContent = '';
+        }
         sset('hx.candidate', {
           name: (document.getElementById('i-name') || {}).value || '',
           phone: (document.getElementById('i-phone') || {}).value || '',
           email: '',
           branch: (document.getElementById('i-branch') || {}).value || ''
         });
-      });
+      }); });
     });
   }
 
