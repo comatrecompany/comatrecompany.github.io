@@ -450,14 +450,11 @@ html body header#nav{top:var(--promoH,0px)!important}
 /* ===== سلايدر صور التدريبات (CSS) ===== */
 /* ===== سلايدر صور التدريبات (مكان صف الصور تحت أزرار الهيرو) ===== */
 body.hasTrainSlider .phero .ppl{display:none!important}
-#trainSlider{margin:26px auto 0;width:min(520px,100%);position:relative}
-#trainSlider .tsv{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 26px 54px -30px rgba(0,0,0,.95);background:rgba(0,0,0,.25)}
-#trainSlider .tsv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease}
+#trainSlider{margin:28px auto 0!important;width:min(1180px,calc(100vw - 40px));position:relative;z-index:2}
+#trainSlider .tsv{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px -34px rgba(0,0,0,.95);background:rgba(0,0,0,.25)}
+#trainSlider .tsv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;opacity:0;transition:opacity .55s ease}
 #trainSlider .tsv img.on{opacity:1}
-#trainSlider .tdots{display:flex;gap:6px;justify-content:center;margin-top:12px}
-#trainSlider .tdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:width .3s,background .3s}
-#trainSlider .tdots i.on{background:#fff;width:16px;border-radius:3px}
-@media(max-width:560px){#trainSlider{width:100%;margin-top:20px}#trainSlider .tsv{border-radius:14px}}
+@media(max-width:900px){#trainSlider{width:calc(100vw - 20px);margin-top:22px!important}#trainSlider .tsv{aspect-ratio:4/3;border-radius:16px}}
 @media(prefers-reduced-motion:reduce){#trainSlider .tsv img{transition:none}}
 
 /* ===== شريط صور التدريبات (جاهز، بيظهر أول ما الصور تتضاف في promo.js) ===== */
@@ -490,9 +487,12 @@ body.hasTrainSlider .phero .ppl{display:none!important}
 <h1>شركاؤك للنمو</h1>
 <p>حلول الاستشارات والتدريب والتسويق والتوظيف للشركات والأفراد.</p>
 <div class="pbtns"><button type="button" class="pbtn2" id="heroReq">اطلب خدمتك الآن</button><a href="#services" class="pbtn2" data-go="services">استكشف خدماتنا</a></div>
+
 <!-- ===== سلايدر صور التدريبات: الصور في promo.js → TRAINING_IMAGES ===== -->
-<section id="trainSlider" hidden aria-label="صور من تدريبات كوماتري"><div class="tsv"></div><div class="tdots" aria-hidden="true"></div></section>
+
 </div></section>
+<!-- ===== سلايدر صور التدريبات ===== -->
+<section id="trainSlider" hidden aria-label="صور من تدريبات كوماتري"><div class="tsv"></div></section>
 <!-- ===== شريط صور التدريبات: مخفي لحد ما الصور تتضاف في promo.js → TRAINING_IMAGES ===== -->
 <section id="trainStrip" hidden aria-label="صور من تدريبات كوماتري"></section>
 <h1 class="sr">Comatre للاستشارات والتدريب</h1></div>
@@ -1602,26 +1602,23 @@ a.frow:hover{color:#a6e08f!important}
   function strip() {
     var host = document.getElementById('trainSlider');
     if (!host || !TRAINING_IMAGES.length) return;
-    var box = host.querySelector('.tsv'), dots = host.querySelector('.tdots');
-    var html = '', dh = '';
+    var box = host.querySelector('.tsv');
+    var html = '';
     for (var i = 0; i < TRAINING_IMAGES.length; i++) {
       html += '<img src="' + TRAINING_IMAGES[i] + '" alt="من تدريبات كوماتري"' +
               (i === 0 ? ' class="on"' : '') + (i === 0 ? '' : ' loading="lazy"') + '>';
-      dh += '<i' + (i === 0 ? ' class="on"' : '') + '></i>';
     }
     box.innerHTML = html;
-    dots.innerHTML = dh;
     host.hidden = false;
     document.body.classList.add('hasTrainSlider');
 
-    var imgs = box.querySelectorAll('img'), ds = dots.querySelectorAll('i');
+    var imgs = box.querySelectorAll('img');
     var idx = 0, t = null, paused = false;
 
     function show(n) {
       n = (n + imgs.length) % imgs.length;
       if (n === idx && imgs[n].classList.contains('on')) return;
       for (var k = 0; k < imgs.length; k++) imgs[k].classList.toggle('on', k === n);
-      for (var k2 = 0; k2 < ds.length; k2++) ds[k2].classList.toggle('on', k2 === n);
       idx = n;
     }
     function start() {
