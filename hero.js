@@ -11,9 +11,9 @@
     document.head.appendChild(off);
     return;
   }
-  var WIDE="media/hero-photo.txt?v=1", MOBILE="media/hero-photo-m.txt?v=1";
-  var DESK="linear-gradient(180deg,rgba(246,248,245,.60) 0%,rgba(246,248,245,.70) 45%,rgba(246,248,245,.78) 100%)";
-  var MOBG="linear-gradient(180deg,rgba(246,248,245,.52) 0%,rgba(246,248,245,.66) 50%,rgba(246,248,245,.80) 100%)";
+  var WIDE=window.COMATRE_PAGE_PHOTO_WIDE||"media/hero-photo.txt?v=1", MOBILE=window.COMATRE_PAGE_PHOTO_MOBILE||"media/hero-photo-m.txt?v=1";
+  var DESK="linear-gradient(180deg,rgba(246,248,245,.48) 0%,rgba(246,248,245,.56) 45%,rgba(246,248,245,.66) 100%)";
+  var MOBG="linear-gradient(180deg,rgba(246,248,245,.50) 0%,rgba(246,248,245,.60) 50%,rgba(246,248,245,.70) 100%)";
   function toUrl(u){
     return fetch(u,{cache:"force-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
       .then(function(t){ return 'url("data:image/jpeg;base64,'+t.replace(/\s+/g,"")+'")'; });
@@ -31,7 +31,7 @@
       +'.phero .art{display:none!important}'
       +'@media(max-width:560px){body{background-attachment:scroll,scroll!important;'
       +'background-position:center top,center top!important;'
-      +'background-image:'+MOBG+','+u[1]+'!important;background-size:cover,cover!important}}';
+      +'background-image:'+MOBG+','+u[1]+'!important;background-size:cover,100% auto!important;background-repeat:no-repeat,repeat-y!important}}';
     document.head.appendChild(st);
   }).catch(function(){ /* keep the plain background if the photo cannot load */ });
 })();
