@@ -96,7 +96,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 0}
   <!-- دخول -->
   <section class="card" id="login-card">
     <h1>الدخول</h1>
-    <p class="small muted">اكتب كود الدخول. الكود واحد ليكي وللدكتور محمود، وتقدري تغيّريه من هنا.</p>
     <div style="margin-top:12px">
       <label for="code">كود الدخول</label>
       <input id="code" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••">
@@ -129,6 +128,28 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 0}
     </section>
 
     <section class="card">
+      <h2>مدة كل اختبار</h2>
+      <p class="small muted">العدّاد بيبدأ من أول ما الصيدلي يدوس «ابدأ التقييم»، ولما الوقت يخلص بيتسلّم لوحده بالإجابات اللي موجودة.</p>
+      <div id="durs" style="margin-top:10px"></div>
+      <div style="margin-top:12px">
+        <button class="btn btn-block" id="dur-btn" type="button">حفظ المدد</button>
+      </div>
+      <div id="dur-msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>نسبة النجاح</h2>
+      <p class="small muted">النسبة اللي فوقها المتقدم بيتحسب ناجح.</p>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+        <input id="pass-input" type="number" inputmode="numeric" min="1" max="100" value="60" style="width:110px;text-align:center;padding:12px">
+        <span class="small muted">٪</span>
+        <div style="flex:1"></div>
+        <button class="btn" id="pass-btn" type="button" style="padding:12px 18px">حفظ</button>
+      </div>
+      <div id="pass-msg"></div>
+    </section>
+
+    <section class="card">
       <details id="code-details">
         <summary>تغيير كود الدخول</summary>
         <div style="margin-top:12px">
@@ -155,7 +176,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 0}
 
   </div>
 
-  <footer>الصفحة دي مش متلينكة من أي مكان ومش بتظهر في جوجل.</footer>
 </main>
 
 <script>
@@ -168,6 +188,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 0}
 
   var el = function (id) { return document.getElementById(id); };
   var code = '';
+  var DUR = { 1: 10, 2: 10, 3: 10, 4: 10 };
+  var PASS = 60;
 
   function api(params, cb) {
     var qs = [];
@@ -198,6 +220,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 0}
     if (e === 'network') return 'مفيش اتصال. جرّبي تاني.';
     if (e === 'timeout') return 'السيرفر خد وقت طويل. جرّبي تاني.';
     if (e === 'bad_new') return 'الكود الجديد لازم ٦ حروف أو أرقام على الأقل.';
+    if (e === 'bad_minutes') return 'المدة لازم تكون من ١ إلى ١٢٠ دقيقة.';
+    if (e === 'bad_pass') return 'النسبة لازم تكون من ١ إلى ١٠٠.';
     return 'حصلت مشكلة: ' + (e || 'مجهولة');
   }
 
@@ -227,7 +251,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 0}
       picks.appendChild(b);
     });
 
+    renderDurations();
+    var pi = el('pass-input');
+    if (pi) pi.value = PASS;
     renderLog(history);
+  }
+
+  function renderDurations() {
+    var box = el('durs');
+    if (!box) return;
+    box.innerHTML = [1, 2, 3, 4].map(function (n) {
+      return '<div style="display:flex;align-items:center;gap:10px;margin:8px 0">' +
+        '<span style="flex:1;font-weight:700;font-size:14px">' + NAMES[n] + '</span>' +
+        '<input id="dur-' + n + '" type="number" inputmode="numeric" min="1" max="120" value="' + (DUR[n] || 10) + '" style="width:92px;text-align:center;padding:10px">' +
+        '<span class="small muted">دقيقة</span>' +
+      '</div>';
+    }).join('');
   }
 
   function renderLog(history) {
@@ -273,6 +312,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 0}
         code = v;
         try { localStorage.setItem(CODE_KEY, v); } catch (e) {}
         msg('login-msg', '', '');
+        if (res.durations) DUR = res.durations;
+        if (res.passMark) PASS = res.passMark;
         show(res.open, res.history);
       } else {
         msg('login-msg', 'bad', errText(res && res.error));
@@ -300,6 +341,59 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 0}
         msg('code-msg', 'ok', 'الكود اتغيّر. الكود القديم مش شغال خلاص.');
       } else {
         msg('code-msg', 'bad', errText(res && res.error));
+      }
+    });
+  });
+
+  el('dur-btn').addEventListener('click', function () {
+    var list = [1, 2, 3, 4].map(function (n) {
+      var v = parseInt((el('dur-' + n) || {}).value, 10);
+      return { n: n, v: v };
+    });
+    for (var i = 0; i < list.length; i++) {
+      if (!(list[i].v >= 1 && list[i].v <= 120)) {
+        msg('dur-msg', 'bad', 'المدة لازم تكون من ١ إلى ١٢٠ دقيقة.');
+        return;
+      }
+    }
+    var btn = el('dur-btn');
+    btn.disabled = true;
+    msg('dur-msg', '', '');
+    var idx = 0;
+    function next() {
+      if (idx >= list.length) {
+        btn.disabled = false;
+        msg('dur-msg', 'ok', 'المدد اتحفظت.');
+        return;
+      }
+      var it = list[idx++];
+      api({ action: 'setdur', code: code, exam: it.n, minutes: it.v }, function (res) {
+        if (!res || !res.ok) {
+          btn.disabled = false;
+          msg('dur-msg', 'bad', errText(res && res.error));
+          return;
+        }
+        if (res.durations) DUR = res.durations;
+        if (res.history) renderLog(res.history);
+        next();
+      });
+    }
+    next();
+  });
+
+  el('pass-btn').addEventListener('click', function () {
+    var v = parseInt((el('pass-input') || {}).value, 10);
+    if (!(v >= 1 && v <= 100)) { msg('pass-msg', 'bad', 'النسبة لازم تكون من ١ إلى ١٠٠.'); return; }
+    var btn = el('pass-btn');
+    btn.disabled = true;
+    api({ action: 'setpass', code: code, value: v }, function (res) {
+      btn.disabled = false;
+      if (res && res.ok) {
+        PASS = res.passMark;
+        msg('pass-msg', 'ok', 'نسبة النجاح بقت ' + res.passMark + '٪.');
+        if (res.history) renderLog(res.history);
+      } else {
+        msg('pass-msg', 'bad', errText(res && res.error));
       }
     });
   });
