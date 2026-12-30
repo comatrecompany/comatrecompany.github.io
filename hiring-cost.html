@@ -271,6 +271,39 @@ footer#contact .fnote{max-width:1000px;margin:22px auto 0;padding:0 22px;font-si
   html header#nav .clang{height:30px;font-size:11px;padding:0 9px;min-width:0;margin:0;flex:none}
 }
 </style>
+
+<style id="mmenu-css">
+/* ===== Comatre mobile nav (hamburger) — added 2026-12-29 ===== */
+.mburger{display:none}
+.mpanel{display:none}
+@media(max-width:760px){
+  html header#nav{gap:8px}
+  .mburger{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:38px;height:38px;padding:0;
+    border:1.5px solid rgba(89,89,91,.32);border-radius:12px;background:rgba(255,255,255,.62);color:#3f4650;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .15s}
+  .mburger:active{transform:scale(.96)}
+  .mburger[aria-expanded="true"]{background:rgba(98,186,71,.16);border-color:#62ba47;color:#2f7a1d}
+  .mburger svg{width:22px;height:22px;display:block;overflow:visible}
+  .mburger path{transform-box:fill-box;transform-origin:center;transition:transform .24s ease,opacity .16s ease}
+  .mburger[aria-expanded="true"] .mb1{transform:translateY(5px) rotate(45deg)}
+  .mburger[aria-expanded="true"] .mb2{opacity:0}
+  .mburger[aria-expanded="true"] .mb3{transform:translateY(-5px) rotate(-45deg)}
+  .mpanel{position:absolute;top:calc(100% + 6px);inset-inline-start:8px;inset-inline-end:8px;z-index:70;display:none;
+    padding:8px;border-radius:16px;border:1px solid rgba(89,89,91,.16);
+    background:#fff;
+    box-shadow:0 22px 48px -22px rgba(28,39,51,.5)}
+  .mpanel.open{display:block;animation:mpIn .18s ease-out}
+  .mpanel a{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:13px 14px;border-radius:12px;
+    color:#3f4650!important;font-weight:800;font-size:15.5px;line-height:1.2;text-decoration:none;transition:background .18s,color .18s}
+  .mpanel a+a{margin-top:2px}
+  .mpanel a::before{content:"";width:7px;height:7px;border-radius:50%;background:#62ba47;opacity:.5;flex:0 0 auto;transition:opacity .18s,transform .18s}
+  .mpanel a:hover,.mpanel a:focus-visible{background:rgba(98,186,71,.13);color:#2f7a1d!important}
+  .mpanel a:hover::before,.mpanel a:focus-visible::before{opacity:1;transform:scale(1.25)}
+}
+@keyframes mpIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(min-width:761px){.mburger,.mpanel{display:none!important}}
+@media(prefers-reduced-motion:reduce){.mpanel.open{animation:none}.mburger path{transition:none}}
+</style>
 </head>
 <body>
 <div aria-hidden="true" id="mvbg">
@@ -279,7 +312,7 @@ footer#contact .fnote{max-width:1000px;margin:22px auto 0;padding:0 22px;font-si
 </div>
 <header id="nav"><a aria-label="الصفحة الرئيسية" class="nlogo" href="index.html"><img alt="Comatre" class="logo" src="media/logo.png"/></a>
 <nav aria-label="التنقل الرئيسي" class="nlinks"><a href="index.html#services">خدماتنا</a><a href="index.html#about">من نحن</a><a href="index.html#contact">تواصل معنا</a></nav>
-<div class="nact"><span id="who"></span> <a class="nacct" href="academy.html" id="myAcct">حسابي</a><a class="ncta" href="index.html#contact">اطلب استشارة الآن</a></div></header>
+<div class="nact"><span id="who"></span> <a class="nacct" href="academy.html" id="myAcct">حسابي</a><a class="ncta" href="index.html#contact">اطلب استشارة الآن</a><button type="button" class="mburger" id="mBurger" aria-expanded="false" aria-controls="mMenu" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="mb1" d="M4 7h16"/><path class="mb2" d="M4 12h16"/><path class="mb3" d="M4 17h16"/></svg></button></div><nav class="mpanel" id="mMenu" aria-label="قائمة التنقل"><a href="index.html#services">خدماتنا</a><a href="index.html#about">من نحن</a><a href="index.html#contact">تواصل معنا</a></nav></header>
 <section class="phero sm">
 <div class="pg pg1"></div><div class="pg pg2"></div>
 <div class="phi">
@@ -522,5 +555,29 @@ if(now!==last){last=now;tot.classList.remove('mv-anim');void tot.offsetWidth;tot
 </script>
 
 <script src="lang.js"></script>
+
+<script id="mmenu-js">
+(function(){
+  var b=document.getElementById('mBurger'), p=document.getElementById('mMenu');
+  if(!b||!p)return;
+  function lbl(o){
+    var en=document.documentElement.lang==='en';
+    return en?(o?'Close menu':'Open menu'):(o?'إغلاق القائمة':'فتح القائمة');
+  }
+  function set(o){
+    b.setAttribute('aria-expanded',o?'true':'false');
+    b.setAttribute('aria-label',lbl(o));
+    p.classList.toggle('open',o);
+  }
+  set(false);
+  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(b.getAttribute('aria-expanded')!=='true');});
+  p.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a'):null;if(a)set(false);});
+  document.addEventListener('click',function(e){
+    if(b.getAttribute('aria-expanded')==='true'&&!p.contains(e.target)&&!b.contains(e.target))set(false);
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.keyCode===27)set(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>760)set(false);});
+})();
+</script>
 </body>
 </html>

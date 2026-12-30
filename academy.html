@@ -165,6 +165,39 @@ footer#contact .fb{text-align:center}
   html header#nav .clang{height:30px;font-size:11px;padding:0 9px;min-width:0;margin:0;flex:none}
 }
 </style>
+
+<style id="mmenu-css">
+/* ===== Comatre mobile nav (hamburger) — added 2026-12-29 ===== */
+.mburger{display:none}
+.mpanel{display:none}
+@media(max-width:760px){
+  html header#nav{gap:8px}
+  .mburger{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:38px;height:38px;padding:0;
+    border:1.5px solid rgba(89,89,91,.32);border-radius:12px;background:rgba(255,255,255,.62);color:#3f4650;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .15s}
+  .mburger:active{transform:scale(.96)}
+  .mburger[aria-expanded="true"]{background:rgba(98,186,71,.16);border-color:#62ba47;color:#2f7a1d}
+  .mburger svg{width:22px;height:22px;display:block;overflow:visible}
+  .mburger path{transform-box:fill-box;transform-origin:center;transition:transform .24s ease,opacity .16s ease}
+  .mburger[aria-expanded="true"] .mb1{transform:translateY(5px) rotate(45deg)}
+  .mburger[aria-expanded="true"] .mb2{opacity:0}
+  .mburger[aria-expanded="true"] .mb3{transform:translateY(-5px) rotate(-45deg)}
+  .mpanel{position:absolute;top:calc(100% + 6px);inset-inline-start:8px;inset-inline-end:8px;z-index:70;display:none;
+    padding:8px;border-radius:16px;border:1px solid rgba(89,89,91,.16);
+    background:#fff;
+    box-shadow:0 22px 48px -22px rgba(28,39,51,.5)}
+  .mpanel.open{display:block;animation:mpIn .18s ease-out}
+  .mpanel a{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:13px 14px;border-radius:12px;
+    color:#3f4650!important;font-weight:800;font-size:15.5px;line-height:1.2;text-decoration:none;transition:background .18s,color .18s}
+  .mpanel a+a{margin-top:2px}
+  .mpanel a::before{content:"";width:7px;height:7px;border-radius:50%;background:#62ba47;opacity:.5;flex:0 0 auto;transition:opacity .18s,transform .18s}
+  .mpanel a:hover,.mpanel a:focus-visible{background:rgba(98,186,71,.13);color:#2f7a1d!important}
+  .mpanel a:hover::before,.mpanel a:focus-visible::before{opacity:1;transform:scale(1.25)}
+}
+@keyframes mpIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(min-width:761px){.mburger,.mpanel{display:none!important}}
+@media(prefers-reduced-motion:reduce){.mpanel.open{animation:none}.mburger path{transition:none}}
+</style>
 </head><body>
 <div aria-hidden="true" id="mvbg">
 <div class="mvbg-grid"></div>
@@ -172,7 +205,7 @@ footer#contact .fb{text-align:center}
 </div>
 <header id="nav"><a aria-label="الصفحة الرئيسية" class="nlogo" href="index.html"><img alt="Comatre" class="logo" src="media/logo.png"/></a>
 <nav aria-label="التنقل الرئيسي" class="nlinks"><a href="index.html#services">خدماتنا</a><a href="index.html#about">من نحن</a><a href="index.html#contact">تواصل معنا</a></nav>
-<div class="nact"><span id="who"></span> <a class="nacct" href="academy.html" id="myAcct">حسابي</a><a class="ncta" href="index.html#contact">اطلب استشارة الآن</a></div></header>
+<div class="nact"><span id="who"></span> <a class="nacct" href="academy.html" id="myAcct">حسابي</a><a class="ncta" href="index.html#contact">اطلب استشارة الآن</a><button type="button" class="mburger" id="mBurger" aria-expanded="false" aria-controls="mMenu" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="mb1" d="M4 7h16"/><path class="mb2" d="M4 12h16"/><path class="mb3" d="M4 17h16"/></svg></button></div><nav class="mpanel" id="mMenu" aria-label="قائمة التنقل"><a href="index.html#services">خدماتنا</a><a href="index.html#about">من نحن</a><a href="index.html#contact">تواصل معنا</a></nav></header>
 <section class="phero sm">
 <div class="pg pg1"></div><div class="pg pg2"></div>
 <div class="phi">
@@ -620,4 +653,28 @@ document.body.appendChild(r);setTimeout(function(){r.parentNode&&r.parentNode.re
 <a class="frow" href="https://wa.me/201505655411" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" stroke="none" viewbox="0 0 24 24" width="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg><bdi>01505655411</bdi></a>
 <a class="frow" href="mailto:info@comatre.com"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="18"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="M3 7l9 6 9-6"></path></svg><bdi>info@comatre.com</bdi></a></div>
 </div><div class="fb">Comatre</div></footer><script src="lang.js"></script>
+
+<script id="mmenu-js">
+(function(){
+  var b=document.getElementById('mBurger'), p=document.getElementById('mMenu');
+  if(!b||!p)return;
+  function lbl(o){
+    var en=document.documentElement.lang==='en';
+    return en?(o?'Close menu':'Open menu'):(o?'إغلاق القائمة':'فتح القائمة');
+  }
+  function set(o){
+    b.setAttribute('aria-expanded',o?'true':'false');
+    b.setAttribute('aria-label',lbl(o));
+    p.classList.toggle('open',o);
+  }
+  set(false);
+  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(b.getAttribute('aria-expanded')!=='true');});
+  p.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a'):null;if(a)set(false);});
+  document.addEventListener('click',function(e){
+    if(b.getAttribute('aria-expanded')==='true'&&!p.contains(e.target)&&!b.contains(e.target))set(false);
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.keyCode===27)set(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>760)set(false);});
+})();
+</script>
 </body></html>
