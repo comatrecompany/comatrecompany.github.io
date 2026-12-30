@@ -412,45 +412,40 @@ footer#contact .fsoc a:hover{transform:translateY(-3px) scale(1.06);box-shadow:0
 @media(prefers-reduced-motion:reduce){.mpanel.open{animation:none}.mburger path{transition:none}}
 </style>
 <style id="promoCSS">
-/* ===== بانر العروض ===== */
-#promoBar{position:relative;overflow:hidden;color:#fff;background:linear-gradient(100deg,#2b5f1c 0%,#3f8d2a 42%,#62ba47 100%);box-shadow:0 10px 26px -18px rgba(16,40,8,.85)}
-#promoBar::before{content:"";position:absolute;top:-40%;bottom:-40%;left:-45%;width:38%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.26),rgba(255,255,255,0));transform:skewX(-18deg);animation:promoShine 6s linear infinite;pointer-events:none}
-@keyframes promoShine{0%{left:-45%}60%{left:115%}100%{left:115%}}
-#promoBar .pslides{position:relative}
-#promoBar .pslide{display:none;align-items:center;gap:16px;max-width:1180px;margin:0 auto;padding:11px 20px 11px 54px;position:relative;z-index:1}
-html.en #promoBar .pslide{padding:11px 54px 11px 20px}
-#promoBar .pslide.on{display:flex;animation:promoIn .45s ease both}
-@keyframes promoIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-#promoBar .ptag{flex:none;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12.5px;font-weight:800;padding:7px 13px;border-radius:999px;white-space:nowrap}
-#promoBar .ptxt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
-#promoBar .ptitle{font-size:19px;font-weight:800;line-height:1.35}
-#promoBar .pnote{font-style:normal;font-size:12.5px;opacity:.85}
-#promoBar .pends{flex:none;font-style:normal;font-size:12px;opacity:.9;white-space:nowrap;margin-inline-start:10px}
-#promoBar .pcount{flex:none;display:flex;align-items:center;gap:6px;direction:ltr}
-#promoBar .cd{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;padding:4px 6px;border-radius:9px;background:rgba(12,32,8,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-#promoBar .cd b{font:800 17px/1.1 'Cairo',Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums}
-#promoBar .cd u{text-decoration:none;font-size:9.5px;letter-spacing:.04em;opacity:.8;margin-top:2px}
-#promoBar .pcta{flex:none;display:inline-flex;align-items:center;gap:7px;background:#fff;color:#2f7a20;font-weight:800;font-size:14px;text-decoration:none;padding:11px 18px;border-radius:11px;box-shadow:0 8px 18px -10px rgba(0,0,0,.6);transition:transform .18s,box-shadow .18s}
-#promoBar .pcta:hover{transform:translateY(-2px);box-shadow:0 12px 22px -10px rgba(0,0,0,.65)}
-#promoBar .pclose{position:absolute;top:50%;left:12px;transform:translateY(-50%);z-index:2;width:30px;height:30px;border:0;border-radius:50%;background:rgba(0,0,0,.18);color:#fff;font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+/* ===== شريط العروض المتحرك (رفيع) ===== */
+#promoBar{position:sticky;top:0;z-index:61;padding:8px 10px 0;background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.88) 58%,rgba(255,255,255,0) 100%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#promoBar[hidden]{display:none!important}
+#promoBar .pbar{position:relative;display:flex;align-items:center;gap:10px;max-width:1800px;margin:0 auto;height:48px;padding-inline:16px 8px;border-radius:12px;background:#3a8a26;color:#fff;overflow:hidden;box-shadow:0 12px 26px -20px rgba(18,48,8,.95)}
+#promoBar .pcover{position:absolute;inset:0;z-index:1;text-decoration:none;border-radius:12px}
+#promoBar .pmarq{position:relative;z-index:0;flex:1 1 auto;min-width:0;overflow:hidden;display:flex;align-items:center;height:100%}
+#promoBar .ptrack{display:flex;align-items:center;width:max-content;will-change:transform;animation:pmarqLtr var(--dur,40s) linear infinite}
+html[dir="rtl"] #promoBar .ptrack{animation-name:pmarqRtl}
+#promoBar .pgroup{display:flex;align-items:center;gap:16px;padding-inline-end:16px;white-space:nowrap}
+#promoBar .pmsg{font-size:13px;font-weight:700;letter-spacing:.1px}
+#promoBar .psep{opacity:.65;font-size:11px}
+#promoBar .pslot{position:relative;z-index:2;flex:none;display:flex;align-items:center;gap:7px}
+#promoBar .pcount{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.17);border-radius:999px;padding:5px 10px;white-space:nowrap;line-height:1.35}
+#promoBar .pcount u{text-decoration:none;opacity:.72;font-weight:600;font-size:10px;margin-inline-start:1px}
+#promoBar .pclose{flex:none;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.17);color:#fff;font-size:13px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 #promoBar .pclose:hover{background:rgba(0,0,0,.32)}
-html.en #promoBar .pclose{left:auto;right:12px}
-#promoBar .pdots{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:2}
-#promoBar .pdots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.45)}
-#promoBar .pdots i.on{background:#fff}
-@media(max-width:900px){
- #promoBar .pslide{flex-wrap:wrap;gap:8px 10px;justify-content:flex-start;padding:10px 12px 12px 44px}
- html.en #promoBar .pslide{padding:10px 44px 12px 12px}
- #promoBar .ptag{font-size:11px;padding:5px 10px;order:0;align-self:center}
- #promoBar .ptxt{flex:1 1 150px;order:1}
- #promoBar .ptitle{font-size:16px}
- #promoBar .pnote{font-size:11.5px}
- #promoBar .pends{order:2;font-size:11px;margin-inline-start:0}
- #promoBar .pcount{order:3;gap:5px;margin-inline-start:0}
- #promoBar .pcta{order:4;width:100%;justify-content:center;font-size:13px;padding:10px 14px;margin-inline-start:0}
- #promoBar .pclose{top:8px;left:8px;transform:none;width:26px;height:26px;font-size:15px}
- #promoBar .cd{min-width:38px;padding:3px 4px}
- #promoBar .cd b{font-size:15px}
+@keyframes pmarqLtr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pmarqRtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
+#promoBar .pbar:hover .ptrack,#promoBar .pbar:focus-within .ptrack{animation-play-state:paused}
+html body header#nav{top:var(--promoH,0px)!important}
+@media(max-width:600px){
+ #promoBar{padding:6px 6px 0}
+ #promoBar .pbar{height:44px;gap:6px;padding-inline:10px 6px}
+ #promoBar .pmsg{font-size:12px}
+ #promoBar .pgroup{gap:10px;padding-inline-end:10px}
+ #promoBar .pcount{font-size:11px;padding:4px 8px;gap:4px;line-height:1.35}
+ #promoBar .pcount u{font-size:10px}
+ #promoBar .pclose{width:24px;height:24px;font-size:12px}
+ #promoBar .pcount [data-u="m"],#promoBar .pcount [data-u="s"]{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #promoBar .ptrack{animation:none!important;width:100%;justify-content:center}
+ #promoBar .pgroup[aria-hidden="true"]{display:none}
+ #promoBar .pmarq{justify-content:center}
 }
 /* ===== شريط صور التدريبات (جاهز، بيظهر أول ما الصور تتضاف في promo.js) ===== */
 #trainStrip{overflow:hidden;padding:6px 0 2px}
@@ -470,11 +465,12 @@ html.en #promoBar .pclose{left:auto;right:12px}
 <div class="mvbg-bars"><i style="--h:34%;--d:11s;--dl:-2s"></i><i style="--h:52%;--d:9.5s;--dl:-4.5s"></i><i style="--h:41%;--d:13s;--dl:-1s"></i><i style="--h:66%;--d:10.5s;--dl:-6s"></i><i style="--h:47%;--d:12s;--dl:-3s"></i><i style="--h:58%;--d:9s;--dl:-7.5s"></i><i style="--h:30%;--d:14s;--dl:-5s"></i><i style="--h:63%;--d:10s;--dl:-8s"></i><i style="--h:44%;--d:11.5s;--dl:-2.5s"></i><i style="--h:55%;--d:9.8s;--dl:-6.5s"></i><i style="--h:36%;--d:12.5s;--dl:-4s"></i><i style="--h:60%;--d:10.8s;--dl:-9s"></i><i style="--h:49%;--d:13.5s;--dl:-3.5s"></i><i style="--h:28%;--d:9.2s;--dl:-7s"></i></div>
 </div>
 
+<!-- ===== شريط العروض المتحرك: النص والمدة من promo.js (PROMO) ===== -->
+<div id="promoBar" hidden><div class="pbar"><a class="pcover" href="training.html?course=Data%20Analysis%20Course%202026" aria-label="كورس تحليل البيانات"></a><div class="pmarq"><div class="ptrack"></div></div><div class="pslot"><span class="pcount" dir="ltr"></span><button type="button" class="pclose" aria-label="إغلاق البانر">✕</button></div></div></div>
 <header id="nav"><a href="index.html" aria-label="الصفحة الرئيسية" class="nlogo"><img class=logo src="media/logo.png" alt="Comatre"></a>
 <nav class="nlinks" aria-label="التنقل الرئيسي"><a style="color:#3f4650" href="#services" data-go="services">خدماتنا</a><a style="color:#3f4650" href="#about" data-go="about">من نحن</a><a style="color:#3f4650" href="#contact" data-go="contact">تواصل معنا</a><a style="color:#3f4650" href="academy.html">الأكاديمية</a><a style="color:#3f4650" href="https://comatrecompany.github.io/pharmacist-exam.html" dir="ltr">HIP-Interview</a></nav>
 <div class="nact"><span id="who"></span> <a href="academy.html" id="myAcct" class="nacct">حسابي</a><button class="ghost" id="loginBtn" style="display:none">تسجيل الدخول</button><button type="button" class="ncta" id="navCta">اطلب استشارة الآن</button><button type="button" class="mburger" id="mBurger" aria-expanded="false" aria-controls="mMenu" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="mb1" d="M4 7h16"/><path class="mb2" d="M4 12h16"/><path class="mb3" d="M4 17h16"/></svg></button></div><nav class="mpanel" id="mMenu" aria-label="قائمة التنقل"><a style="color:#3f4650" href="#services" data-go="services">خدماتنا</a><a style="color:#3f4650" href="#about" data-go="about">من نحن</a><a style="color:#3f4650" href="#contact" data-go="contact">تواصل معنا</a><a style="color:#3f4650" href="academy.html">الأكاديمية</a><a style="color:#3f4650" href="https://comatrecompany.github.io/pharmacist-exam.html" dir="ltr">HIP-Interview</a></nav></header>
 <!-- ===== بانر العروض: النص والمدة بيتظبطوا من promo.js (PROMO.offers) ===== -->
-<div id="promoBar" hidden><div class="pslides"></div><div class="pdots" hidden></div><button type="button" class="pclose" aria-label="إغلاق البانر">✕</button></div>
 <div id="home"><section class="phero" aria-label="Comatre"><i class="pg pg1"></i><i class="pg pg2"></i><div class="phi">
 <div class="pname" dir="ltr">COMATRÉ</div>
 <span class="pbadge">PEOPLE · SKILLS · GROWTH</span>
