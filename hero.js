@@ -2,6 +2,15 @@
    The image is shipped as base64 text parts so the page needs no binary upload.
    Credit and license: CREDITS.md */
 (function(){
+  /* لو الصفحة قافلة صورة الخلفية (window.COMATRE_NO_PAGE_PHOTO) بنسيب الخلفية الفاتحة */
+  if (window.COMATRE_NO_PAGE_PHOTO) {
+    var off=document.createElement("style"); off.id="pagePhotoOff";
+    off.textContent='body{background-color:#f6f8f5!important;background-image:none!important}'
+      +'.clall{background:rgba(217,219,219,.86)!important}'
+      +'.phero .art{display:none!important}';
+    document.head.appendChild(off);
+    return;
+  }
   var WIDE="media/hero-photo.txt?v=1", MOBILE="media/hero-photo-m.txt?v=1";
   var DESK="linear-gradient(180deg,rgba(246,248,245,.60) 0%,rgba(246,248,245,.70) 45%,rgba(246,248,245,.78) 100%)";
   var MOBG="linear-gradient(180deg,rgba(246,248,245,.52) 0%,rgba(246,248,245,.66) 50%,rgba(246,248,245,.80) 100%)";
