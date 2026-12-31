@@ -277,6 +277,7 @@ select:focus-visible { outline: 3px solid rgba(12, 107, 79, .25); outline-offset
 .clogo { display: inline-flex; align-items: center; line-height: 0; flex: none; text-decoration: none; }
 .clogo img { height: 40px; width: auto; display: block; }
 @media (max-width: 560px) { .clogo img { height: 32px; } .hgroup { gap: 10px; } }
+.privacy-line { margin: 12px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -545,6 +546,7 @@ window.HP_CONFIG = {
             '<select id="i-branch">' + govOptions(GOVERNORATES.indexOf(c.branch) >= 0 ? c.branch : '') + '</select>' +
           '</div>' +
         '</div>' +
+        '<p class="privacy-line">بناخد الاسم والموبايل والمحافظة والإجابات، ونحتفظ بيهم 6 شهور وبعدها بنمسحهم نهائي. بيشوفهم فريق كوماتري وصيدليات هيلثي بس.</p>' +
       '</section>' +
 
       '<p class="small muted" style="margin-top:18px;text-align:center">النجاح من ' + (S.exam.passMark || CFG.passMark || 60) + '٪.</p>';
