@@ -39,6 +39,7 @@
 (function(){
   var U="https://script.google.com/macros/s/AKfycbxXQex_fjk8LaOZkeBSRXPPDL2jjFB8ySIjHSZoBfDmigqJsPjw5E5mPh2DaMy9qKab/exec";
   var FORMS=["rqForm","bkForm","enForm","cvForm"];
+  window.__cvBridge=1;
   function push(p,keepalive){
     try{
       return fetch(U,{method:"POST",body:p.toString(),headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},mode:"no-cors",keepalive:!!keepalive}).catch(function(){});
@@ -62,6 +63,7 @@
     e.preventDefault();e.stopPropagation();
     var done=false,go=function(){
       if(done)return;done=true;f._cvPosted=1;
+      if(window.__cvDone){window.__cvDone();return;}
       try{f.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));}catch(x){}
     };
     setTimeout(go,12000);
